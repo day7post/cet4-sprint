@@ -14,7 +14,10 @@ import {
   type MistakeItem,
 } from './utils/mistakeStore';
 import {
+  EMPTY_MULTI_ROUND_HISTORY,
   EMPTY_ROUND1_METRICS,
+  recordCompletedRound,
+  type MultiRoundHistory,
   type Round1Metrics,
   type WritingIssueBrief,
 } from './utils/roundMetrics';
@@ -89,6 +92,10 @@ export default function App() {
   const [round1Metrics, setRound1Metrics] = useLocalStorage<Round1Metrics>(
     'cet4-round1-metrics',
     EMPTY_ROUND1_METRICS
+  );
+  const [multiRoundHistory, setMultiRoundHistory] = useLocalStorage<MultiRoundHistory>(
+    'cet4-multi-round-history',
+    EMPTY_MULTI_ROUND_HISTORY
   );
   const [round2Open, setRound2Open] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -408,6 +415,7 @@ export default function App() {
                 doneStepIds={doneStepIds}
                 doneMicroTaskIds={doneMicroTaskIds}
                 round1Metrics={round1Metrics}
+                multiRoundHistory={multiRoundHistory}
                 unresolvedMistakeCount={countUnresolvedMistakes(mistakes)}
                 onToggleStep={handleToggleStep}
                 onResetSteps={() => {
@@ -489,6 +497,10 @@ export default function App() {
               metrics={round1Metrics}
               mistakes={mistakes}
               savedWords={savedWords}
+              history={multiRoundHistory}
+              onCompleteRound={(roundNum, res) =>
+                setMultiRoundHistory((prev) => recordCompletedRound(prev, roundNum, res))
+              }
               onResolveMistake={(id) =>
                 setMistakes((prev) =>
                   prev.map((m) => (m.id === id ? { ...m, resolved: true } : m))

@@ -6,6 +6,7 @@ import {
   RotateCcw,
   Sparkles,
   Target,
+  TrendingUp,
   Trophy,
   X,
   XCircle,
@@ -16,6 +17,7 @@ import type { MistakeItem } from '../utils/mistakeStore';
 import {
   buildRound2DrillQueue,
   diagnoseRound1,
+  type MultiRoundHistory,
   type Round1Metrics,
 } from '../utils/roundMetrics';
 
@@ -25,6 +27,8 @@ interface Round2DrillModalProps {
   metrics: Round1Metrics;
   mistakes: MistakeItem[];
   savedWords: SavedWord[];
+  history: MultiRoundHistory;
+  onCompleteRound: (roundNumber: number, results: Record<string, boolean>) => void;
   onResolveMistake: (mistakeId: string) => void;
 }
 
@@ -34,11 +38,16 @@ export function Round2DrillModal({
   metrics,
   mistakes,
   savedWords,
+  history,
+  onCompleteRound,
   onResolveMistake,
 }: Round2DrillModalProps) {
   const { lookupWord } = useWordLookup();
+  const [activeRoundNumber, setActiveRoundNumber] = useState(
+    () => history.completedRounds.length + 2
+  );
   const [sessionQueue, setSessionQueue] = useState(() =>
-    buildRound2DrillQueue(metrics, mistakes, savedWords, 8)
+    buildRound2DrillQueue(metrics, mistakes, savedWords, 8, history)
   );
   const [retryOnlyWrongIds, setRetryOnlyWrongIds] = useState<string[] | null>(null);
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -48,7 +57,6 @@ export function Round2DrillModal({
 
   const diagnosis = useMemo(() => diagnoseRound1(metrics), [metrics]);
 
-  // Close on Escape key
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -71,6 +79,13 @@ export function Round2DrillModal({
   const wrongIds = Object.entries(results)
     .filter(([, ok]) => !ok)
     .map(([id]) => id);
+  const currentAccuracy =
+    activeQueue.length > 0 ? Math.round((correctCount / activeQueue.length) * 100) : 0;
+
+  const masteredTotal = Object.values(history.questionStats).filter(
+    (s) => s.lastCorrect && s.correct >= 2
+  ).length;
+  const stubbornWrongTotal = Object.values(history.questionStats).filter((s) => !s.lastCorrect).length;
 
   const handleChoose = (optionIdx: number) => {
     if (!currentQuestion || pickedIndex !== null) return;
@@ -87,15 +102,27 @@ export function Round2DrillModal({
       setCurrentIdx((i) => i + 1);
       setPickedIndex(null);
     } else {
+      onCompleteRound(activeRoundNumber, results);
       setFinished(true);
     }
   };
 
-  const handleRestart = (onlyWrong: boolean) => {
-    if (!onlyWrong) {
-      setSessionQueue(buildRound2DrillQueue(metrics, mistakes, savedWords, 8));
-    }
-    setRetryOnlyWrongIds(onlyWrong && wrongIds.length > 0 ? wrongIds : null);
+  const handleStartNextCumulativeRound = () => {
+    const nextRound = activeRoundNumber + 1;
+    // Build fresh queue using the just-updated cumulative history (parent updates `history` on onCompleteRound)
+    const nextQueue = buildRound2DrillQueue(metrics, mistakes, savedWords, 8, history);
+    setActiveRoundNumber(nextRound);
+    setSessionQueue(nextQueue);
+    setRetryOnlyWrongIds(null);
+    setCurrentIdx(0);
+    setPickedIndex(null);
+    setResults({});
+    setFinished(false);
+  };
+
+  const handleRetryWrongOnly = () => {
+    if (wrongIds.length === 0) return;
+    setRetryOnlyWrongIds(wrongIds);
     setCurrentIdx(0);
     setPickedIndex(null);
     setResults({});
@@ -107,7 +134,7 @@ export function Round2DrillModal({
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 backdrop-blur-xs p-0 sm:p-6 no-print"
       role="dialog"
       aria-modal="true"
-      aria-label="第二轮定点提问补漏"
+      aria-label={`第 ${activeRoundNumber} 轮定点补漏`}
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
@@ -115,9 +142,21 @@ export function Round2DrillModal({
         {/* Header */}
         <div className="flex items-start justify-between gap-3 pb-4 border-b border-[var(--apple-border)]">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--apple-blue-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--apple-blue)]">
-              <Target className="h-3.5 w-3.5" />
-              <span>第二轮闭环 · 按第一轮评分定点追问补漏</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--apple-blue-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--apple-blue)]">
+                <Target className="h-3.5 w-3.5" />
+                第 {activeRoundNumber} 轮补漏 · 基于前 {activeRoundNumber - 1} 轮全部记录
+              </span>
+              {masteredTotal > 0 && (
+                <span className="rounded-full bg-[var(--status-green-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-green)]">
+                  累计已攻克 {masteredTotal} 项
+                </span>
+              )}
+              {stubbornWrongTotal > 0 && (
+                <span className="rounded-full bg-[var(--status-red-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-red)]">
+                  待复仇弱项 {stubbornWrongTotal} 项
+                </span>
+              )}
             </div>
             <h2 className="text-xl font-semibold text-[var(--ink-primary)]">
               {diagnosis.headline}
@@ -126,12 +165,44 @@ export function Round2DrillModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="关闭第二轮补漏"
+            aria-label="关闭多轮补漏弹窗"
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--apple-fill)] hover:bg-[var(--apple-fill-hover)] text-[var(--ink-secondary)]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
+
+        {/* Cumulative Multi-Round Trajectory Strip */}
+        {history.completedRounds.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-[var(--apple-bg)] px-4 py-2.5 border border-[var(--apple-border)] text-xs">
+            <span className="inline-flex items-center gap-1 font-semibold text-[var(--ink-primary)]">
+              <TrendingUp className="h-3.5 w-3.5 text-[var(--status-green)]" />
+              历轮提分轨迹：
+            </span>
+            {history.completedRounds.map((r) => (
+              <span
+                key={`${r.roundNumber}-${r.completedAt}`}
+                className="rounded-full bg-[var(--apple-card)] border border-[var(--apple-border)] px-2.5 py-0.5 tabular-nums text-[var(--ink-secondary)]"
+              >
+                第 {r.roundNumber} 轮{' '}
+                <strong
+                  className={
+                    r.accuracyPct >= 80
+                      ? 'text-[var(--status-green)]'
+                      : 'text-[var(--status-amber)]'
+                  }
+                >
+                  {r.accuracyPct}%
+                </strong>
+              </span>
+            ))}
+            {!finished && (
+              <span className="rounded-full bg-[var(--apple-blue-soft)] px-2.5 py-0.5 font-semibold text-[var(--apple-blue)]">
+                → 第 {activeRoundNumber} 轮进行中
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Round 1 Score Telemetry Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -166,11 +237,10 @@ export function Round2DrillModal({
         {/* Main Drill Body */}
         {!finished && currentQuestion ? (
           <div className="rounded-3xl bg-[var(--apple-bg)] p-5 sm:p-6 space-y-4">
-            {/* Progress Row */}
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2">
                 <span className="rounded-full bg-[var(--apple-blue)] px-2.5 py-0.5 font-semibold text-white tabular-nums">
-                  定点追问 {currentIdx + 1} / {activeQueue.length}
+                  第 {activeRoundNumber} 轮 · {currentIdx + 1} / {activeQueue.length}
                 </span>
                 <span className="rounded-full bg-[var(--apple-card)] border border-[var(--apple-border)] px-2.5 py-0.5 font-medium text-[var(--ink-secondary)]">
                   {currentQuestion.badge}
@@ -181,13 +251,11 @@ export function Round2DrillModal({
               </span>
             </div>
 
-            {/* Why we are asking this */}
             <div className="flex items-center gap-1.5 text-xs text-[var(--apple-blue)] font-medium">
               <Sparkles className="h-3.5 w-3.5 shrink-0" />
-              <span>抽查原因：{currentQuestion.reason}</span>
+              <span>智能出题依据：{currentQuestion.reason}</span>
             </div>
 
-            {/* Prompt */}
             <div className="space-y-1.5">
               <h3 className="text-base sm:text-lg font-semibold text-[var(--ink-primary)] leading-snug">
                 {currentQuestion.prompt}
@@ -197,7 +265,6 @@ export function Round2DrillModal({
               )}
             </div>
 
-            {/* Options */}
             <div className="space-y-2.5">
               {currentQuestion.options.map((opt, idx) => {
                 const letter = String.fromCharCode(65 + idx);
@@ -239,7 +306,6 @@ export function Round2DrillModal({
               })}
             </div>
 
-            {/* Instant Feedback + Next */}
             {pickedIndex !== null && (
               <div className="space-y-3 pt-2 border-t border-[var(--apple-border)]">
                 <div className="rounded-2xl bg-[var(--apple-card)] p-3.5 text-xs sm:text-sm text-[var(--ink-primary)] leading-relaxed">
@@ -258,12 +324,12 @@ export function Round2DrillModal({
                     <button
                       type="button"
                       onClick={() =>
-                        lookupWord(currentQuestion.targetWord!, '第二轮定点补漏')
+                        lookupWord(currentQuestion.targetWord!, `第${activeRoundNumber}轮补漏`)
                       }
                       className="inline-flex items-center gap-1.5 rounded-full bg-[var(--apple-blue-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--apple-blue)] hover:opacity-90"
                     >
                       <BookOpen className="h-3.5 w-3.5" />
-                      查看「{currentQuestion.targetWord}」全部英语近义词
+                      查看「{currentQuestion.targetWord}」近义词与美/英发音
                     </button>
                   ) : (
                     <span />
@@ -274,7 +340,9 @@ export function Round2DrillModal({
                     onClick={handleNext}
                     className="inline-flex items-center gap-1.5 rounded-full bg-[var(--apple-blue)] hover:bg-[var(--apple-blue-hover)] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors"
                   >
-                    {currentIdx + 1 < activeQueue.length ? '下一道定点追问' : '查看本轮补漏战报'}
+                    {currentIdx + 1 < activeQueue.length
+                      ? '下一道定点追问'
+                      : `结算第 ${activeRoundNumber} 轮战报`}
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
@@ -282,45 +350,47 @@ export function Round2DrillModal({
             )}
           </div>
         ) : (
-          /* Summary Report */
+          /* Cumulative Round Summary Report */
           <div className="rounded-3xl bg-[var(--apple-bg)] p-6 text-center space-y-4">
             <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--status-green-soft)] text-[var(--status-green)]">
               <Trophy className="h-6 w-6" />
             </div>
             <div className="space-y-1">
               <h3 className="text-xl font-semibold text-[var(--ink-primary)]">
-                第二轮定点补漏完成 · 命中 {correctCount} / {activeQueue.length} 题
+                第 {activeRoundNumber} 轮补漏完成 · 命中 {correctCount} / {activeQueue.length} 题（{currentAccuracy}%）
               </h3>
               <p className="text-sm text-[var(--ink-secondary)]">
                 {wrongIds.length === 0
-                  ? `所有抽查薄弱点已全部攻克，预计较第一轮稳步提升 ${diagnosis.estimatedGain}！`
-                  : `还有 ${wrongIds.length} 道薄弱点没答稳，建议立刻点下方按钮只重刷这 ${wrongIds.length} 题彻底清零。`}
+                  ? `本轮全对！系统已记录本轮掌握度，开启第 ${activeRoundNumber + 1} 轮会自动切换尚未测过或需要间隔巩固的薄弱点。`
+                  : `本轮有 ${wrongIds.length} 道薄弱点没答稳，已自动置顶到下一轮优先复仇队列。`}
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={handleStartNextCumulativeRound}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--apple-blue)] hover:bg-[var(--apple-blue-hover)] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs"
+              >
+                <Target className="h-4 w-4" />
+                开启第 {activeRoundNumber + 1} 轮补漏（按累计记录重排弱项）
+                <ArrowRight className="h-4 w-4" />
+              </button>
               {wrongIds.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => handleRestart(true)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--apple-blue)] hover:bg-[var(--apple-blue-hover)] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white"
+                  onClick={handleRetryWrongOnly}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--status-red-soft)] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[var(--status-red)]"
                 >
                   <RotateCcw className="h-4 w-4" />
-                  只重刷未答对的 {wrongIds.length} 题
+                  仅重刷刚才错的 {wrongIds.length} 题
                 </button>
               )}
               <button
                 type="button"
-                onClick={() => handleRestart(false)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--apple-fill)] hover:bg-[var(--apple-fill-hover)] px-4 py-2.5 text-xs sm:text-sm font-medium text-[var(--ink-primary)]"
-              >
-                再来一轮全量抽查
-              </button>
-              <button
-                type="button"
                 onClick={onClose}
-                className="rounded-full bg-[var(--status-green-soft)] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[var(--status-green)]"
+                className="rounded-full bg-[var(--apple-fill)] hover:bg-[var(--apple-fill-hover)] px-4 py-2.5 text-xs sm:text-sm font-medium text-[var(--ink-primary)]"
               >
-                完成并返回
+                先回首页
               </button>
             </div>
           </div>

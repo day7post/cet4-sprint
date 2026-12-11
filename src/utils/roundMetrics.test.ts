@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   buildRound2DrillQueue,
   diagnoseRound1,
+  EMPTY_MULTI_ROUND_HISTORY,
   EMPTY_ROUND1_METRICS,
+  recordCompletedRound,
   type Round1Metrics,
 } from './roundMetrics';
 
@@ -76,5 +78,22 @@ describe('roundMetrics & Round 2 targeted drill generator', () => {
       expect(d.answerIndex).toBeGreaterThanOrEqual(0);
       expect(d.answerIndex).toBeLessThan(4);
     });
+  });
+
+  it('prioritizes stubborn wrong answers from prior rounds first in Round 3+', () => {
+    const r2 = buildRound2DrillQueue(EMPTY_ROUND1_METRICS, [], [], 6, EMPTY_MULTI_ROUND_HISTORY);
+    const missedId = r2[2].id;
+    const results: Record<string, boolean> = {};
+    r2.forEach((q) => {
+      results[q.id] = q.id !== missedId;
+    });
+
+    const historyAfterR2 = recordCompletedRound(EMPTY_MULTI_ROUND_HISTORY, 2, results);
+    expect(historyAfterR2.completedRounds).toHaveLength(1);
+    expect(historyAfterR2.completedRounds[0].missedIds).toEqual([missedId]);
+
+    const r3 = buildRound2DrillQueue(EMPTY_ROUND1_METRICS, [], [], 6, historyAfterR2);
+    expect(r3[0].id).toBe(missedId);
+    expect(r3[0].reason).toContain('第 2 轮曾答错');
   });
 });

@@ -17,7 +17,11 @@ import { useWordLookup } from '../context/WordLookupContext';
 import { EXAM_TIMELINE, GUIDED_SPRINT_STEPS } from '../data/sprintPlan';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import type { GuidedSprintStep, PracticeSubTab, ScoreInputs, TabId, VocabSubTab } from '../types/cet4';
-import { diagnoseRound1, type Round1Metrics } from '../utils/roundMetrics';
+import {
+  diagnoseRound1,
+  type MultiRoundHistory,
+  type Round1Metrics,
+} from '../utils/roundMetrics';
 import { calculateCet4Score } from '../utils/scoreCalculator';
 import { PRESET_HIGH_500, ScoreSimulator } from './ScoreSimulator';
 import { SprintCoach } from './SprintCoach';
@@ -26,6 +30,7 @@ interface OverviewTabProps {
   doneStepIds: string[];
   doneMicroTaskIds: string[];
   round1Metrics: Round1Metrics;
+  multiRoundHistory: MultiRoundHistory;
   unresolvedMistakeCount: number;
   onToggleStep: (stepId: string) => void;
   onResetSteps: () => void;
@@ -39,6 +44,7 @@ export function OverviewTab({
   doneStepIds,
   doneMicroTaskIds,
   round1Metrics,
+  multiRoundHistory,
   unresolvedMistakeCount,
   onToggleStep,
   onResetSteps,
@@ -51,6 +57,7 @@ export function OverviewTab({
 
   const scorePreview = calculateCet4Score(savedScoreInputs);
   const round1Diag = diagnoseRound1(round1Metrics);
+  const nextDrillRound = multiRoundHistory.completedRounds.length + 2;
 
   const nextStep: GuidedSprintStep | undefined = GUIDED_SPRINT_STEPS.find(
     (s) => !doneStepIds.includes(s.id)
@@ -179,8 +186,14 @@ export function OverviewTab({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-[var(--status-green-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-green)]">
               <Target className="h-3.5 w-3.5" />
-              第二轮闭环 · 定点提问补漏
+              多轮闭环 · 当前第 {nextDrillRound} 轮定点补漏
             </span>
+            {multiRoundHistory.completedRounds.length > 0 && (
+              <span className="rounded-full bg-[var(--apple-blue-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--apple-blue)]">
+                已完成 {multiRoundHistory.completedRounds.length} 轮补漏（上次{' '}
+                {multiRoundHistory.completedRounds[multiRoundHistory.completedRounds.length - 1].accuracyPct}%）
+              </span>
+            )}
             {unresolvedMistakeCount > 0 && (
               <span className="rounded-full bg-[var(--status-red-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-red)]">
                 待攻克错题 {unresolvedMistakeCount} 道
@@ -217,7 +230,7 @@ export function OverviewTab({
           className="self-start md:self-center shrink-0 inline-flex items-center gap-2 rounded-full bg-[var(--ink-primary)] hover:opacity-90 px-5 py-3 text-xs sm:text-sm font-semibold text-[var(--apple-card)] transition-opacity"
         >
           <Target className="h-4 w-4" />
-          进入第二轮定点提问
+          开启第 {nextDrillRound} 轮定点补漏
           <ArrowRight className="h-4 w-4" />
         </button>
       </section>
