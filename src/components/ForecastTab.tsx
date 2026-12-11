@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronUp, Plus, Star } from 'lucide-react';
 import {
+  CAREFUL_QUESTION_TYPES,
+  EMPIRICAL_KPIS,
+  READING_DOMAIN_STATS,
+} from '../data/empiricalReportData';
+import {
   OBJECTIVE_HOTSPOTS,
   PAST_TOPIC_RECORDS,
   TRANSLATION_PREDICTIONS,
@@ -218,6 +223,108 @@ export function ForecastTab({
       {/* View 3: Past Trends & Objective Hotspots */}
       {view === 'trends' && (
         <div className="space-y-6">
+          {/* 7-Year 16-Exam 46-Set Empirical KPI Banner */}
+          <section className="apple-card rounded-3xl p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
+                  七年十六考 · 46 套真题实证全景解码（2020.07–2026.06）
+                </h2>
+                <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
+                  基于 0609x/CET46-Resources 全量去重校验：160 篇独立阅读 / 405 题、46 篇写作、46 篇翻译
+                </p>
+              </div>
+              <span className="rounded-full bg-[var(--apple-blue-soft)] px-3 py-1 text-xs font-semibold text-[var(--apple-blue)]">
+                实证计量统计
+              </span>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {EMPIRICAL_KPIS.map((kpi) => {
+                const accent =
+                  kpi.tone === 'amber'
+                    ? 'text-[var(--status-amber)]'
+                    : kpi.tone === 'green'
+                      ? 'text-[var(--status-green)]'
+                      : kpi.tone === 'red'
+                        ? 'text-[var(--status-red)]'
+                        : 'text-[var(--apple-blue)]';
+                return (
+                  <div
+                    key={kpi.label}
+                    className="rounded-2xl bg-[var(--apple-bg)] p-4 space-y-1 border border-[var(--apple-border)]"
+                  >
+                    <div className={`text-2xl font-bold tabular-nums tracking-tight ${accent}`}>
+                      {kpi.value}
+                    </div>
+                    <div className="text-xs font-semibold text-[var(--ink-primary)]">{kpi.label}</div>
+                    <div className="text-[11px] text-[var(--ink-secondary)] leading-snug">{kpi.sub}</div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Reading 7-domain distribution + Careful Reading 405 Qs breakdown */}
+            <div className="grid gap-5 lg:grid-cols-12 pt-2">
+              <div className="lg:col-span-7 rounded-2xl bg-[var(--apple-bg)] p-5 space-y-3">
+                <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
+                  160 篇独立阅读七大题材占比（前三大占 58.8%）
+                </h3>
+                <div className="space-y-2.5">
+                  {READING_DOMAIN_STATS.map((row, idx) => (
+                    <div key={row.domain} className="space-y-1">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-medium text-[var(--ink-primary)]">{row.domain}</span>
+                        <span className="tabular-nums font-semibold text-[var(--ink-secondary)]">
+                          {row.count} 篇 ({row.share}%)
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-[var(--apple-fill)] overflow-hidden">
+                        <div
+                          className="h-full rounded-full"
+                          style={{
+                            width: `${row.share * 4}%`,
+                            backgroundColor:
+                              idx < 3 ? 'var(--status-amber)' : 'var(--apple-blue)',
+                          }}
+                        />
+                      </div>
+                      <p className="text-[11px] text-[var(--ink-tertiary)]">{row.examples}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 rounded-2xl bg-[var(--apple-bg)] p-5 space-y-3">
+                <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
+                  仔细阅读 405 题设问分布（86.9% 考细节因果）
+                </h3>
+                <div className="space-y-2.5">
+                  {CAREFUL_QUESTION_TYPES.map((q, idx) => (
+                    <div
+                      key={q.type}
+                      className="rounded-xl bg-[var(--apple-card)] p-3 border border-[var(--apple-border)] space-y-1"
+                    >
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-semibold text-[var(--ink-primary)]">{q.type}</span>
+                        <span
+                          className={`tabular-nums font-bold ${
+                            idx === 0 ? 'text-[var(--status-amber)]' : 'text-[var(--ink-secondary)]'
+                          }`}
+                        >
+                          {q.share}% ({q.count}题)
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[var(--ink-secondary)] leading-relaxed">
+                        {q.tip}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
           <div className="grid gap-5 lg:grid-cols-12">
             <section className="lg:col-span-7 apple-card rounded-3xl p-6 space-y-4">
               <h2 className="text-lg font-semibold text-[var(--ink-primary)]">

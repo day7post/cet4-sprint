@@ -1,5 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertCircle, Check, CheckCircle2, Eye, EyeOff, Pause, Play, RotateCcw, Sparkles, Wrench } from 'lucide-react';
+import { WRITING_FUNCTIONAL_PHRASES_15 } from '../data/empiricalReportData';
 import { UPGRADE_PHRASES, WRITING_PROMPTS, WRITING_TEMPLATES } from '../data/writingData';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { countEnglishWords, parseClozeSegments } from '../utils/textHelpers';
@@ -39,6 +40,7 @@ export function WritingTab({
   const [memorizedIds, setMemorizedIds] = useLocalStorage<string[]>('cet4-writing-memorized', []);
   const [drafts, setDrafts] = useLocalStorage<Record<string, string>>('cet4-writing-drafts', {});
   const [showOutline, setShowOutline] = useState(true);
+  const [phraseStage, setPhraseStage] = useState<'opening' | 'body' | 'closing'>('opening');
 
   const [secondsLeft, setSecondsLeft] = useState(30 * 60);
   const [timerRunning, setTimerRunning] = useState(false);
@@ -592,6 +594,62 @@ export function WritingTab({
                     <span className="font-medium text-[var(--apple-blue)]">{up.advanced}</span>
                     <span className="ml-1 text-[var(--ink-secondary)]">{up.meaning}</span>
                   </button>
+                ))}
+              </div>
+            </div>
+            {/* 15 High-Reuse Functional Phrases Ledger (from 46-set empirical report) */}
+            <div className="rounded-2xl bg-[var(--apple-bg)] p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)]">
+                  <Sparkles className="h-3.5 w-3.5 text-[var(--apple-blue)]" />
+                  46 套真题 15 句高复用功能句式账本（点击一键插入写作框）
+                </span>
+                <div className="inline-flex rounded-lg bg-[var(--apple-fill)] p-0.5 text-[11px]">
+                  {(
+                    [
+                      { id: 'opening', label: '① 开篇 (5)' },
+                      { id: 'body', label: '② 论证 (5)' },
+                      { id: 'closing', label: '③ 举措与收尾 (5)' },
+                    ] as const
+                  ).map((st) => (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => setPhraseStage(st.id)}
+                      className={`rounded-md px-2.5 py-1 font-semibold transition-all ${
+                        phraseStage === st.id
+                          ? 'bg-[var(--apple-card)] text-[var(--apple-blue)] shadow-xs'
+                          : 'text-[var(--ink-secondary)]'
+                      }`}
+                    >
+                      {st.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                {WRITING_FUNCTIONAL_PHRASES_15.filter((p) => p.stage === phraseStage).map((p) => (
+                  <div
+                    key={p.id}
+                    className="rounded-xl bg-[var(--apple-card)] border border-[var(--apple-border)] p-3 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-semibold text-[var(--apple-blue)]">
+                        {p.useCase}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => insertPhrase(p.en)}
+                        className="rounded-full bg-[var(--apple-blue-soft)] hover:bg-[var(--apple-blue)] hover:text-white px-2.5 py-0.5 text-[11px] font-semibold text-[var(--apple-blue)] transition-colors shrink-0"
+                      >
+                        + 插入写作框
+                      </button>
+                    </div>
+                    <p className="font-passage text-xs leading-relaxed text-[var(--ink-primary)]">
+                      <ClickableEnglishText text={p.en} source={`高复用句式:${p.useCase}`} />
+                    </p>
+                  </div>
                 ))}
               </div>
             </div>
