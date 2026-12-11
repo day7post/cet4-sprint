@@ -11,6 +11,7 @@ export default defineConfig({
         manualChunks: {
           'react-vendor': ['react', 'react-dom'],
           'icons-vendor': ['lucide-react'],
+          'glossary-data': ['./src/data/fullWordGlossary.json', './src/data/synonymDictionary.ts'],
         },
       },
     },

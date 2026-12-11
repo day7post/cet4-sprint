@@ -7,6 +7,7 @@ import {
   WRITING_GENRE_STATS,
   WRITING_PREDICTIONS,
 } from '../data/forecastData';
+import { ClickableEnglishText } from './ClickableEnglishText';
 
 interface ForecastTabProps {
   onJumpToWriting: (templateId: string, promptId: string) => void;
@@ -94,7 +95,10 @@ export function ForecastTab({
                     高分开篇金句
                   </div>
                   <p className="font-passage text-[15px] leading-relaxed text-[var(--ink-primary)]">
-                    {item.openingHook}
+                    <ClickableEnglishText
+                      text={item.openingHook}
+                      source={`写作押题#${item.rank}`}
+                    />
                   </p>
                 </div>
 
@@ -176,7 +180,10 @@ export function ForecastTab({
                         {tp.sampleSentence.zh}
                       </p>
                       <p className="font-passage text-[15px] leading-relaxed text-[var(--apple-blue)]">
-                        {tp.sampleSentence.en}
+                        <ClickableEnglishText
+                          text={tp.sampleSentence.en}
+                          source={`翻译押题#${tp.rank}`}
+                        />
                       </p>
                     </div>
                   )}

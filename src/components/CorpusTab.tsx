@@ -318,7 +318,15 @@ export function CorpusTab({ onSaveWord, onUseSentenceInWriting }: CorpusTabProps
 
                 <div className="font-passage text-[16px] leading-8 text-[var(--ink-primary)]">
                   {segments.map((seg, idx) => {
-                    if (seg.type === 'text') return <span key={idx}>{seg.content}</span>;
+                    if (seg.type === 'text') {
+                      return (
+                        <ClickableEnglishText
+                          key={idx}
+                          text={seg.content}
+                          source={`高分好句:${sent.category}`}
+                        />
+                      );
+                    }
                     const key = `${sent.id}-${seg.id}`;
                     const shown = !clozeMode || revealedIds.includes(key);
                     return (

@@ -6,7 +6,17 @@ interface ClickableEnglishTextProps {
   className?: string;
 }
 
-const WORD_REGEX = /([A-Za-z][A-Za-z'-]*[A-Za-z]|[A-Za-z]{2,})/g;
+// Matches English words including single-letter 'a'/'A'/'I' and hyphenated/apostrophe words
+const WORD_REGEX = /([A-Za-z]+(?:['’-][A-Za-z]+)*)/g;
+
+function isClickableToken(token: string): boolean {
+  if (!/^[A-Za-z]+(?:['’-][A-Za-z]+)*$/.test(token)) return false;
+  if (token.length === 1) {
+    const low = token.toLowerCase();
+    return low === 'a' || low === 'i';
+  }
+  return true;
+}
 
 export function ClickableEnglishText({
   text,
@@ -21,7 +31,7 @@ export function ClickableEnglishText({
     <span className={className}>
       {parts.map((part, idx) => {
         if (!part) return null;
-        if (/^[A-Za-z][A-Za-z'-]*[A-Za-z]$/.test(part)) {
+        if (isClickableToken(part)) {
           return (
             <span
               key={idx}
@@ -31,7 +41,7 @@ export function ClickableEnglishText({
                 e.stopPropagation();
                 lookupWord(part, source);
               }}
-              title="点击查看英语近义词与释义"
+              title="点击查看中文释义与英语近义词"
               className="cursor-pointer rounded-sm transition-colors hover:bg-[var(--apple-blue-soft)] hover:text-[var(--apple-blue)] hover:underline decoration-[var(--apple-blue)]/40 underline-offset-2"
             >
               {part}

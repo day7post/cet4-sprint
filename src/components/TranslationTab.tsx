@@ -3,6 +3,7 @@ import { AlertCircle, CheckCircle2, Circle, Eye, EyeOff, Plus, ShieldCheck, Wren
 import { TRANSLATION_DRILLS, TRANSLATION_RULES, TRANSLATION_THEMES } from '../data/translationData';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { applyWritingFix, checkCet4Writing } from '../utils/writingChecker';
+import { ClickableEnglishText } from './ClickableEnglishText';
 
 interface TranslationTabProps {
   externalDrillId?: string;
@@ -326,7 +327,10 @@ export function TranslationTab({
                         ))}
                       </div>
                       <p className="font-passage text-[15px] leading-relaxed text-[var(--ink-primary)]">
-                        {sent.referenceEn}
+                        <ClickableEnglishText
+                          text={sent.referenceEn}
+                          source={`翻译真题:${activeDrill.title}`}
+                        />
                       </p>
                     </div>
                   )}

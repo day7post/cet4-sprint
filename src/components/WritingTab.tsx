@@ -6,6 +6,7 @@ import { countEnglishWords, parseClozeSegments } from '../utils/textHelpers';
 import { applyWritingFix, checkCet4Writing } from '../utils/writingChecker';
 import { evaluateCet4Essay } from '../utils/essayEvaluator';
 import type { WritingIssueBrief } from '../utils/roundMetrics';
+import { ClickableEnglishText } from './ClickableEnglishText';
 
 interface WritingTabProps {
   externalTemplateId?: string;
@@ -267,7 +268,13 @@ export function WritingTab({
             ) : (
               segments.map((seg, idx) => {
                 if (seg.type === 'text') {
-                  return <span key={idx}>{seg.content}</span>;
+                  return (
+                    <ClickableEnglishText
+                      key={idx}
+                      text={seg.content}
+                      source={`写作模板:${activeTemplate.genre}`}
+                    />
+                  );
                 }
                 const isShown = mode === 'read' || revealedBlanks.includes(seg.id);
                 return (

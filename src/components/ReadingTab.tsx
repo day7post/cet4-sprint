@@ -7,6 +7,7 @@ import {
   LONG_MATCH_DRILL,
 } from '../data/readingData';
 import type { MistakeItem } from '../utils/mistakeStore';
+import { ClickableEnglishText } from './ClickableEnglishText';
 
 interface ReadingTabProps {
   onSaveWord: (word: string, meaning: string, source: string) => void;
@@ -80,21 +81,7 @@ export function ReadingTab({
 
   const renderClickableTokens = (text: string, sourceLabel: string) => {
     if (!tapLookupMode) return text;
-    return text.split(/(\s+)/).map((part, idx) => {
-      if (/^\s+$/.test(part)) return part;
-      return (
-        <span
-          key={idx}
-          onClick={(e) => {
-            e.stopPropagation();
-            handleWordCapture(part, sourceLabel);
-          }}
-          className="cursor-pointer rounded px-0.5 transition-colors hover:bg-[var(--apple-blue-soft)] hover:text-[var(--apple-blue)] hover:underline decoration-[var(--apple-blue)]/40 underline-offset-2"
-        >
-          {part}
-        </span>
-      );
-    });
+    return <ClickableEnglishText text={text} source={`阅读:${sourceLabel}`} />;
   };
 
   return (
@@ -373,7 +360,7 @@ export function ReadingTab({
                   <div key={st.id} className="rounded-2xl bg-[var(--apple-bg)] p-4 space-y-2.5">
                     <p className="font-passage text-sm leading-relaxed text-[var(--ink-primary)]">
                       <span className="font-sans font-semibold mr-1.5">{st.id}.</span>
-                      {st.statement}
+                      {renderClickableTokens(st.statement, LONG_MATCH_DRILL.title)}
                     </p>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap gap-1.5">

@@ -1,6 +1,10 @@
+import fullWordGlossaryRaw from '../data/fullWordGlossary.json';
 import { SYNONYM_DICTIONARY, type SynonymEntry, type SynonymItem } from '../data/synonymDictionary';
 import { VOCAB_ITEMS } from '../data/vocabData';
 import { normalizeClickedWord } from './textHelpers';
+
+type CompactGlossaryEntry = [string, string] | [string, string, string[]];
+const FULL_WORD_GLOSSARY = fullWordGlossaryRaw as unknown as Record<string, CompactGlossaryEntry>;
 
 export interface WordLookupResult {
   word: string;
@@ -12,7 +16,7 @@ export interface WordLookupResult {
   synonyms: SynonymItem[];
   cet4Tip?: string;
   example?: string;
-  source: 'offline-dict' | 'vocab-deck' | 'reverse-synonym' | 'online' | 'unknown';
+  source: 'offline-dict' | 'vocab-deck' | 'reverse-synonym' | 'full-glossary' | 'online' | 'unknown';
 }
 
 const IRREGULAR_LEMMAS: Record<string, string> = {
@@ -159,7 +163,6 @@ function ensureIndexes() {
     if (!vocabMap.has(key)) {
       vocabMap.set(key, item);
     }
-    // Also index first word of paraphrase pairs like "reduce = cut down"
     const eqParts = key.split(/=|\/|→/).map((s) => s.trim());
     if (eqParts.length > 1) {
       for (const p of eqParts) {
@@ -171,16 +174,32 @@ function ensureIndexes() {
   }
 }
 
+function quickZhForWord(word: string): string {
+  const low = word.toLowerCase().trim();
+  const d = dictMap?.get(low);
+  if (d) return d.zh;
+  const g = FULL_WORD_GLOSSARY[low];
+  if (g) return g[1];
+  const v = vocabMap?.get(low);
+  if (v) return v.meaning;
+  return '英文近义表达';
+}
+
 export function getCandidateLemmas(word: string): string[] {
   const clean = normalizeClickedWord(word);
   if (!clean) return [];
   const candidates = new Set<string>([clean]);
 
+  // Handle possessive or contractions like student's -> student, don't -> do
+  if (clean.includes("'") || clean.includes('’')) {
+    const base = clean.split(/['’]/)[0];
+    if (base) candidates.add(base);
+  }
+
   if (IRREGULAR_LEMMAS[clean]) {
     candidates.add(IRREGULAR_LEMMAS[clean]);
   }
 
-  // Common English inflectional / derivational suffixes
   if (clean.endsWith('ies') && clean.length > 4) {
     candidates.add(`${clean.slice(0, -3)}y`);
   }
@@ -197,7 +216,6 @@ export function getCandidateLemmas(word: string): string[] {
   if (clean.endsWith('ed') && clean.length > 4) {
     candidates.add(clean.slice(0, -2));
     candidates.add(clean.slice(0, -1));
-    // Doubled consonant (e.g. stopped -> stop, planned -> plan)
     if (clean.length > 5 && clean[clean.length - 3] === clean[clean.length - 4]) {
       candidates.add(clean.slice(0, -3));
     }
@@ -230,11 +248,12 @@ export function getCandidateLemmas(word: string): string[] {
 export function lookupWordSync(rawToken: string): WordLookupResult | null {
   ensureIndexes();
   const clean = normalizeClickedWord(rawToken);
-  if (!clean || clean.length < 2) return null;
+  if (!clean) return null;
+  if (clean.length < 2 && clean !== 'a' && clean !== 'i') return null;
 
   const candidates = getCandidateLemmas(clean);
 
-  // 1. Direct or lemmatized hit in SYNONYM_DICTIONARY
+  // 1. Direct or lemmatized hit in curated CET-4 SYNONYM_DICTIONARY
   for (const cand of candidates) {
     const entry = dictMap!.get(cand);
     if (entry) {
@@ -243,6 +262,7 @@ export function lookupWordSync(rawToken: string): WordLookupResult | null {
         word: clean,
         matchedLemma: entry.word,
         pos: entry.pos,
+        phonetic: vocabExtra?.phonetic,
         zh: entry.zh,
         synonyms: entry.synonyms,
         cet4Tip: entry.cet4Tip || (vocabExtra?.tag ? `四级高频考点：${vocabExtra.tag}` : undefined),
@@ -252,7 +272,31 @@ export function lookupWordSync(rawToken: string): WordLookupResult | null {
     }
   }
 
-  // 2. Reverse hit: clicked word is listed as a synonym of one or more core entries
+  // 2. Direct or lemmatized hit in 1,525-word FULL_WORD_GLOSSARY (100% app text coverage)
+  for (const cand of candidates) {
+    const g = FULL_WORD_GLOSSARY[cand];
+    if (g) {
+      const [pos, zh, rawSyns] = g;
+      const vocabExtra = vocabMap!.get(cand) || vocabMap!.get(clean);
+      const synonyms: SynonymItem[] = (rawSyns || []).map((w) => ({
+        word: w,
+        zh: quickZhForWord(w),
+      }));
+      return {
+        word: clean,
+        matchedLemma: cand,
+        pos,
+        phonetic: vocabExtra?.phonetic,
+        zh,
+        synonyms,
+        cet4Tip: vocabExtra?.tag ? `四级高频考点：${vocabExtra.tag}` : undefined,
+        example: vocabExtra?.example,
+        source: 'full-glossary',
+      };
+    }
+  }
+
+  // 3. Reverse hit: clicked word is listed as a synonym of one or more core entries
   for (const cand of candidates) {
     const parents = reverseMap!.get(cand);
     if (parents && parents.length > 0) {
@@ -261,7 +305,6 @@ export function lookupWordSync(rawToken: string): WordLookupResult | null {
       const siblingSynonyms: SynonymItem[] = [];
       const seen = new Set<string>([cand]);
 
-      // Add parent headword first
       if (!seen.has(primary.word.toLowerCase())) {
         seen.add(primary.word.toLowerCase());
         siblingSynonyms.push({
@@ -271,7 +314,6 @@ export function lookupWordSync(rawToken: string): WordLookupResult | null {
         });
       }
 
-      // Add sibling synonyms from parent entries
       for (const parent of parents) {
         for (const s of parent.synonyms) {
           const sk = s.word.toLowerCase();
@@ -287,6 +329,7 @@ export function lookupWordSync(rawToken: string): WordLookupResult | null {
         word: clean,
         matchedLemma: cand,
         pos: primary.pos,
+        phonetic: vocabExtra?.phonetic,
         zh: selfMeta?.zh || vocabExtra?.meaning || primary.zh,
         synonyms: siblingSynonyms.slice(0, 6),
         cet4Tip:
@@ -299,11 +342,10 @@ export function lookupWordSync(rawToken: string): WordLookupResult | null {
     }
   }
 
-  // 3. Fallback to VOCAB_ITEMS (247 curated CET-4 words)
+  // 4. Fallback to VOCAB_ITEMS (247 curated CET-4 words)
   for (const cand of candidates) {
     const item = vocabMap!.get(cand);
     if (item) {
-      // Extract any English synonyms if this is a paraphrase entry
       const eqParts = item.word
         .split(/=|\/|→/)
         .map((s) => s.trim())
@@ -311,6 +353,8 @@ export function lookupWordSync(rawToken: string): WordLookupResult | null {
       return {
         word: clean,
         matchedLemma: cand,
+        pos: item.pos,
+        phonetic: item.phonetic,
         zh: item.meaning,
         synonyms: eqParts.map((w) => ({ word: w, zh: item.meaning, nuance: '四级真题同义替换' })),
         cet4Tip: item.tag ? `四级高频考点：${item.tag}` : undefined,
@@ -328,7 +372,7 @@ export function lookupWordSync(rawToken: string): WordLookupResult | null {
   };
 }
 
-// In-memory cache for optional online fallback (dictionaryapi.dev)
+// In-memory cache for optional online fallback (dictionaryapi.dev) for IPA phonetic & rare words
 const onlineCache = new Map<string, Partial<WordLookupResult> | null>();
 
 interface FreeDictApiEntry {
@@ -396,7 +440,7 @@ export async function fetchOnlineWordFallback(
       enDefinition,
       synonyms: Array.from(synSet)
         .slice(0, 6)
-        .map((w) => ({ word: w, zh: '英文近义表达' })),
+        .map((w) => ({ word: w, zh: quickZhForWord(w) })),
       source: 'online',
     };
     onlineCache.set(clean, parsed);

@@ -34,6 +34,15 @@ describe('wordLookup', () => {
     expect(reverse!.synonyms.length).toBeGreaterThan(0);
   });
 
+  it('covers function words and single-letter words like the, a, I, and originally', () => {
+    for (const w of ['the', 'a', 'I', 'originally', 'submission', 'deadline']) {
+      const res = lookupWordSync(w);
+      expect(res).not.toBeNull();
+      expect(res!.source).not.toBe('unknown');
+      expect(res!.zh).toBeTruthy();
+    }
+  });
+
   it('returns unknown gracefully for nonsense tokens without throwing', () => {
     const res = lookupWordSync('xyzqwert');
     expect(res).not.toBeNull();

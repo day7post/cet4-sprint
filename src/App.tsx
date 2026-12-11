@@ -151,15 +151,17 @@ export default function App() {
 
   const lookupWord = useCallback((rawWord: string, sourceLabel = '全站查词') => {
     const clean = normalizeClickedWord(rawWord);
-    if (!clean || clean.length < 2) return;
+    if (!clean || (clean.length < 2 && clean !== 'a' && clean !== 'i')) return;
     setLookupState({ word: clean, source: sourceLabel, history: [] });
-    setRound1Metrics((prev) => {
-      if (prev.lookedUpWords.includes(clean)) return prev;
-      return {
-        ...prev,
-        lookedUpWords: [clean, ...prev.lookedUpWords].slice(0, 30),
-      };
-    });
+    if (clean.length >= 3) {
+      setRound1Metrics((prev) => {
+        if (prev.lookedUpWords.includes(clean)) return prev;
+        return {
+          ...prev,
+          lookedUpWords: [clean, ...prev.lookedUpWords].slice(0, 30),
+        };
+      });
+    }
   }, [setRound1Metrics]);
 
   const handleSelectSynonym = useCallback((synWord: string) => {
