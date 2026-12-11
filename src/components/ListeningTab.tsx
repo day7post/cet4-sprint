@@ -54,6 +54,7 @@ export function ListeningTab() {
 
   const activeSet = LISTENING_SETS.find((s) => s.id === activeSetId) || LISTENING_SETS[0];
   const audioMeta = AUDIO_MANIFEST[activeSet.id];
+  const resolvedAudioSrc = `${import.meta.env.BASE_URL}${(audioMeta?.audioUrl || `/audio/${activeSet.id}.mp3`).replace(/^\//, '')}`;
 
   useEffect(() => {
     setAnswers({});
@@ -190,7 +191,7 @@ export function ListeningTab() {
             <audio
               ref={examAudioRef}
               key={activeSet.id}
-              src={audioMeta?.audioUrl || `/audio/${activeSet.id}.mp3`}
+              src={resolvedAudioSrc}
               preload="metadata"
               onLoadedMetadata={() => {
                 setExamDuration(examAudioRef.current?.duration || audioMeta?.totalDuration || 0);

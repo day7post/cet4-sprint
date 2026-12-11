@@ -21,6 +21,7 @@ export function CorpusTab({ onSaveWord, onUseSentenceInWriting }: CorpusTabProps
   const [stopAtSec, setStopAtSec] = useState<number | null>(null);
 
   const trackMeta = section === 'listening' ? CORPUS_AUDIO.listening : CORPUS_AUDIO.writing;
+  const resolvedTrackSrc = `${import.meta.env.BASE_URL}${trackMeta.audioUrl.replace(/^\//, '')}`;
   const scenes = ['全部', ...Array.from(new Set(LISTENING_CORPUS.map((i) => i.scene)))];
   const filteredListening =
     sceneFilter === '全部'
@@ -78,7 +79,7 @@ export function CorpusTab({ onSaveWord, onUseSentenceInWriting }: CorpusTabProps
       <audio
         ref={audioRef}
         key={section}
-        src={trackMeta.audioUrl}
+        src={resolvedTrackSrc}
         preload="metadata"
         onTimeUpdate={() => {
           const el = audioRef.current;
