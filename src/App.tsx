@@ -1,10 +1,7 @@
-import { useEffect, useState } from 'react';
-import { ForecastTab } from './components/ForecastTab';
+import { Suspense, lazy, useEffect, useState } from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Header } from './components/Header';
 import { OverviewTab } from './components/OverviewTab';
-import { PracticeTab } from './components/PracticeTab';
-import { VocabDrawer } from './components/VocabDrawer';
-import { VocabHubTab } from './components/VocabHubTab';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import type { PracticeSubTab, SavedWord, TabId, VocabSubTab } from './types/cet4';
 import {
@@ -14,7 +11,30 @@ import {
   type MistakeItem,
 } from './utils/mistakeStore';
 
+const ForecastTab = lazy(() =>
+  import('./components/ForecastTab').then((m) => ({ default: m.ForecastTab }))
+);
+const PracticeTab = lazy(() =>
+  import('./components/PracticeTab').then((m) => ({ default: m.PracticeTab }))
+);
+const VocabHubTab = lazy(() =>
+  import('./components/VocabHubTab').then((m) => ({ default: m.VocabHubTab }))
+);
+const VocabDrawer = lazy(() =>
+  import('./components/VocabDrawer').then((m) => ({ default: m.VocabDrawer }))
+);
+
 const VALID_TABS: TabId[] = ['home', 'forecast', 'practice', 'vocab'];
+
+function TabSkeleton() {
+  return (
+    <div className="space-y-4 animate-pulse pt-2" aria-busy="true" aria-label="加载模块中">
+      <div className="h-8 w-56 rounded-2xl bg-[var(--apple-fill)]" />
+      <div className="h-4 w-96 max-w-full rounded-xl bg-[var(--apple-fill)]" />
+      <div className="h-64 w-full rounded-3xl bg-[var(--apple-card)] border border-[var(--apple-border)]" />
+    </div>
+  );
+}
 
 export default function App() {
   const [rawActiveTab, setRawActiveTab] = useLocalStorage<string>('cet4-active-tab', 'home');
@@ -71,6 +91,26 @@ export default function App() {
     }
   }, [theme]);
 
+  // Debounced (800ms) optional local backend backup sync with AbortController (silent no-op on static GitHub Pages)
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.location.hostname !== 'localhost') return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      fetch('http://127.0.0.1:5174/api/progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ savedWords, mistakes }),
+        signal: controller.signal,
+      }).catch(() => {
+        // Local API server not running; localStorage remains primary store
+      });
+    }, 800);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [savedWords, mistakes]);
+
   const selectTab = (tab: TabId) => {
     setRawActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -111,18 +151,6 @@ export default function App() {
     selectTab(tab);
   };
 
-  // Optional local backend backup sync (silent no-op on static GitHub Pages)
-  useEffect(() => {
-    if (typeof window === 'undefined' || window.location.hostname !== 'localhost') return;
-    fetch('http://127.0.0.1:5174/api/progress', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ savedWords, mistakes }),
-    }).catch(() => {
-      // Local API server not running; localStorage remains primary store
-    });
-  }, [savedWords, mistakes]);
-
   const handleRecordMistakes = (incoming: MistakeItem[]) => {
     setMistakes((prev) => upsertMistakes(prev, incoming));
     showToast(`已自动收录 ${incoming.length} 道错题到错题急救本`);
@@ -161,49 +189,69 @@ export default function App() {
       />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 sm:px-6 py-8">
-        {activeTab === 'home' && <OverviewTab onNavigateStep={handleNavigateStep} />}
+        {activeTab === 'home' && (
+          <ErrorBoundary scopeName="今日冲刺">
+            <OverviewTab onNavigateStep={handleNavigateStep} />
+          </ErrorBoundary>
+        )}
         {activeTab === 'forecast' && (
-          <ForecastTab
-            onJumpToWriting={handleJumpToWriting}
-            onJumpToTranslation={handleJumpToTranslation}
-            onSaveWord={handleSaveWord}
-          />
+          <ErrorBoundary scopeName="考前押题">
+            <Suspense fallback={<TabSkeleton />}>
+              <ForecastTab
+                onJumpToWriting={handleJumpToWriting}
+                onJumpToTranslation={handleJumpToTranslation}
+                onSaveWord={handleSaveWord}
+              />
+            </Suspense>
+          </ErrorBoundary>
         )}
         {activeTab === 'practice' && (
-          <PracticeTab
-            subTab={practiceSubTab}
-            onSelectSubTab={setPracticeSubTab}
-            writingTarget={writingTarget}
-            injectedSentence={injectedSentence}
-            translationDrillId={translationDrillId}
-            onSaveWord={handleSaveWord}
-            onRecordMistakes={handleRecordMistakes}
-          />
+          <ErrorBoundary scopeName="专项训练">
+            <Suspense fallback={<TabSkeleton />}>
+              <PracticeTab
+                subTab={practiceSubTab}
+                onSelectSubTab={setPracticeSubTab}
+                writingTarget={writingTarget}
+                injectedSentence={injectedSentence}
+                translationDrillId={translationDrillId}
+                onSaveWord={handleSaveWord}
+                onRecordMistakes={handleRecordMistakes}
+              />
+            </Suspense>
+          </ErrorBoundary>
         )}
         {activeTab === 'vocab' && (
-          <VocabHubTab
-            subTab={vocabSubTab}
-            onSelectSubTab={setVocabSubTab}
-            onSaveWord={handleSaveWord}
-            onUseSentenceInWriting={handleUseSentenceInWriting}
-          />
+          <ErrorBoundary scopeName="词卡与真题">
+            <Suspense fallback={<TabSkeleton />}>
+              <VocabHubTab
+                subTab={vocabSubTab}
+                onSelectSubTab={setVocabSubTab}
+                onSaveWord={handleSaveWord}
+                onUseSentenceInWriting={handleUseSentenceInWriting}
+              />
+            </Suspense>
+          </ErrorBoundary>
         )}
       </main>
 
       <footer className="py-8 text-center text-xs text-[var(--ink-tertiary)] no-print">
-        四级高分冲刺 · 本地离线运行，进度自动保存 · 保 425 · 冲 500+
+        四级高分冲刺 · 本地离线缓存支持，进度自动保存 · 保 425 · 冲 500+
       </footer>
 
-      <VocabDrawer
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        words={savedWords}
-        onRemoveWord={handleRemoveWord}
-        onClearAll={() => setSavedWords([])}
-        mistakes={mistakes}
-        onToggleMistakeResolved={(id) => setMistakes((prev) => toggleMistakeResolved(prev, id))}
-        onClearMistakes={() => setMistakes([])}
-      />
+      {drawerOpen && (
+        <Suspense fallback={null}>
+          <VocabDrawer
+            open={drawerOpen}
+            onClose={() => setDrawerOpen(false)}
+            words={savedWords}
+            onRemoveWord={handleRemoveWord}
+            onClearAll={() => setSavedWords([])}
+            mistakes={mistakes}
+            onToggleMistakeResolved={(id) => setMistakes((prev) => toggleMistakeResolved(prev, id))}
+            onClearMistakes={() => setMistakes([])}
+          />
+        </Suspense>
+      )}
 
       {toast && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[var(--ink-primary)] px-4 py-2 text-xs font-medium text-[var(--apple-card)] shadow-lg">

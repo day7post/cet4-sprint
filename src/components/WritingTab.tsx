@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertCircle, Check, CheckCircle2, Eye, EyeOff, Pause, Play, RotateCcw, Sparkles, Wrench } from 'lucide-react';
 import { UPGRADE_PHRASES, WRITING_PROMPTS, WRITING_TEMPLATES } from '../data/writingData';
 import { useLocalStorage } from '../hooks/useLocalStorage';
@@ -82,9 +82,10 @@ export function WritingTab({
   );
 
   const currentDraft = drafts[activePrompt.id] || '';
+  const deferredDraft = useDeferredValue(currentDraft);
   const wordCount = useMemo(() => countEnglishWords(currentDraft), [currentDraft]);
-  const writingIssues = useMemo(() => checkCet4Writing(currentDraft), [currentDraft]);
-  const essayEval = useMemo(() => evaluateCet4Essay(currentDraft), [currentDraft]);
+  const writingIssues = useMemo(() => checkCet4Writing(deferredDraft), [deferredDraft]);
+  const essayEval = useMemo(() => evaluateCet4Essay(deferredDraft), [deferredDraft]);
 
   const toggleBlank = (id: number) => {
     setRevealedBlanks((prev) =>

@@ -1,0 +1,9 @@
+{
+  "name": "四级急救 · CET-4 高分冲刺",
+  "short_name": "四级冲刺",
+  "description": "离线可用的 Apple HIG 风格大学英语四级（CET-4）考前冲刺工作台",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F5F5F7",
+  "theme_color": "#0071E3"
+}
