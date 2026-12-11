@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Eye, EyeOff, Headphones, Pause, Play, Plus, Volume2 } from 'lucide-react';
 import { CORPUS_AUDIO } from '../data/corpusAudioManifest';
 import { LISTENING_CORPUS, WRITING_SENTENCES } from '../data/corpusData';
+import { useWordLookup } from '../context/WordLookupContext';
 import { parseClozeSegments } from '../utils/textHelpers';
+import { ClickableEnglishText } from './ClickableEnglishText';
 
 interface CorpusTabProps {
   onSaveWord: (word: string, meaning: string, source: string) => void;
@@ -10,6 +12,7 @@ interface CorpusTabProps {
 }
 
 export function CorpusTab({ onSaveWord, onUseSentenceInWriting }: CorpusTabProps) {
+  const { lookupWord } = useWordLookup();
   const [section, setSection] = useState<'listening' | 'writing'>('listening');
   const [sceneFilter, setSceneFilter] = useState<string>('全部');
   const [clozeMode, setClozeMode] = useState(true);
@@ -215,7 +218,10 @@ export function CorpusTab({ onSaveWord, onUseSentenceInWriting }: CorpusTabProps
                   </div>
 
                   <p className="font-passage text-[15px] leading-relaxed text-[var(--ink-primary)]">
-                    {item.en}
+                    <ClickableEnglishText
+                      text={item.en}
+                      source={`听力语料:${item.scene}`}
+                    />
                   </p>
                   <p className="text-xs text-[var(--ink-secondary)]">{item.zh}</p>
 
@@ -226,15 +232,28 @@ export function CorpusTab({ onSaveWord, onUseSentenceInWriting }: CorpusTabProps
 
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {item.keywords.map((kw) => (
-                      <button
+                      <div
                         key={kw}
-                        type="button"
-                        onClick={() => onSaveWord(kw, item.paraphrase, `听力语料:${item.scene}`)}
-                        className="inline-flex items-center gap-1 rounded-full bg-[var(--apple-fill)] hover:bg-[var(--apple-fill-hover)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-primary)]"
+                        className="inline-flex items-center rounded-full bg-[var(--apple-fill)] text-[11px] font-medium text-[var(--ink-primary)] overflow-hidden"
                       >
-                        {kw}
-                        <Plus className="h-3 w-3 text-[var(--apple-blue)]" />
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => lookupWord(kw, `听力语料:${item.scene}`)}
+                          title="点击查英语近义词"
+                          className="px-2.5 py-1 hover:bg-[var(--apple-blue-soft)] hover:text-[var(--apple-blue)] transition-colors"
+                        >
+                          {kw}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onSaveWord(kw, item.paraphrase, `听力语料:${item.scene}`)}
+                          aria-label={`收藏 ${kw}`}
+                          title="加入生词本"
+                          className="pr-2 pl-1 py-1 hover:bg-[var(--apple-fill-hover)] text-[var(--apple-blue)]"
+                        >
+                          <Plus className="h-3 w-3" />
+                        </button>
+                      </div>
                     ))}
                   </div>
                 </article>

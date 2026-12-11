@@ -1,15 +1,19 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { GuidedSprintBar } from './components/GuidedSprintBar';
 import { Header } from './components/Header';
 import { OverviewTab } from './components/OverviewTab';
+import { WordLookupContext } from './context/WordLookupContext';
+import { GUIDED_SPRINT_STEPS } from './data/sprintPlan';
 import { useLocalStorage } from './hooks/useLocalStorage';
-import type { PracticeSubTab, SavedWord, TabId, VocabSubTab } from './types/cet4';
+import type { GuidedSprintStep, PracticeSubTab, SavedWord, TabId, VocabSubTab } from './types/cet4';
 import {
   countUnresolvedMistakes,
   toggleMistakeResolved,
   upsertMistakes,
   type MistakeItem,
 } from './utils/mistakeStore';
+import { normalizeClickedWord } from './utils/textHelpers';
 
 const ForecastTab = lazy(() =>
   import('./components/ForecastTab').then((m) => ({ default: m.ForecastTab }))
@@ -22,6 +26,9 @@ const VocabHubTab = lazy(() =>
 );
 const VocabDrawer = lazy(() =>
   import('./components/VocabDrawer').then((m) => ({ default: m.VocabDrawer }))
+);
+const WordLookupPopover = lazy(() =>
+  import('./components/WordLookupPopover').then((m) => ({ default: m.WordLookupPopover }))
 );
 
 const VALID_TABS: TabId[] = ['home', 'forecast', 'practice', 'vocab'];
@@ -51,6 +58,13 @@ export default function App() {
     'corpus'
   );
 
+  // Shared 6-step guided progress state (syncs Homepage <-> GuidedSprintBar)
+  const [doneStepIds, setDoneStepIds] = useLocalStorage<string[]>('cet4-guided-steps-done', []);
+  const [doneMicroTaskIds, setDoneMicroTaskIds] = useLocalStorage<string[]>(
+    'cet4-guided-microtasks-done',
+    []
+  );
+
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
       return 'dark';
@@ -66,6 +80,17 @@ export default function App() {
   const [mistakes, setMistakes] = useLocalStorage<MistakeItem[]>('cet4-mistakes', []);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+
+  // Global click-to-lookup English synonyms popover state
+  const [lookupState, setLookupState] = useState<{
+    word: string | null;
+    source: string;
+    history: string[];
+  }>({
+    word: null,
+    source: '全站查词',
+    history: [],
+  });
 
   const [writingTarget, setWritingTarget] = useState<{
     templateId?: string;
@@ -99,7 +124,7 @@ export default function App() {
       fetch('http://127.0.0.1:5174/api/progress', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ savedWords, mistakes }),
+        body: JSON.stringify({ savedWords, mistakes, doneStepIds, doneMicroTaskIds }),
         signal: controller.signal,
       }).catch(() => {
         // Local API server not running; localStorage remains primary store
@@ -109,7 +134,51 @@ export default function App() {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [savedWords, mistakes]);
+  }, [savedWords, mistakes, doneStepIds, doneMicroTaskIds]);
+
+  const lookupWord = useCallback((rawWord: string, sourceLabel = '全站查词') => {
+    const clean = normalizeClickedWord(rawWord);
+    if (!clean || clean.length < 2) return;
+    setLookupState({ word: clean, source: sourceLabel, history: [] });
+  }, []);
+
+  const handleSelectSynonym = useCallback((synWord: string) => {
+    const clean = normalizeClickedWord(synWord);
+    if (!clean || clean.length < 2) return;
+    setLookupState((prev) => ({
+      word: clean,
+      source: prev.source,
+      history: prev.word ? [...prev.history, prev.word] : prev.history,
+    }));
+  }, []);
+
+  const handleLookupBack = useCallback(() => {
+    setLookupState((prev) => {
+      if (prev.history.length === 0) return prev;
+      const nextHistory = [...prev.history];
+      const previousWord = nextHistory.pop() ?? null;
+      return { ...prev, word: previousWord, history: nextHistory };
+    });
+  }, []);
+
+  // Global double-click fallback on any English word outside inputs/textareas
+  useEffect(() => {
+    const onDblClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        !target ||
+        target.closest('input, textarea, [contenteditable="true"], [role="dialog"]')
+      ) {
+        return;
+      }
+      const selected = window.getSelection()?.toString().trim() || '';
+      if (selected && /^[A-Za-z'-]{2,32}$/.test(selected)) {
+        lookupWord(selected, '双击查词');
+      }
+    };
+    document.addEventListener('dblclick', onDblClick);
+    return () => document.removeEventListener('dblclick', onDblClick);
+  }, [lookupWord]);
 
   const selectTab = (tab: TabId) => {
     setRawActiveTab(tab);
@@ -120,7 +189,7 @@ export default function App() {
     setToast(msg);
     window.setTimeout(() => {
       setToast((current) => (current === msg ? null : current));
-    }, 2200);
+    }, 2400);
   };
 
   const handleSaveWord = (word: string, meaning: string, source: string) => {
@@ -132,7 +201,7 @@ export default function App() {
         showToast(`「${normalized}」已在生词本中`);
         return prev;
       }
-      showToast(`已收录「${normalized}」`);
+      showToast(`已收录「${normalized}」到生词本`);
       return [{ word: normalized, meaning, source, addedAt: Date.now() }, ...prev];
     });
   };
@@ -150,6 +219,51 @@ export default function App() {
     if (nextVocab) setVocabSubTab(nextVocab);
     selectTab(tab);
   };
+
+  const handleToggleStep = (stepId: string) => {
+    setDoneStepIds((prev) =>
+      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId]
+    );
+  };
+
+  const handleToggleMicroTask = (taskId: string) => {
+    setDoneMicroTaskIds((prev) =>
+      prev.includes(taskId) ? prev.filter((id) => id !== taskId) : [...prev, taskId]
+    );
+  };
+
+  const handleSelectGuidedStep = (step: GuidedSprintStep) => {
+    handleNavigateStep(step.targetTab, step.practiceSubTab, step.vocabSubTab);
+  };
+
+  const handleCompleteAndAdvance = (step: GuidedSprintStep) => {
+    setDoneStepIds((prev) => (prev.includes(step.id) ? prev : [...prev, step.id]));
+    const taskIds = step.microTasks.map((t) => t.id);
+    setDoneMicroTaskIds((prev) => Array.from(new Set([...prev, ...taskIds])));
+
+    const idx = GUIDED_SPRINT_STEPS.findIndex((s) => s.id === step.id);
+    const nextStep = idx >= 0 ? GUIDED_SPRINT_STEPS[idx + 1] : undefined;
+    if (nextStep) {
+      handleNavigateStep(nextStep.targetTab, nextStep.practiceSubTab, nextStep.vocabSubTab);
+      showToast(`第 ${step.stepNumber} 步已通关！进入第 ${nextStep.stepNumber} 步：${nextStep.shortTitle}`);
+    } else {
+      selectTab('home');
+      showToast('全部 6 步考前冲刺已通关！今晚早点休息，明早稳过！');
+    }
+  };
+
+  // Infer which guided step matches the current page (or fallback to first incomplete step)
+  const activeGuidedStepIndex = useMemo(() => {
+    const exact = GUIDED_SPRINT_STEPS.findIndex((s) => {
+      if (s.targetTab !== activeTab) return false;
+      if (activeTab === 'practice') return s.practiceSubTab === practiceSubTab;
+      if (activeTab === 'vocab') return s.vocabSubTab === vocabSubTab;
+      return true;
+    });
+    if (exact >= 0) return exact;
+    const firstTodo = GUIDED_SPRINT_STEPS.findIndex((s) => !doneStepIds.includes(s.id));
+    return firstTodo >= 0 ? firstTodo : GUIDED_SPRINT_STEPS.length - 1;
+  }, [activeTab, practiceSubTab, vocabSubTab, doneStepIds]);
 
   const handleRecordMistakes = (incoming: MistakeItem[]) => {
     setMistakes((prev) => upsertMistakes(prev, incoming));
@@ -175,89 +289,127 @@ export default function App() {
     selectTab('practice');
   };
 
+  const lookupContextValue = useMemo(() => ({ lookupWord }), [lookupWord]);
+
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--apple-bg)] text-[var(--ink-primary)]">
-      <Header
-        activeTab={activeTab}
-        onSelectTab={selectTab}
-        theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-        savedCount={savedWords.length + countUnresolvedMistakes(mistakes)}
-        onOpenVocabDrawer={() => setDrawerOpen(true)}
-        examTimeIso={examTimeIso}
-        onChangeExamTime={setExamTimeIso}
-      />
+    <WordLookupContext.Provider value={lookupContextValue}>
+      <div className="min-h-screen flex flex-col bg-[var(--apple-bg)] text-[var(--ink-primary)]">
+        <Header
+          activeTab={activeTab}
+          onSelectTab={selectTab}
+          theme={theme}
+          onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+          savedCount={savedWords.length + countUnresolvedMistakes(mistakes)}
+          onOpenVocabDrawer={() => setDrawerOpen(true)}
+          examTimeIso={examTimeIso}
+          onChangeExamTime={setExamTimeIso}
+        />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 sm:px-6 py-8">
-        {activeTab === 'home' && (
-          <ErrorBoundary scopeName="今日冲刺">
-            <OverviewTab onNavigateStep={handleNavigateStep} />
-          </ErrorBoundary>
-        )}
-        {activeTab === 'forecast' && (
-          <ErrorBoundary scopeName="考前押题">
-            <Suspense fallback={<TabSkeleton />}>
-              <ForecastTab
-                onJumpToWriting={handleJumpToWriting}
-                onJumpToTranslation={handleJumpToTranslation}
-                onSaveWord={handleSaveWord}
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 sm:px-6 py-8">
+          {activeTab !== 'home' && (
+            <GuidedSprintBar
+              currentStepIndex={activeGuidedStepIndex}
+              doneStepIds={doneStepIds}
+              doneMicroTaskIds={doneMicroTaskIds}
+              onToggleMicroTask={handleToggleMicroTask}
+              onSelectStep={handleSelectGuidedStep}
+              onCompleteAndAdvance={handleCompleteAndAdvance}
+            />
+          )}
+
+          {activeTab === 'home' && (
+            <ErrorBoundary scopeName="今日冲刺">
+              <OverviewTab
+                doneStepIds={doneStepIds}
+                doneMicroTaskIds={doneMicroTaskIds}
+                onToggleStep={handleToggleStep}
+                onResetSteps={() => {
+                  setDoneStepIds([]);
+                  setDoneMicroTaskIds([]);
+                }}
+                onNavigateStep={handleNavigateStep}
               />
-            </Suspense>
-          </ErrorBoundary>
-        )}
-        {activeTab === 'practice' && (
-          <ErrorBoundary scopeName="专项训练">
-            <Suspense fallback={<TabSkeleton />}>
-              <PracticeTab
-                subTab={practiceSubTab}
-                onSelectSubTab={setPracticeSubTab}
-                writingTarget={writingTarget}
-                injectedSentence={injectedSentence}
-                translationDrillId={translationDrillId}
-                onSaveWord={handleSaveWord}
-                onRecordMistakes={handleRecordMistakes}
-              />
-            </Suspense>
-          </ErrorBoundary>
-        )}
-        {activeTab === 'vocab' && (
-          <ErrorBoundary scopeName="词卡与真题">
-            <Suspense fallback={<TabSkeleton />}>
-              <VocabHubTab
-                subTab={vocabSubTab}
-                onSelectSubTab={setVocabSubTab}
-                onSaveWord={handleSaveWord}
-                onUseSentenceInWriting={handleUseSentenceInWriting}
-              />
-            </Suspense>
-          </ErrorBoundary>
-        )}
-      </main>
+            </ErrorBoundary>
+          )}
+          {activeTab === 'forecast' && (
+            <ErrorBoundary scopeName="考前押题">
+              <Suspense fallback={<TabSkeleton />}>
+                <ForecastTab
+                  onJumpToWriting={handleJumpToWriting}
+                  onJumpToTranslation={handleJumpToTranslation}
+                  onSaveWord={handleSaveWord}
+                />
+              </Suspense>
+            </ErrorBoundary>
+          )}
+          {activeTab === 'practice' && (
+            <ErrorBoundary scopeName="专项训练">
+              <Suspense fallback={<TabSkeleton />}>
+                <PracticeTab
+                  subTab={practiceSubTab}
+                  onSelectSubTab={setPracticeSubTab}
+                  writingTarget={writingTarget}
+                  injectedSentence={injectedSentence}
+                  translationDrillId={translationDrillId}
+                  onSaveWord={handleSaveWord}
+                  onRecordMistakes={handleRecordMistakes}
+                />
+              </Suspense>
+            </ErrorBoundary>
+          )}
+          {activeTab === 'vocab' && (
+            <ErrorBoundary scopeName="词卡与真题">
+              <Suspense fallback={<TabSkeleton />}>
+                <VocabHubTab
+                  subTab={vocabSubTab}
+                  onSelectSubTab={setVocabSubTab}
+                  onSaveWord={handleSaveWord}
+                  onUseSentenceInWriting={handleUseSentenceInWriting}
+                />
+              </Suspense>
+            </ErrorBoundary>
+          )}
+        </main>
 
-      <footer className="py-8 text-center text-xs text-[var(--ink-tertiary)] no-print">
-        四级高分冲刺 · 本地离线缓存支持，进度自动保存 · 保 425 · 冲 500+
-      </footer>
+        <footer className="py-8 text-center text-xs text-[var(--ink-tertiary)] no-print">
+          四级高分冲刺 · 任意英文单词单击/双击可查英语近义词 · 保 425 · 冲 500+
+        </footer>
 
-      {drawerOpen && (
-        <Suspense fallback={null}>
-          <VocabDrawer
-            open={drawerOpen}
-            onClose={() => setDrawerOpen(false)}
-            words={savedWords}
-            onRemoveWord={handleRemoveWord}
-            onClearAll={() => setSavedWords([])}
-            mistakes={mistakes}
-            onToggleMistakeResolved={(id) => setMistakes((prev) => toggleMistakeResolved(prev, id))}
-            onClearMistakes={() => setMistakes([])}
-          />
-        </Suspense>
-      )}
+        {lookupState.word && (
+          <Suspense fallback={null}>
+            <WordLookupPopover
+              word={lookupState.word}
+              sourceLabel={lookupState.source}
+              history={lookupState.history}
+              onClose={() => setLookupState((prev) => ({ ...prev, word: null, history: [] }))}
+              onSelectSynonym={handleSelectSynonym}
+              onBack={handleLookupBack}
+              onSaveWord={handleSaveWord}
+            />
+          </Suspense>
+        )}
 
-      {toast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[var(--ink-primary)] px-4 py-2 text-xs font-medium text-[var(--apple-card)] shadow-lg">
-          {toast}
-        </div>
-      )}
-    </div>
+        {drawerOpen && (
+          <Suspense fallback={null}>
+            <VocabDrawer
+              open={drawerOpen}
+              onClose={() => setDrawerOpen(false)}
+              words={savedWords}
+              onRemoveWord={handleRemoveWord}
+              onClearAll={() => setSavedWords([])}
+              mistakes={mistakes}
+              onToggleMistakeResolved={(id) => setMistakes((prev) => toggleMistakeResolved(prev, id))}
+              onClearMistakes={() => setMistakes([])}
+            />
+          </Suspense>
+        )}
+
+        {toast && (
+          <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[var(--ink-primary)] px-4 py-2 text-xs font-medium text-[var(--apple-card)] shadow-lg">
+            {toast}
+          </div>
+        )}
+      </div>
+    </WordLookupContext.Provider>
   );
 }

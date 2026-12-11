@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Eye, EyeOff, Plus, RotateCw, Search } from 'lucide-react';
+import { BookOpen, Eye, EyeOff, Plus, RotateCw, Search } from 'lucide-react';
+import { useWordLookup } from '../context/WordLookupContext';
 import { VOCAB_ITEMS } from '../data/vocabData';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import type { VocabDeckId } from '../types/cet4';
@@ -16,6 +17,7 @@ const DECKS: Array<{ id: VocabDeckId; label: string; desc: string }> = [
 ];
 
 export function VocabTab({ onSaveWord }: VocabTabProps) {
+  const { lookupWord } = useWordLookup();
   const [deck, setDeck] = useState<VocabDeckId>('core');
   const [viewMode, setViewMode] = useState<'flashcard' | 'list'>('flashcard');
   const [cardIndex, setCardIndex] = useState(0);
@@ -165,6 +167,17 @@ export function VocabTab({ onSaveWord }: VocabTabProps) {
             <div className="font-passage text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--ink-primary)]">
               {currentItem.word}
             </div>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                lookupWord(currentItem.word, `救命词:${deck}`);
+              }}
+              className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-[var(--apple-blue-soft)] hover:bg-[var(--apple-blue)] hover:text-white px-3 py-1 text-xs font-semibold text-[var(--apple-blue)] transition-colors"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              查英语近义词
+            </button>
             {(currentItem.phonetic || currentItem.pos) && (
               <div className="mt-2 text-sm text-[var(--ink-secondary)]">
                 {currentItem.phonetic} {currentItem.pos}
@@ -254,9 +267,14 @@ export function VocabTab({ onSaveWord }: VocabTabProps) {
               >
                 <div>
                   <div className="flex flex-wrap items-baseline gap-2">
-                    <span className="font-passage text-[15px] font-semibold text-[var(--ink-primary)]">
+                    <button
+                      type="button"
+                      onClick={() => lookupWord(item.word, `救命词:${deck}`)}
+                      title="点击查看英语近义词与释义"
+                      className="font-passage text-[15px] font-semibold text-[var(--ink-primary)] hover:text-[var(--apple-blue)] hover:underline text-left"
+                    >
                       {item.word}
-                    </span>
+                    </button>
                     <span className="text-xs text-[var(--ink-tertiary)]">
                       {item.phonetic} {item.pos}
                     </span>

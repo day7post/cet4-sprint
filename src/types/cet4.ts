@@ -3,12 +3,20 @@ export type TabId = 'home' | 'forecast' | 'practice' | 'vocab';
 export type PracticeSubTab = 'writing' | 'translation' | 'listening' | 'reading';
 export type VocabSubTab = 'corpus' | 'cards' | 'resources';
 
+export interface GuidedSprintMicroTask {
+  id: string;
+  label: string;
+}
+
 export interface GuidedSprintStep {
   id: string;
   stepNumber: number;
   title: string;
+  shortTitle: string;
   durationLabel: string;
   why: string;
+  passCriteria: string;
+  microTasks: GuidedSprintMicroTask[];
   ctaLabel: string;
   targetTab: TabId;
   practiceSubTab?: PracticeSubTab;

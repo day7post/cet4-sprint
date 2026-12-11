@@ -1,13 +1,12 @@
 import { useRef, useState } from 'react';
-import { BookPlus, CheckCircle2, HelpCircle, RotateCcw, Sparkles } from 'lucide-react';
+import { BookOpen, CheckCircle2, HelpCircle, RotateCcw, Sparkles } from 'lucide-react';
+import { useWordLookup } from '../context/WordLookupContext';
 import {
   BANKED_CLOZE_DRILL,
   CAREFUL_PASSAGES,
   LONG_MATCH_DRILL,
 } from '../data/readingData';
-import { VOCAB_ITEMS } from '../data/vocabData';
 import type { MistakeItem } from '../utils/mistakeStore';
-import { normalizeClickedWord } from '../utils/textHelpers';
 
 interface ReadingTabProps {
   onSaveWord: (word: string, meaning: string, source: string) => void;
@@ -31,10 +30,10 @@ const MODE_META: Record<ReadingMode, { label: string; tip: string }> = {
   },
 };
 
-export function ReadingTab({ onSaveWord, onRecordMistakes }: ReadingTabProps) {
+export function ReadingTab({ onSaveWord: _onSaveWord, onRecordMistakes }: ReadingTabProps) {
+  const { lookupWord } = useWordLookup();
   const [mode, setMode] = useState<ReadingMode>('careful');
-  const [tapLookupMode, setTapLookupMode] = useState(false);
-  const [lookupBanner, setLookupBanner] = useState<{ word: string; meaning: string } | null>(null);
+  const [tapLookupMode, setTapLookupMode] = useState(true);
 
   // Careful reading
   const [passageIdx, setPassageIdx] = useState(0);
@@ -56,12 +55,7 @@ export function ReadingTab({ onSaveWord, onRecordMistakes }: ReadingTabProps) {
   const activePassage = CAREFUL_PASSAGES[passageIdx];
 
   const handleWordCapture = (rawToken: string, sourceLabel: string) => {
-    const clean = normalizeClickedWord(rawToken);
-    if (!clean) return;
-    const found = VOCAB_ITEMS.find((v) => v.word.toLowerCase() === clean);
-    const meaning = found ? found.meaning : '已收集阅读生词（可在右上角生词本查看）';
-    setLookupBanner({ word: clean, meaning });
-    onSaveWord(clean, meaning, sourceLabel);
+    lookupWord(rawToken, `阅读:${sourceLabel}`);
   };
 
   const handlePassageDoubleClick = (sourceLabel: string) => {
@@ -90,7 +84,7 @@ export function ReadingTab({ onSaveWord, onRecordMistakes }: ReadingTabProps) {
             e.stopPropagation();
             handleWordCapture(part, sourceLabel);
           }}
-          className="cursor-pointer rounded px-0.5 hover:bg-[var(--status-amber-soft)]"
+          className="cursor-pointer rounded px-0.5 transition-colors hover:bg-[var(--apple-blue-soft)] hover:text-[var(--apple-blue)] hover:underline decoration-[var(--apple-blue)]/40 underline-offset-2"
         >
           {part}
         </span>
@@ -124,12 +118,12 @@ export function ReadingTab({ onSaveWord, onRecordMistakes }: ReadingTabProps) {
           onClick={() => setTapLookupMode((v) => !v)}
           className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
             tapLookupMode
-              ? 'bg-[var(--status-amber-soft)] text-[var(--status-amber)]'
+              ? 'bg-[var(--apple-blue-soft)] text-[var(--apple-blue)]'
               : 'bg-[var(--apple-fill)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
           }`}
         >
-          <BookPlus className="h-3.5 w-3.5" />
-          {tapLookupMode ? '单点收词已开启' : '双击收生词（点此切单点）'}
+          <BookOpen className="h-3.5 w-3.5" />
+          {tapLookupMode ? '点词查近义词已开启' : '开启点词查近义词'}
         </button>
       </div>
 
@@ -138,23 +132,6 @@ export function ReadingTab({ onSaveWord, onRecordMistakes }: ReadingTabProps) {
         <span className="font-semibold text-[var(--apple-blue)]">做题策略：</span>
         {MODE_META[mode].tip}
       </div>
-
-      {lookupBanner && (
-        <div className="flex items-center justify-between rounded-2xl bg-[var(--status-amber-soft)] px-4 py-2.5 text-xs sm:text-sm">
-          <div>
-            <strong className="text-[var(--ink-primary)]">{lookupBanner.word}</strong>
-            <span className="ml-2 text-[var(--ink-secondary)]">{lookupBanner.meaning}</span>
-            <span className="ml-2 font-semibold text-[var(--status-green)]">已存生词本</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setLookupBanner(null)}
-            className="text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-          >
-            关闭
-          </button>
-        </div>
-      )}
 
       {/* Mode 1: Careful Reading */}
       {mode === 'careful' && (

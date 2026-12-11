@@ -17,6 +17,7 @@ import {
   LISTENING_SETS,
 } from '../data/listeningData';
 import type { MistakeItem } from '../utils/mistakeStore';
+import { ClickableEnglishText } from './ClickableEnglishText';
 
 interface ListeningTabProps {
   onRecordMistakes?: (items: MistakeItem[]) => void;
@@ -487,7 +488,7 @@ export function ListeningTab({ onRecordMistakes }: ListeningTabProps) {
 
             <div className="lg:col-span-6 space-y-3">
               <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
-                同步精听原文（点击任意句立即重听该句 AI 原音）
+                同步精听原文（点卡片重听该句 AI 原音 · 点任意英文词查近义词）
               </h3>
 
               {!showTranscript ? (
@@ -527,7 +528,10 @@ export function ListeningTab({ onRecordMistakes }: ListeningTabProps) {
                           )}
                         </div>
                         <p className="mt-1.5 font-passage text-[15px] leading-relaxed text-[var(--ink-primary)]">
-                          {line.text}
+                          <ClickableEnglishText
+                            text={line.text}
+                            source={`听力:${activeSet.title}`}
+                          />
                         </p>
                         <p className="mt-1 text-xs text-[var(--ink-secondary)]">{line.cn}</p>
                       </div>
