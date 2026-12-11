@@ -13,7 +13,7 @@ describe('evaluateCet4Essay', () => {
 
 To begin with, the university should start with a small trial for smart library seat booking so that students save valuable time. Equally important, extending dining hall hours during exam weeks will play a vital role in relieving academic stress. However, clear guidelines must be established to prevent misuse.
 
-In conclusion, only when institutional support is combined with students' active engagement can we build a vibrant campus. I sincerely hope these suggestions will be taken into consideration.`;
+In conclusion, only when institutional support is combined with students' active engagement can we truly build a vibrant and welcoming campus. I sincerely hope these practical suggestions will be taken into serious consideration by the university administration.`;
 
     const res = evaluateCet4Essay(essay);
     expect(res.wordCount).toBeGreaterThanOrEqual(120);
