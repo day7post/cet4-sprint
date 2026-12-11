@@ -1,0 +1,103 @@
+import type { ExamTimelineStage, GuidedSprintStep } from '../types/cet4';
+
+export const GUIDED_SPRINT_STEPS: GuidedSprintStep[] = [
+  {
+    id: 'step-1',
+    stepNumber: 1,
+    title: '锁定 2026.12 必背押题靶心',
+    durationLabel: '约 10 分钟',
+    why: '先看近 4 次真题命题规律，把今晚精力集中在最可能考的 2 个作文和翻译话题。',
+    ctaLabel: '查看押题预测',
+    targetTab: 'forecast',
+  },
+  {
+    id: 'step-2',
+    stepNumber: 2,
+    title: '背 2 套写作模板 + 实战默写 1 篇',
+    durationLabel: '约 35 分钟',
+    why: '写作是考前唯一能稳拿 15–25 分增量的板块，用“挖空默写”背熟提案与调查两套骨架。',
+    ctaLabel: '开始写作冲刺',
+    targetTab: 'practice',
+    practiceSubTab: 'writing',
+  },
+  {
+    id: 'step-3',
+    stepNumber: 3,
+    title: '过 6 组翻译热词 + 降级替换口诀',
+    durationLabel: '约 25 分钟',
+    why: '背熟数字生活、新能源与传统文化词块，遇上不会写的长难词直接用简单句兜底不留白。',
+    ctaLabel: '去练翻译抢分',
+    targetTab: 'practice',
+    practiceSubTab: 'translation',
+  },
+  {
+    id: 'step-4',
+    stepNumber: 4,
+    title: '练 1 篇仔细阅读 + 1 段听力磨耳朵',
+    durationLabel: '约 25 分钟',
+    why: '仔细阅读每题 14.2 分性价比最高；练熟同义替换定位，再听一段音频保持反应速度。',
+    ctaLabel: '练阅读与听力',
+    targetTab: 'practice',
+    practiceSubTab: 'reading',
+  },
+  {
+    id: 'step-5',
+    stepNumber: 5,
+    title: '睡前磨耳朵：过听力高频语料 + 写作好句',
+    durationLabel: '约 15 分钟',
+    why: '拒绝死背孤立单词！用 AI 原声连播 12 句听力高频场景语料与 10 句高分好句，耳熟+手熟，23:30 前休息。',
+    ctaLabel: '去听好句与语料',
+    targetTab: 'vocab',
+    vocabSubTab: 'corpus',
+  },
+];
+
+export const EXAM_TIMELINE: ExamTimelineStage[] = [
+  {
+    time: '08:45 - 09:00',
+    title: '入场试音 & 贴条形码',
+    duration: '15 分钟',
+    action: '检查耳机试音清晰度，填写姓名/准考证号，贴好条形码并确认试卷类型代码。',
+  },
+  {
+    time: '09:00 - 09:10',
+    title: '发卡核对（未开考）',
+    duration: '10 分钟',
+    action: '快速看清作文题目要求，在心里套好昨晚背熟的模板骨架。',
+    warning: '不可提前动笔作答，但可先审题构思三段提纲。',
+  },
+  {
+    time: '09:10 - 09:40',
+    title: 'Part I 写作（答题卡 1）',
+    duration: '30 分钟',
+    action: '5 分钟列提纲 + 22 分钟工整书写（140 词左右）+ 3 分钟查三单/时态/拼写。',
+    warning: '09:38 必须收尾！绝不能占用 09:40 听力预读时间。',
+  },
+  {
+    time: '09:40 - 10:05',
+    title: 'Part II 听力理解（答题卡 1）',
+    duration: '25 分钟',
+    action: '前 90 秒 Directions 狂读 1–4 题选项；遵循“视听一致 + 转折重听”，听完一题涂一题。',
+    warning: '红线：10:05 听力结束瞬间收答题卡 1！没有额外涂卡时间，务必边听边涂！',
+  },
+  {
+    time: '10:05 - 10:10',
+    title: '收答题卡 1 · 心态清零',
+    duration: '5 分钟',
+    action: '无论听力发挥如何立刻翻篇，马上翻开阅读部分准备抢分。',
+  },
+  {
+    time: '10:10 - 10:50',
+    title: 'Part III 阅读理解（答题卡 2）',
+    duration: '40 分钟',
+    action: '推荐顺序：仔细阅读（20 分钟，14.2分/题）→ 长篇匹配（13 分钟，7.1分/题）→ 选词填空（7 分钟，3.55分/题）。',
+    warning: '选词填空分值最低且耗时，放最后保底，用词性排除法拿稳能拿的分。',
+  },
+  {
+    time: '10:50 - 11:20',
+    title: 'Part IV 段落翻译（答题卡 2）',
+    duration: '30 分钟',
+    action: '先抓“谁干什么”主干，不会的词降级成简单同义词，保证全篇写满。',
+    warning: '11:15 最后 5 分钟务必核对答题卡 2 全部 30 道选择题涂卡是否错行！',
+  },
+];

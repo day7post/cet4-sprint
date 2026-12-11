@@ -1,0 +1,516 @@
+[
+  {
+    "id": "ls-news-energy",
+    "title": "短篇新闻 1 · 太阳能自行车道与绿色基建",
+    "type": "短篇新闻",
+    "topicTag": "绿色能源新闻",
+    "voiceCast": "英式新闻播音 · Ryan (AI)",
+    "introAnnouncement": "News Report One. Questions 1 to 3 are based on the news report you have just heard.",
+    "transcript": [
+      {
+        "id": 1,
+        "speaker": "News Anchor UK",
+        "text": "A southern European city has opened its first solar-powered bicycle path designed to generate electricity while commuters ride to work.",
+        "cn": "一座南欧城市开通了首条太阳能自行车道，旨在通勤者骑车上班的同时发电。",
+        "clueFor": [1]
+      },
+      {
+        "id": 2,
+        "speaker": "News Anchor UK",
+        "text": "The two-kilometer path is covered with durable solar panels strong enough to support heavy maintenance vehicles.",
+        "cn": "这条两公里长的车道铺设了坚固的太阳能电池板，足以承受重型维护车辆。"
+      },
+      {
+        "id": 3,
+        "speaker": "News Anchor UK",
+        "text": "According to city engineers, the energy collected each year will power more than three hundred street lights along the river.",
+        "cn": "据城市工程师称，每年收集的电能将足以为沿河三百多盏路灯供电。",
+        "clueFor": [2]
+      },
+      {
+        "id": 4,
+        "speaker": "News Anchor UK",
+        "text": "However, project leaders noted that high installation costs remain the biggest obstacle to expanding the network nationwide.",
+        "cn": "不过，项目负责人指出，高昂的安装成本仍然是该网络向全国推广的最大障碍。",
+        "clueFor": [3]
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "questionText": "What do we learn about the southern European city from the news report?",
+        "options": [
+          "It built a new subway line for commuters.",
+          "It opened a bicycle path that generates solar power.",
+          "It banned heavy vehicles from the city center.",
+          "It replaced all old street lights with smart lamps."
+        ],
+        "answerIndex": 1,
+        "tacticTag": "导语出第 1 题 + 视听一致",
+        "explanation": "新闻首句（导语）直接对应 B 项：opened its first solar-powered bicycle path... generate electricity。其余选项均为拼凑干扰。"
+      },
+      {
+        "id": 2,
+        "questionText": "What will the electricity collected by the path be used for?",
+        "options": [
+          "Charging electric buses at bus stations.",
+          "Heating nearby residential buildings in winter.",
+          "Powering over three hundred riverside street lights.",
+          "Supplying emergency power to local hospitals."
+        ],
+        "answerIndex": 2,
+        "tacticTag": "数字与功能细节（more than 300）",
+        "explanation": "听到 three hundred 和 street lights 即可用视听一致直接锁定 C（over 300 = more than 300）。"
+      },
+      {
+        "id": 3,
+        "questionText": "What is the biggest challenge in expanding the solar path nationwide?",
+        "options": [
+          "Public complaints about slippery road surfaces.",
+          "Lack of sunlight during winter months.",
+          "Damage caused by heavy maintenance trucks.",
+          "The high cost of installing the solar panels."
+        ],
+        "answerIndex": 3,
+        "tacticTag": "However 转折必出考点",
+        "explanation": "第 4 句开头出现强转折词 However，随后指出 high installation costs remain the biggest obstacle，对应 D 项。"
+      }
+    ]
+  },
+  {
+    "id": "ls-news-museum",
+    "title": "短篇新闻 2 · 国家博物馆启用 AI 语音导览",
+    "type": "短篇新闻",
+    "topicTag": "AI 文旅新闻",
+    "voiceCast": "美式新闻播音 · Christopher (AI)",
+    "introAnnouncement": "News Report Two. Questions 1 and 2 are based on the news report you have just heard.",
+    "transcript": [
+      {
+        "id": 1,
+        "speaker": "News Anchor US",
+        "text": "A national history museum has launched an artificial intelligence audio guide that answers visitors' questions in twelve languages.",
+        "cn": "一家国家历史博物馆推出了人工智能语音导览系统，可用十二种语言回答游客提问。",
+        "clueFor": [1]
+      },
+      {
+        "id": 2,
+        "speaker": "News Anchor US",
+        "text": "Museum directors say the system was introduced after evening ticket bookings surged by nearly sixty percent this summer.",
+        "cn": "博物馆馆长表示，该系统是在今年夏天夜场门票预订量激增近 60% 之后推出的。"
+      },
+      {
+        "id": 3,
+        "speaker": "News Anchor US",
+        "text": "Rather than replacing human tour guides, the museum plans to assign staff to lead small hands-on workshops for families and students.",
+        "cn": "博物馆并不打算取代人工讲解员，而是计划安排员工为家庭和学生带领小型互动工坊。",
+        "clueFor": [2]
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "questionText": "What new service has the national history museum recently introduced?",
+        "options": [
+          "Free weekend shuttle buses for university students.",
+          "An AI audio guide supporting twelve languages.",
+          "A virtual reality theater showing ancient battles.",
+          "A twenty-four-hour online souvenir shop."
+        ],
+        "answerIndex": 1,
+        "tacticTag": "导语原词重现",
+        "explanation": "首句明确交代 launched an artificial intelligence audio guide that answers visitors' questions in twelve languages，精准对应 B。"
+      },
+      {
+        "id": 2,
+        "questionText": "What will human tour guides mainly do after the new system is launched?",
+        "options": [
+          "Repair broken digital screens across the halls.",
+          "Manage evening ticket bookings at the gate.",
+          "Lead small interactive workshops for visitors.",
+          "Translate historical documents into foreign languages."
+        ],
+        "answerIndex": 2,
+        "tacticTag": "Rather than 取舍信号词",
+        "explanation": "末句用 Rather than 排除“取代人工”，指出安排员工 lead small hands-on workshops，同义替换 C（small interactive workshops）。"
+      }
+    ]
+  },
+  {
+    "id": "ls-conv-research",
+    "title": "长对话 1 · 大学生科研项目与截止日期延期",
+    "type": "长对话",
+    "topicTag": "美式双人校园对话",
+    "voiceCast": "美式男女双人 · Jenny & Guy (AI)",
+    "introAnnouncement": "Conversation One. Questions 1 to 4 are based on the conversation you have just heard.",
+    "transcript": [
+      {
+        "id": 1,
+        "speaker": "Woman US",
+        "text": "Hi Mark, are you still planning to join Professor Lin's undergraduate research team this semester?",
+        "cn": "嗨马克，你这学期还打算加入林教授的本科生科研团队吗？"
+      },
+      {
+        "id": 2,
+        "speaker": "Man US",
+        "text": "I really want to, especially since the project focuses on AI language tutoring. But I'm worried I won't have enough time with my part-time library job.",
+        "cn": "我真的很想去，尤其是这个项目研究的是 AI 语言辅导。但我担心兼职图书馆工作会让我时间不够。",
+        "clueFor": [1]
+      },
+      {
+        "id": 3,
+        "speaker": "Woman US",
+        "text": "Actually, Professor Lin mentioned in Monday's briefing that students only need to attend one lab meeting on Friday afternoons.",
+        "cn": "其实林教授在周一的说明会上提过，学生只需要每周五下午参加一次实验室例会。",
+        "clueFor": [2]
+      },
+      {
+        "id": 4,
+        "speaker": "Man US",
+        "text": "Really? That sounds much more manageable! What about the application deadline? I haven't prepared my resume yet.",
+        "cn": "真的吗？那听起来好安排多了！那申请截止日期呢？我还没准备简历。"
+      },
+      {
+        "id": 5,
+        "speaker": "Woman US",
+        "text": "It was originally set for this Wednesday, but because of mid-term exams, the department extended it until next Monday.",
+        "cn": "原本定在这周三，但因为期中考试，院系把截止日期延长到了下周一。",
+        "clueFor": [3]
+      },
+      {
+        "id": 6,
+        "speaker": "Man US",
+        "text": "What a relief! Let's head to the career center after lunch so an advisor can polish my resume.",
+        "cn": "太松一口气了！我们午饭后去就业中心吧，找指导老师帮我润色一下简历。",
+        "clueFor": [4]
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "questionText": "Why is the man hesitant about joining the research team?",
+        "options": [
+          "He has difficulty understanding AI technology.",
+          "His part-time job might leave him short of time.",
+          "Professor Lin's lab is too far from his dormitory.",
+          "He failed to pass the introductory course."
+        ],
+        "answerIndex": 1,
+        "tacticTag": "But 后面表担忧/原因",
+        "explanation": "男生先说 want to，接着用 But 引出核心顾虑：won't have enough time with my part-time library job，对应 B。"
+      },
+      {
+        "id": 2,
+        "questionText": "What are students required to do for Professor Lin's project?",
+        "options": [
+          "Work in the lab every weekday morning.",
+          "Submit a weekly written report online.",
+          "Attend one lab meeting on Friday afternoon.",
+          "Assist graduate students with data collection."
+        ],
+        "answerIndex": 2,
+        "tacticTag": "Actually 引出真实要求",
+        "explanation": "女生用 Actually 纠正担忧，明确说出 only need to attend one lab meeting on Friday afternoons，原词重现 C。"
+      },
+      {
+        "id": 3,
+        "questionText": "When is the new deadline for submitting the application?",
+        "options": [
+          "This Wednesday.",
+          "This Friday.",
+          "Next Monday.",
+          "After final exams."
+        ],
+        "answerIndex": 2,
+        "tacticTag": "时间更改陷阱（originally... extended until）",
+        "explanation": "原定 this Wednesday，但因期中考试 extended it until next Monday，故现在截止是 C。"
+      },
+      {
+        "id": 4,
+        "questionText": "What does the man suggest doing after lunch?",
+        "options": [
+          "Meet Professor Lin in her office.",
+          "Work a shift at the university library.",
+          "Have lunch with his classmates.",
+          "Get help polishing his resume at the career center."
+        ],
+        "answerIndex": 3,
+        "tacticTag": "结尾建议题（Let's ...）",
+        "explanation": "对话结尾男生提议 Let's head to the career center after lunch so an advisor can polish my resume，对应 D。"
+      }
+    ]
+  },
+  {
+    "id": "ls-conv-commute",
+    "title": "长对话 2 · 暑期实习面试与通勤方案",
+    "type": "长对话",
+    "topicTag": "英式双人职场对话",
+    "voiceCast": "英式男女双人 · Sonia & Ryan (AI)",
+    "introAnnouncement": "Conversation Two. Questions 1 to 4 are based on the conversation you have just heard.",
+    "transcript": [
+      {
+        "id": 1,
+        "speaker": "Man UK",
+        "text": "Congratulations on getting the summer internship offer, Hannah! Have you figured out how you'll commute downtown?",
+        "cn": "恭喜拿到暑期实习录用，汉娜！你想好怎么去市中心通勤了吗？"
+      },
+      {
+        "id": 2,
+        "speaker": "Woman UK",
+        "text": "Thanks! At first I planned to rent a studio near the office, but the monthly rent turned out to be way beyond my budget.",
+        "cn": "谢谢！起初我打算在公司附近租一间单身公寓，但月租远远超出了我的预算。",
+        "clueFor": [1]
+      },
+      {
+        "id": 3,
+        "speaker": "Man UK",
+        "text": "Downtown rents are crazy right now. Why not stay in your campus flat and take the new express metro line?",
+        "cn": "市中心房租现在太离谱了。为什么不住在学校公寓然后坐新开通的地铁快线呢？",
+        "clueFor": [2]
+      },
+      {
+        "id": 4,
+        "speaker": "Woman UK",
+        "text": "I actually tested that route yesterday morning. It takes thirty-five minutes door to door, and the company offers a fifty-percent transit subsidy for interns.",
+        "cn": "我昨天早上其实试过那条路线。门到门只需 35 分钟，而且公司还给实习生提供 50% 的交通补贴。",
+        "clueFor": [3]
+      },
+      {
+        "id": 5,
+        "speaker": "Man UK",
+        "text": "That's a brilliant deal. By the way, don't forget to apply for a student transit card online before Friday so it arrives in time.",
+        "cn": "这太划算了。顺便说一句，别忘了周五前在网上申请学生交通卡，这样才能及时寄到。",
+        "clueFor": [4]
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "questionText": "Why did the woman give up renting a studio downtown?",
+        "options": [
+          "The neighborhood was too noisy at night.",
+          "The monthly rent was much higher than she could afford.",
+          "The apartment was too far from the metro station.",
+          "Her internship was switched to remote work."
+        ],
+        "answerIndex": 1,
+        "tacticTag": "At first... but 转折原因",
+        "explanation": "女生说 At first I planned..., but the monthly rent turned out to be way beyond my budget，beyond budget = higher than she could afford（选 B）。"
+      },
+      {
+        "id": 2,
+        "questionText": "What does the man suggest the woman do?",
+        "options": [
+          "Share a downtown apartment with colleagues.",
+          "Buy a second-hand electric bicycle.",
+          "Live on campus and commute by express metro.",
+          "Ask the company to provide free housing."
+        ],
+        "answerIndex": 2,
+        "tacticTag": "Why not 建议句型",
+        "explanation": "男生用 Why not stay in your campus flat and take the new express metro line 直接提出建议，对应 C。"
+      },
+      {
+        "id": 3,
+        "questionText": "What benefit does the company provide for interns?",
+        "options": [
+          "Free breakfast and lunch on weekdays.",
+          "A fifty-percent discount on public transit costs.",
+          "Flexible working hours on Friday afternoons.",
+          "A paid bonus upon completing the internship."
+        ],
+        "answerIndex": 1,
+        "tacticTag": "数字 + 福利细节（50% transit subsidy）",
+        "explanation": "女生提到 offers a fifty-percent transit subsidy for interns（50% 交通补贴），对应 B。"
+      },
+      {
+        "id": 4,
+        "questionText": "What does the man remind the woman to do before Friday?",
+        "options": [
+          "Sign the internship contract in person.",
+          "Book an orientation session with HR.",
+          "Apply online for a student transit card.",
+          "Cancel her campus housing reservation."
+        ],
+        "answerIndex": 2,
+        "tacticTag": "结尾提醒（don't forget to）",
+        "explanation": "末句 don't forget to apply for a student transit card online before Friday，原词锁定 C。"
+      }
+    ]
+  },
+  {
+    "id": "ls-passage-sleep",
+    "title": "听力篇章 1 · 手机蓝光与青年睡眠效率",
+    "type": "听力篇章",
+    "topicTag": "健康心理研究（14.2分/题）",
+    "voiceCast": "美式学术播音 · Andrew (AI)",
+    "introAnnouncement": "Passage One. Questions 1 to 4 are based on the passage you have just heard.",
+    "transcript": [
+      {
+        "id": 1,
+        "speaker": "Narrator US",
+        "text": "Many college students check social media in bed to relax, believing it helps them fall asleep faster.",
+        "cn": "许多大学生会在床上刷社交媒体来放松，以为这样能帮自己更快入睡。"
+      },
+      {
+        "id": 2,
+        "speaker": "Narrator US",
+        "text": "However, a recent study of four hundred university students found that scrolling for even twenty minutes before sleep delays deep rest by nearly an hour.",
+        "cn": "然而，一项针对 400 名大学生的最新研究发现，睡前哪怕只刷 20 分钟手机，也会让深度休息推迟近一个小时。",
+        "clueFor": [1]
+      },
+      {
+        "id": 3,
+        "speaker": "Narrator US",
+        "text": "Researchers explain that bright screens suppress a natural hormone that tells the brain it is time to sleep.",
+        "cn": "研究人员解释称，明亮的屏幕会抑制一种向大脑发送睡眠信号的天然激素。",
+        "clueFor": [2]
+      },
+      {
+        "id": 4,
+        "speaker": "Narrator US",
+        "text": "Even more surprising, students who switched their phones to silent mode but kept them on the pillow still woke up more frequently than those who left phones across the room.",
+        "cn": "更令人惊讶的是，把手机调成静音却放在枕边的学生，依然比把手机放在房间另一头的人醒得更频繁。",
+        "clueFor": [3]
+      },
+      {
+        "id": 5,
+        "speaker": "Narrator US",
+        "text": "To fix this habit, psychologists recommend charging devices outside the bed area and replacing screen time with ten minutes of paper reading.",
+        "cn": "为了改掉这个习惯，心理学家建议把设备放在床外充电，并用 10 分钟纸质阅读代替看屏幕时间。",
+        "clueFor": [4]
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "questionText": "What did the recent study of four hundred university students find?",
+        "options": [
+          "Students who check social media fall asleep more quickly.",
+          "Twenty minutes of scrolling before bed delays deep sleep.",
+          "Most college students sleep less than five hours a night.",
+          "Social media helps reduce academic anxiety at night."
+        ],
+        "answerIndex": 1,
+        "tacticTag": "However + 实验结论",
+        "explanation": "首句是常见误区，第 2 句 However 引出真正研究发现：scrolling for even 20 minutes... delays deep rest，对应 B。"
+      },
+      {
+        "id": 2,
+        "questionText": "How do bright screens interfere with sleep according to researchers?",
+        "options": [
+          "They block the hormone that signals the brain to sleep.",
+          "They raise the body temperature rapidly.",
+          "They cause eye pain that prevents dreaming.",
+          "They make students hungry late at night."
+        ],
+        "answerIndex": 0,
+        "tacticTag": "Researchers explain 因果句",
+        "explanation": "文中 suppress a natural hormone that tells the brain it is time to sleep 同义替换 block the hormone... signals，选 A。"
+      },
+      {
+        "id": 3,
+        "questionText": "What surprised researchers about students who put phones on silent mode?",
+        "options": [
+          "Silent mode completely eliminates sleep interruptions.",
+          "Leaving phones on the pillow improves morning alertness.",
+          "Phone proximity still disturbs sleep even on silent mode.",
+          "Students prefer reading news on tablets at night."
+        ],
+        "answerIndex": 2,
+        "tacticTag": "Even more surprising 对比考点",
+        "explanation": "对比组说明：把手机放枕边即便静音也比放房间另一头醒得更频繁，对应 C。"
+      },
+      {
+        "id": 4,
+        "questionText": "What do psychologists suggest to improve sleep quality?",
+        "options": [
+          "Turning off Wi-Fi throughout the entire dormitory.",
+          "Listening to fast-paced music before sleeping.",
+          "Charging phones away from the bed and reading paper books.",
+          "Drinking warm milk two hours before bedtime."
+        ],
+        "answerIndex": 2,
+        "tacticTag": "结尾专家建议（recommend）",
+        "explanation": "结尾句 recommend charging devices outside the bed area and replacing screen time with... paper reading，对应 C。"
+      }
+    ]
+  },
+  {
+    "id": "ls-passage-habits",
+    "title": "听力篇章 2 · 5 分钟微习惯克服拖延症",
+    "type": "听力篇章",
+    "topicTag": "行为习惯研究（14.2分/题）",
+    "voiceCast": "英式学术播音 · Sonia (AI)",
+    "introAnnouncement": "Passage Two. Questions 1 to 3 are based on the passage you have just heard.",
+    "transcript": [
+      {
+        "id": 1,
+        "speaker": "Narrator UK",
+        "text": "When facing a major exam or a long paper, many people wait for a burst of motivation before they begin working.",
+        "cn": "面对大考或长论文时，许多人总在等一阵动力袭来才肯开始干活。"
+      },
+      {
+        "id": 2,
+        "speaker": "Narrator UK",
+        "text": "Psychologists point out that procrastination is rarely caused by laziness; instead, it is usually an emotional response to a task that feels overwhelming.",
+        "cn": "心理学家指出，拖延症很少是由懒惰引起的；相反，它通常是对令人不知所措的任务产生的情绪反应。",
+        "clueFor": [1]
+      },
+      {
+        "id": 3,
+        "speaker": "Narrator UK",
+        "text": "One proven strategy is the five-minute rule: commit to working on the assignment for just five minutes, with full permission to stop afterward.",
+        "cn": "一个行之有效的策略是“五分钟法则”：只承诺做五分钟作业，五分钟后完全允许自己停下来。",
+        "clueFor": [2]
+      },
+      {
+        "id": 4,
+        "speaker": "Narrator UK",
+        "text": "Once the brain gets past the initial resistance of starting, over eighty percent of participants in behavioral trials naturally keep going for half an hour or longer.",
+        "cn": "一旦大脑越过了开始时的最初阻力，行为实验中有超过 80% 的参与者都会自然而然地继续学习半小时甚至更久。",
+        "clueFor": [3]
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "questionText": "What do psychologists say is the usual cause of procrastination?",
+        "options": [
+          "A natural lack of intelligence or study skills.",
+          "An emotional reaction to tasks that seem too daunting.",
+          "Too many noisy distractions in university libraries.",
+          "Staying up late playing online games."
+        ],
+        "answerIndex": 1,
+        "tacticTag": "instead 转折揭示真正原因",
+        "explanation": "第 2 句 rarely caused by laziness; instead, it is usually an emotional response to a task that feels overwhelming，overwhelming 同义替换 daunting（选 B）。"
+      },
+      {
+        "id": 2,
+        "questionText": "What does the five-minute rule ask a person to do?",
+        "options": [
+          "Take a five-minute nap every hour while studying.",
+          "Finish an entire essay outline within five minutes.",
+          "Work on a task for just five minutes with the option to stop.",
+          "Check emails for only five minutes each morning."
+        ],
+        "answerIndex": 2,
+        "tacticTag": "定义解释句（the five-minute rule）",
+        "explanation": "第 3 句直接定义 commit to working on the assignment for just five minutes, with full permission to stop afterward，精准对应 C。"
+      },
+      {
+        "id": 3,
+        "questionText": "What happened to most participants once they got started?",
+        "options": [
+          "They stopped immediately after the timer rang.",
+          "They continued working for thirty minutes or more.",
+          "They asked friends to finish the assignment together.",
+          "They switched to an easier subject right away."
+        ],
+        "answerIndex": 1,
+        "tacticTag": "结尾实验数据（over 80% ... half an hour or longer）",
+        "explanation": "末句 over eighty percent... naturally keep going for half an hour or longer，对应 B。"
+      }
+    ]
+  }
+]

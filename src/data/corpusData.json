@@ -1,0 +1,182 @@
+{
+  "listeningCorpus": [
+    {
+      "id": "lc-1",
+      "scene": "校园选课与科研",
+      "en": "The submission deadline was originally set for Wednesday, but the department extended it until next Monday.",
+      "zh": "提交截止日期原定周三，但院系把它延长到了下周一。",
+      "paraphrase": "originally... extended until = 时间反转陷阱（一定选后面新时间）",
+      "keywords": ["deadline", "originally", "extend"]
+    },
+    {
+      "id": "lc-2",
+      "scene": "校园选课与科研",
+      "en": "I'm thinking of dropping this elective course because my schedule is completely tied up with lab assignments.",
+      "zh": "我在考虑退掉这门选修课，因为我的日程被实验作业占得满满当当。",
+      "paraphrase": "tied up = busy / occupied；drop a course = quit a class",
+      "keywords": ["drop a course", "elective", "tied up"]
+    },
+    {
+      "id": "lc-3",
+      "scene": "校园选课与科研",
+      "en": "Actually, Professor Lin mentioned that students only need to attend one seminar on Friday afternoons.",
+      "zh": "其实林教授提过，学生只需要每周五下午参加一次研讨会。",
+      "paraphrase": "Actually = 事实纠偏信号词，后面紧跟正确答案",
+      "keywords": ["actually", "seminar", "attend"]
+    },
+    {
+      "id": "lc-4",
+      "scene": "职场面试与通勤",
+      "en": "The company offers a fifty-percent transit subsidy and flexible working hours for summer interns.",
+      "zh": "公司为暑期实习生提供 50% 的交通补贴和弹性工作时间。",
+      "paraphrase": "subsidy = discount / allowance；flexible = adjustable",
+      "keywords": ["transit subsidy", "flexible", "intern"]
+    },
+    {
+      "id": "lc-5",
+      "scene": "职场面试与通勤",
+      "en": "Why not stay on campus and take the express metro instead of paying sky-high downtown rent?",
+      "zh": "为什么不住在学校坐地铁快线，而去付市中心高得离谱的房租呢？",
+      "paraphrase": "Why not... instead of... = 建议题必考句型（选前者，排后者）",
+      "keywords": ["why not", "instead of", "commute"]
+    },
+    {
+      "id": "lc-6",
+      "scene": "职场面试与通勤",
+      "en": "Before sending out your resume, ask a career advisor to polish your qualifications and highlight practical projects.",
+      "zh": "投递简历前，请就业指导老师帮你润色资历并突出实践项目。",
+      "paraphrase": "polish = improve / refine；qualifications = credentials",
+      "keywords": ["resume", "polish", "qualifications"]
+    },
+    {
+      "id": "lc-7",
+      "scene": "科技、环保与健康研究",
+      "en": "However, high installation costs remain the biggest obstacle to expanding clean energy nationwide.",
+      "zh": "然而，高昂的安装成本仍然是清洁能源向全国推广的最大障碍。",
+      "paraphrase": "However + obstacle = 难点/原因题核心定位句（obstacle = barrier/challenge）",
+      "keywords": ["however", "obstacle", "installation costs"]
+    },
+    {
+      "id": "lc-8",
+      "scene": "科技、环保与健康研究",
+      "en": "Researchers warn that scrolling before sleep suppresses a natural hormone and delays deep rest by an hour.",
+      "zh": "研究人员警告称，睡前刷手机会抑制一种天然激素，让深度休息推迟一小时。",
+      "paraphrase": "suppress = block / prevent；delay = put off",
+      "keywords": ["suppress", "delay", "hormone"]
+    },
+    {
+      "id": "lc-9",
+      "scene": "科技、环保与健康研究",
+      "en": "Rather than replacing human guides, the museum assigns staff to lead small interactive workshops.",
+      "zh": "博物馆并不打算取代人工讲解员，而是安排员工带领小型互动工坊。",
+      "paraphrase": "Rather than = 否定前者、肯定后者；hands-on = interactive",
+      "keywords": ["rather than", "assign", "interactive"]
+    },
+    {
+      "id": "lc-10",
+      "scene": "转折与态度抢分句型",
+      "en": "The catch, however, is that participants who checked work emails lost more than half of the relaxing effect.",
+      "zh": "但美中不足的是，一边看工作邮件的参与者失去了一半以上的放松效果。",
+      "paraphrase": "The catch is = 隐藏的问题/弊端（熟词僻义高频坑）",
+      "keywords": ["the catch", "however", "effect"]
+    },
+    {
+      "id": "lc-11",
+      "scene": "转折与态度抢分句型",
+      "en": "Procrastination is rarely caused by laziness; instead, it stems from anxiety over an overwhelming task.",
+      "zh": "拖延症很少由懒惰引起；相反，它源于对令人不知所措的任务产生的焦虑。",
+      "paraphrase": "rarely... instead = 否定常见误区 + 给出真正原因；stem from = result from",
+      "keywords": ["instead", "stem from", "overwhelming"]
+    },
+    {
+      "id": "lc-12",
+      "scene": "转折与态度抢分句型",
+      "en": "Even more surprising, students who put phones on silent mode still woke up more frequently at night.",
+      "zh": "更令人惊讶的是，把手机调成静音的学生夜间依然醒得更频繁。",
+      "paraphrase": "Even more surprising = 实验反常结论，90% 出细节单选题",
+      "keywords": ["even more surprising", "frequently", "silent mode"]
+    }
+  ],
+  "writingSentences": [
+    {
+      "id": "ws-1",
+      "category": "高分开篇句",
+      "useCase": "现象引入 · 科技 / AI / 社会变化类通用",
+      "template": "With {{the rapid rise of}} [主题], how college students can {{harness its benefits}} without losing independent thinking has sparked {{widespread discussion}}.",
+      "plainEn": "With the rapid rise of generative AI, how college students can harness its benefits without losing independent thinking has sparked widespread discussion.",
+      "zh": "随着生成式 AI 的迅速兴起，大学生如何在享受其益处的同时不丧失独立思考能力，引发了广泛讨论。"
+    },
+    {
+      "id": "ws-2",
+      "category": "高分开篇句",
+      "useCase": "提案建议类开头 · 2024–2026 第一高频",
+      "template": "In response to {{the university's call for}} [活动主题], I am writing to {{put forward several practical proposals}} to address this issue effectively.",
+      "plainEn": "In response to the university's call for improving campus life, I am writing to put forward several practical proposals to address this issue effectively.",
+      "zh": "为响应学校改善校园生活的号召，我特此写信提出几项切实可行的建议，以有效解决这一问题。"
+    },
+    {
+      "id": "ws-3",
+      "category": "高分开篇句",
+      "useCase": "观点争议 / 课程必修类开头",
+      "template": "While some worry that [某举措] may {{place an extra burden on}} students, I firmly believe its {{long-term benefits far outweigh its drawbacks}}.",
+      "plainEn": "While some worry that compulsory practice may place an extra burden on students, I firmly believe its long-term benefits far outweigh its drawbacks.",
+      "zh": "尽管有人担心必修实践会给学生增加额外负担，但我深信其长远益处远远大于弊端。"
+    },
+    {
+      "id": "ws-4",
+      "category": "高分论证与建议句",
+      "useCase": "提出落地措施 · 先试点再推广（2026.06 范文核心逻辑）",
+      "template": "To begin with, the university should {{start with a small trial}} and establish {{clear guidelines}} so that students can participate smoothly.",
+      "plainEn": "To begin with, the university should start with a small trial and establish clear guidelines so that students can participate smoothly.",
+      "zh": "首先，学校应当从小范围试点起步并制定清晰准则，以便学生能够顺利参与。"
+    },
+    {
+      "id": "ws-5",
+      "category": "高分论证与建议句",
+      "useCase": "强调核心价值 · 理论联系实际",
+      "template": "Not only does it {{equip students with practical skills}}, but it also helps {{bridge the gap between theory and real-world practice}}.",
+      "plainEn": "Not only does it equip students with practical skills, but it also helps bridge the gap between theory and real-world practice.",
+      "zh": "它不仅赋予学生实用技能，还有助于弥合理论与现实实践之间的鸿沟。（部分倒装加分句！）"
+    },
+    {
+      "id": "ws-6",
+      "category": "高分论证与建议句",
+      "useCase": "辩证转折 · 指出过度依赖的风险",
+      "template": "However, {{blind reliance on}} digital tools may gradually {{weaken our cognitive ability}} and undermine academic integrity if left unchecked.",
+      "plainEn": "However, blind reliance on digital tools may gradually weaken our cognitive ability and undermine academic integrity if left unchecked.",
+      "zh": "然而，如果不加规范，对数字工具的盲目依赖可能会逐渐削弱我们的认知能力并损害学术诚信。"
+    },
+    {
+      "id": "ws-7",
+      "category": "高分结尾升华句",
+      "useCase": "万能倒装结尾 · 冲 500+ 阅卷亮点句",
+      "template": "Only when {{institutional support}} is combined with {{students' active engagement}} can we truly build a vibrant and sustainable campus.",
+      "plainEn": "Only when institutional support is combined with students' active engagement can we truly build a vibrant and sustainable campus.",
+      "zh": "唯有将制度支持与学生的主动参与相结合，我们才能真正建设充满活力且可持续的校园。"
+    },
+    {
+      "id": "ws-8",
+      "category": "高分结尾升华句",
+      "useCase": "虚拟语气呼吁句 · 适用于环保 / 心理 / 文化类",
+      "template": "Given {{its vital significance}}, it is high time that we {{took concrete action}} and turned good intentions into lasting daily habits.",
+      "plainEn": "Given its vital significance, it is high time that we took concrete action and turned good intentions into lasting daily habits.",
+      "zh": "鉴于其重要意义，我们是时候采取切实行动，将良好意愿转化为持久的日常习惯了。"
+    },
+    {
+      "id": "ws-9",
+      "category": "翻译万能高分句",
+      "useCase": "中国文化 / 非遗 / 美食类翻译通用",
+      "template": "[事物] is not only {{an indispensable part of}} daily life, but also a cultural symbol {{passed down from generation to generation}}.",
+      "plainEn": "Tea is not only an indispensable part of daily life, but also a cultural symbol passed down from generation to generation.",
+      "zh": "茶不仅是日常生活中不可或缺的一部分，也是代代相传的文化象征。"
+    },
+    {
+      "id": "ws-10",
+      "category": "翻译万能高分句",
+      "useCase": "科技进步 / 民生改善类翻译通用",
+      "template": "In recent years, {{the widespread adoption of}} [技术] has {{made it much easier for}} citizens to enjoy convenient public services.",
+      "plainEn": "In recent years, the widespread adoption of mobile payment has made it much easier for citizens to enjoy convenient public services.",
+      "zh": "近年来，移动支付的广泛普及让市民享受便捷的公共服务变得更加容易。"
+    }
+  ]
+}

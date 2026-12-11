@@ -1,0 +1,335 @@
+import { useEffect, useState } from 'react';
+import { AlertCircle, CheckCircle2, Circle, Eye, EyeOff, Plus, ShieldCheck, Wrench } from 'lucide-react';
+import { TRANSLATION_DRILLS, TRANSLATION_RULES, TRANSLATION_THEMES } from '../data/translationData';
+import { useLocalStorage } from '../hooks/useLocalStorage';
+import { applyWritingFix, checkCet4Writing } from '../utils/writingChecker';
+
+interface TranslationTabProps {
+  externalDrillId?: string;
+  onSaveWord: (word: string, meaning: string, source: string) => void;
+}
+
+type TransSubTab = 'terms' | 'rules' | 'drills';
+
+export function TranslationTab({ externalDrillId, onSaveWord }: TranslationTabProps) {
+  const [subTab, setSubTab] = useState<TransSubTab>(externalDrillId ? 'drills' : 'terms');
+  const [selectedThemeId, setSelectedThemeId] = useState(TRANSLATION_THEMES[0].id);
+  const [hideEnglish, setHideEnglish] = useState(false);
+  const [revealedTermIds, setRevealedTermIds] = useState<string[]>([]);
+  const [masteredTermIds, setMasteredTermIds] = useLocalStorage<string[]>('cet4-trans-mastered', []);
+
+  const [selectedDrillId, setSelectedDrillId] = useState(
+    externalDrillId || TRANSLATION_DRILLS[0].id
+  );
+  const [userAttempts, setUserAttempts] = useLocalStorage<Record<string, string>>(
+    'cet4-trans-attempts',
+    {}
+  );
+  const [revealedSentences, setRevealedSentences] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (externalDrillId) {
+      setSelectedDrillId(externalDrillId);
+      setSubTab('drills');
+    }
+  }, [externalDrillId]);
+
+  const activeTheme =
+    TRANSLATION_THEMES.find((t) => t.id === selectedThemeId) || TRANSLATION_THEMES[0];
+  const activeDrill =
+    TRANSLATION_DRILLS.find((d) => d.id === selectedDrillId) || TRANSLATION_DRILLS[0];
+
+  const toggleMastered = (id: string) => {
+    setMasteredTermIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  const toggleSentenceReveal = (id: string) => {
+    setRevealedSentences((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Sub-control */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex rounded-xl bg-[var(--apple-fill)] p-1 text-xs sm:text-[13px]">
+          {(
+            [
+              { id: 'terms', label: '高频热词闪卡' },
+              { id: 'rules', label: '5 条降级口诀' },
+              { id: 'drills', label: '押题逐句自测' },
+            ] as const
+          ).map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setSubTab(item.id)}
+              className={`rounded-lg px-3.5 py-1.5 font-medium transition-all ${
+                subTab === item.id
+                  ? 'bg-[var(--apple-card)] text-[var(--ink-primary)] shadow-xs'
+                  : 'text-[var(--ink-secondary)]'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        <span className="text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
+          已掌握热词：{masteredTermIds.length} 组
+        </span>
+      </div>
+
+      {/* 1. Theme Flashcards */}
+      {subTab === 'terms' && (
+        <section className="apple-card rounded-3xl p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-2">
+              {TRANSLATION_THEMES.map((theme) => (
+                <button
+                  key={theme.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedThemeId(theme.id);
+                    setRevealedTermIds([]);
+                  }}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    theme.id === activeTheme.id
+                      ? 'bg-[var(--apple-blue)] text-white'
+                      : 'bg-[var(--apple-fill)] text-[var(--ink-primary)] hover:bg-[var(--apple-fill-hover)]'
+                  }`}
+                >
+                  {theme.name}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setHideEnglish((v) => !v);
+                setRevealedTermIds([]);
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                hideEnglish
+                  ? 'bg-[var(--status-amber-soft)] text-[var(--status-amber)]'
+                  : 'bg-[var(--apple-fill)] text-[var(--ink-primary)]'
+              }`}
+            >
+              {hideEnglish ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+              {hideEnglish ? '自测中（点卡片揭晓）' : '遮挡英文自测'}
+            </button>
+          </div>
+
+          <p className="text-sm text-[var(--ink-secondary)]">{activeTheme.desc}</p>
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {activeTheme.terms.map((term) => {
+              const mastered = masteredTermIds.includes(term.id);
+              const showEn = !hideEnglish || revealedTermIds.includes(term.id);
+              return (
+                <div
+                  key={term.id}
+                  className={`rounded-2xl p-4 transition-colors ${
+                    mastered
+                      ? 'bg-[var(--status-green-soft)]/70'
+                      : 'bg-[var(--apple-bg)]'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-[15px] font-semibold text-[var(--ink-primary)]">
+                      {term.zh}
+                    </span>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => onSaveWord(term.en, term.zh, `翻译热词:${activeTheme.name}`)}
+                        title="收藏到生词本"
+                        className="rounded-full p-1 text-[var(--ink-secondary)] hover:bg-[var(--apple-card)] hover:text-[var(--apple-blue)]"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => toggleMastered(term.id)}
+                        title={mastered ? '取消已掌握' : '标记已掌握'}
+                        className="rounded-full p-1 text-[var(--ink-secondary)] hover:text-[var(--status-green)]"
+                      >
+                        {mastered ? (
+                          <CheckCircle2 className="h-4 w-4 text-[var(--status-green)]" />
+                        ) : (
+                          <Circle className="h-4 w-4" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      hideEnglish &&
+                      setRevealedTermIds((prev) =>
+                        prev.includes(term.id) ? prev : [...prev, term.id]
+                      )
+                    }
+                    className={`mt-2.5 block w-full text-left font-passage text-sm rounded-xl px-3 py-2 transition-colors ${
+                      showEn
+                        ? 'bg-[var(--apple-card)] text-[var(--apple-blue)] border border-[var(--apple-border)]'
+                        : 'bg-[var(--apple-blue-soft)] text-transparent select-none'
+                    }`}
+                  >
+                    {showEn ? term.en : '点击揭晓'}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* 2. 5 Fallback Rules */}
+      {subTab === 'rules' && (
+        <section className="space-y-4">
+          {TRANSLATION_RULES.map((rule) => (
+            <div key={rule.id} className="apple-card rounded-3xl p-6 space-y-3">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="h-5 w-5 text-[var(--apple-blue)] shrink-0" />
+                <h2 className="text-base font-semibold text-[var(--ink-primary)]">{rule.title}</h2>
+              </div>
+              <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">{rule.summary}</p>
+              <div className="grid gap-3 sm:grid-cols-2 pt-1 text-sm">
+                <div className="rounded-2xl bg-[var(--status-red-soft)] px-4 py-3 text-[var(--status-red)]">
+                  {rule.badExample}
+                </div>
+                <div className="rounded-2xl bg-[var(--status-green-soft)] px-4 py-3 text-[var(--status-green)]">
+                  {rule.goodExample}
+                </div>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {/* 3. Sentence Drills */}
+      {subTab === 'drills' && (
+        <section className="apple-card rounded-3xl p-6 space-y-5">
+          <div className="flex flex-wrap gap-2">
+            {TRANSLATION_DRILLS.map((drill) => (
+              <button
+                key={drill.id}
+                type="button"
+                onClick={() => setSelectedDrillId(drill.id)}
+                className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                  drill.id === activeDrill.id
+                    ? 'bg-[var(--apple-blue)] text-white'
+                    : 'bg-[var(--apple-fill)] text-[var(--ink-primary)] hover:bg-[var(--apple-fill-hover)]'
+                }`}
+              >
+                {drill.title}
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-4">
+            {activeDrill.sentences.map((sent, idx) => {
+              const revealed = revealedSentences.includes(sent.id);
+              const attempt = userAttempts[sent.id] || '';
+              const sentenceIssues = checkCet4Writing(attempt);
+              return (
+                <div key={sent.id} className="rounded-2xl bg-[var(--apple-bg)] p-5 space-y-3">
+                  <div className="text-[15px] font-semibold text-[var(--ink-primary)] leading-relaxed">
+                    <span className="mr-2 inline-block rounded-full bg-[var(--apple-blue-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--apple-blue)]">
+                      第 {idx + 1} 句
+                    </span>
+                    {sent.zh}
+                  </div>
+
+                  <textarea
+                    rows={2}
+                    lang="en"
+                    spellCheck={true}
+                    value={attempt}
+                    onChange={(e) =>
+                      setUserAttempts((prev) => ({ ...prev, [sent.id]: e.target.value }))
+                    }
+                    placeholder="先写英文主干（自动检测拼写与常见中式语法错），再点击下方查看拆解……"
+                    className="w-full rounded-xl border border-[var(--apple-border)] bg-[var(--apple-card)] px-4 py-2.5 font-passage text-[15px] text-[var(--ink-primary)] focus:border-[var(--apple-blue)] focus:outline-none"
+                  />
+
+                  {sentenceIssues.length > 0 && (
+                    <div className="space-y-1.5">
+                      {sentenceIssues.map((issue) => (
+                        <div
+                          key={issue.id}
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--status-red-soft)]/70 px-3 py-2 text-xs"
+                        >
+                          <div className="flex items-center gap-1.5 text-[var(--status-red)]">
+                            <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                            <span>{issue.message}</span>
+                          </div>
+                          {issue.canAutoFix && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setUserAttempts((prev) => ({
+                                  ...prev,
+                                  [sent.id]: applyWritingFix(attempt, issue),
+                                }))
+                              }
+                              className="inline-flex items-center gap-1 rounded-full bg-[var(--apple-card)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--apple-blue)]"
+                            >
+                              <Wrench className="h-3 w-3" />
+                              修正
+                            </button>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs text-[var(--ink-secondary)]">
+                      句型提示：{sent.structureHint}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => toggleSentenceReveal(sent.id)}
+                      className="rounded-full bg-[var(--apple-card)] border border-[var(--apple-border)] px-3.5 py-1.5 text-xs font-semibold text-[var(--apple-blue)] hover:border-[var(--apple-blue)]"
+                    >
+                      {revealed ? '收起参考译文' : '查看拆解与参考译文'}
+                    </button>
+                  </div>
+
+                  {revealed && (
+                    <div className="rounded-2xl bg-[var(--status-amber-soft)]/70 p-4 space-y-2.5">
+                      <div className="flex flex-wrap gap-1.5">
+                        {sent.keyTerms.map((kt) => (
+                          <button
+                            key={kt.en}
+                            type="button"
+                            onClick={() => onSaveWord(kt.en, kt.zh, `翻译真题:${activeDrill.title}`)}
+                            className="inline-flex items-center gap-1 rounded-full bg-[var(--apple-card)] px-2.5 py-1 text-xs"
+                          >
+                            <span className="text-[var(--ink-secondary)]">{kt.zh}</span>
+                            <span className="font-medium text-[var(--ink-primary)]">{kt.en}</span>
+                            <Plus className="h-3 w-3 text-[var(--apple-blue)]" />
+                          </button>
+                        ))}
+                      </div>
+                      <p className="font-passage text-[15px] leading-relaxed text-[var(--ink-primary)]">
+                        {sent.referenceEn}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

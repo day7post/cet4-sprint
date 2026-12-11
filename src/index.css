@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --apple-bg: #F5F5F7;
+  --apple-card: #FFFFFF;
+  --apple-fill: rgba(0, 0, 0, 0.045);
+  --apple-fill-hover: rgba(0, 0, 0, 0.075);
+  --apple-nav: rgba(255, 255, 255, 0.78);
+  --apple-border: rgba(0, 0, 0, 0.07);
+  --apple-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px rgba(0, 0, 0, 0.04);
+
+  --ink-primary: #1D1D1F;
+  --ink-secondary: #6E6E73;
+  --ink-tertiary: #86868B;
+
+  --apple-blue: #0071E3;
+  --apple-blue-hover: #0077ED;
+  --apple-blue-soft: rgba(0, 113, 227, 0.09);
+
+  --status-green: #248A3D;
+  --status-green-soft: #EAF7EE;
+  --status-amber: #B25000;
+  --status-amber-soft: #FFF5E5;
+  --status-red: #D70015;
+  --status-red-soft: #FFECEF;
+}
+
+.dark {
+  --apple-bg: #000000;
+  --apple-card: #1C1C1E;
+  --apple-fill: rgba(255, 255, 255, 0.08);
+  --apple-fill-hover: rgba(255, 255, 255, 0.13);
+  --apple-nav: rgba(28, 28, 30, 0.78);
+  --apple-border: rgba(255, 255, 255, 0.1);
+  --apple-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+
+  --ink-primary: #F5F5F7;
+  --ink-secondary: #A1A1A6;
+  --ink-tertiary: #6E6E73;
+
+  --apple-blue: #2997FF;
+  --apple-blue-hover: #40A3FF;
+  --apple-blue-soft: rgba(41, 151, 255, 0.16);
+
+  --status-green: #30D158;
+  --status-green-soft: rgba(48, 209, 88, 0.15);
+  --status-amber: #FF9F0A;
+  --status-amber-soft: rgba(255, 159, 10, 0.16);
+  --status-red: #FF453A;
+  --status-red-soft: rgba(255, 69, 58, 0.16);
+}
+
+html,
+body {
+  background-color: var(--apple-bg);
+  color: var(--ink-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.apple-card {
+  background-color: var(--apple-card);
+  border: 1px solid var(--apple-border);
+  box-shadow: var(--apple-shadow);
+}
+
+.apple-nav {
+  background-color: var(--apple-nav);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--apple-border);
+}
+
+.font-passage {
+  font-family: "New York", "SF Pro Text", Georgia, "Times New Roman", "PingFang SC", serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cloze-blank {
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
