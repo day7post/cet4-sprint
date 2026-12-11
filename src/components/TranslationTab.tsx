@@ -7,11 +7,16 @@ import { applyWritingFix, checkCet4Writing } from '../utils/writingChecker';
 interface TranslationTabProps {
   externalDrillId?: string;
   onSaveWord: (word: string, meaning: string, source: string) => void;
+  onReportTranslationMetric?: (drillId: string) => void;
 }
 
 type TransSubTab = 'terms' | 'rules' | 'drills';
 
-export function TranslationTab({ externalDrillId, onSaveWord }: TranslationTabProps) {
+export function TranslationTab({
+  externalDrillId,
+  onSaveWord,
+  onReportTranslationMetric,
+}: TranslationTabProps) {
   const [subTab, setSubTab] = useState<TransSubTab>(externalDrillId ? 'drills' : 'terms');
   const [selectedThemeId, setSelectedThemeId] = useState(TRANSLATION_THEMES[0].id);
   const [hideEnglish, setHideEnglish] = useState(false);
@@ -49,6 +54,7 @@ export function TranslationTab({ externalDrillId, onSaveWord }: TranslationTabPr
     setRevealedSentences((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
     );
+    onReportTranslationMetric?.(activeDrill.id);
   };
 
   return (

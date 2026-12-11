@@ -21,6 +21,7 @@ import { ClickableEnglishText } from './ClickableEnglishText';
 
 interface ListeningTabProps {
   onRecordMistakes?: (items: MistakeItem[]) => void;
+  onReportListeningMetric?: (correct: number, total: number) => void;
 }
 
 type ListeningSubTab = 'drill' | 'tactics' | 'local';
@@ -32,7 +33,10 @@ function formatTime(sec: number): string {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-export function ListeningTab({ onRecordMistakes }: ListeningTabProps) {
+export function ListeningTab({
+  onRecordMistakes,
+  onReportListeningMetric,
+}: ListeningTabProps) {
   const [subTab, setSubTab] = useState<ListeningSubTab>('drill');
   const [activeSetId, setActiveSetId] = useState(LISTENING_SETS[0].id);
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -433,6 +437,10 @@ export function ListeningTab({ onRecordMistakes }: ListeningTabProps) {
                     onClick={() => {
                       setSubmitted(true);
                       setShowTranscript(true);
+                      const correctCount = activeSet.questions.filter(
+                        (q) => answers[q.id] === q.answerIndex
+                      ).length;
+                      onReportListeningMetric?.(correctCount, activeSet.questions.length);
                       if (onRecordMistakes) {
                         const wrong: MistakeItem[] = activeSet.questions
                           .filter((q) => answers[q.id] !== q.answerIndex)

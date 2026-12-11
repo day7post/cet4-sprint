@@ -5,11 +5,18 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 import { countEnglishWords, parseClozeSegments } from '../utils/textHelpers';
 import { applyWritingFix, checkCet4Writing } from '../utils/writingChecker';
 import { evaluateCet4Essay } from '../utils/essayEvaluator';
+import type { WritingIssueBrief } from '../utils/roundMetrics';
 
 interface WritingTabProps {
   externalTemplateId?: string;
   externalPromptId?: string;
   injectedSentence?: { text: string; nonce: number } | null;
+  onReportWritingMetric?: (data: {
+    latestScore: number;
+    wordCount: number;
+    errorCount: number;
+    topIssues: WritingIssueBrief[];
+  }) => void;
 }
 
 type MemorizeMode = 'read' | 'cloze' | 'blind';
@@ -18,6 +25,7 @@ export function WritingTab({
   externalTemplateId,
   externalPromptId,
   injectedSentence,
+  onReportWritingMetric,
 }: WritingTabProps) {
   const [selectedTemplateId, setSelectedTemplateId] = useState(
     externalTemplateId || WRITING_TEMPLATES[0].id
@@ -86,6 +94,23 @@ export function WritingTab({
   const wordCount = useMemo(() => countEnglishWords(currentDraft), [currentDraft]);
   const writingIssues = useMemo(() => checkCet4Writing(deferredDraft), [deferredDraft]);
   const essayEval = useMemo(() => evaluateCet4Essay(deferredDraft), [deferredDraft]);
+
+  useEffect(() => {
+    if (!onReportWritingMetric || wordCount < 25) return;
+    onReportWritingMetric({
+      latestScore: essayEval.bandScore,
+      wordCount,
+      errorCount: writingIssues.length,
+      topIssues: writingIssues
+        .filter((i) => i.suggestion)
+        .slice(0, 3)
+        .map((i) => ({
+          wrong: i.match,
+          fix: i.suggestion!,
+          reason: i.message,
+        })),
+    });
+  }, [essayEval.bandScore, wordCount, writingIssues, onReportWritingMetric]);
 
   const toggleBlank = (id: number) => {
     setRevealedBlanks((prev) =>

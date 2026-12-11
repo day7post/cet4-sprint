@@ -11,6 +11,7 @@ import type { MistakeItem } from '../utils/mistakeStore';
 interface ReadingTabProps {
   onSaveWord: (word: string, meaning: string, source: string) => void;
   onRecordMistakes?: (items: MistakeItem[]) => void;
+  onReportReadingMetric?: (correct: number, total: number) => void;
 }
 
 type ReadingMode = 'careful' | 'match' | 'cloze';
@@ -30,7 +31,11 @@ const MODE_META: Record<ReadingMode, { label: string; tip: string }> = {
   },
 };
 
-export function ReadingTab({ onSaveWord: _onSaveWord, onRecordMistakes }: ReadingTabProps) {
+export function ReadingTab({
+  onSaveWord: _onSaveWord,
+  onRecordMistakes,
+  onReportReadingMetric,
+}: ReadingTabProps) {
   const { lookupWord } = useWordLookup();
   const [mode, setMode] = useState<ReadingMode>('careful');
   const [tapLookupMode, setTapLookupMode] = useState(true);
@@ -280,6 +285,10 @@ export function ReadingTab({ onSaveWord: _onSaveWord, onRecordMistakes }: Readin
                     onClick={() => {
                       setCarefulSubmitted(true);
                       setActiveEvidenceId(activePassage.questions[0].evidenceSentenceId);
+                      const correctCount = activePassage.questions.filter(
+                        (q) => carefulAnswers[q.id] === q.answerIndex
+                      ).length;
+                      onReportReadingMetric?.(correctCount, activePassage.questions.length);
                       if (onRecordMistakes) {
                         const wrong: MistakeItem[] = activePassage.questions
                           .filter((q) => carefulAnswers[q.id] !== q.answerIndex)

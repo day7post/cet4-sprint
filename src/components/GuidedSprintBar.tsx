@@ -180,7 +180,7 @@ export function GuidedSprintBar({
               ) : (
                 <>
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  完成全部 6 步冲刺
+                  完成第一轮 → 开启第二轮定点补漏
                 </>
               )}
             </button>

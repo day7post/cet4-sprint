@@ -13,6 +13,11 @@ import {
   upsertMistakes,
   type MistakeItem,
 } from './utils/mistakeStore';
+import {
+  EMPTY_ROUND1_METRICS,
+  type Round1Metrics,
+  type WritingIssueBrief,
+} from './utils/roundMetrics';
 import { normalizeClickedWord } from './utils/textHelpers';
 
 const ForecastTab = lazy(() =>
@@ -29,6 +34,9 @@ const VocabDrawer = lazy(() =>
 );
 const WordLookupPopover = lazy(() =>
   import('./components/WordLookupPopover').then((m) => ({ default: m.WordLookupPopover }))
+);
+const Round2DrillModal = lazy(() =>
+  import('./components/Round2DrillModal').then((m) => ({ default: m.Round2DrillModal }))
 );
 
 const VALID_TABS: TabId[] = ['home', 'forecast', 'practice', 'vocab'];
@@ -78,6 +86,11 @@ export default function App() {
   );
   const [savedWords, setSavedWords] = useLocalStorage<SavedWord[]>('cet4-saved-words', []);
   const [mistakes, setMistakes] = useLocalStorage<MistakeItem[]>('cet4-mistakes', []);
+  const [round1Metrics, setRound1Metrics] = useLocalStorage<Round1Metrics>(
+    'cet4-round1-metrics',
+    EMPTY_ROUND1_METRICS
+  );
+  const [round2Open, setRound2Open] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -140,7 +153,14 @@ export default function App() {
     const clean = normalizeClickedWord(rawWord);
     if (!clean || clean.length < 2) return;
     setLookupState({ word: clean, source: sourceLabel, history: [] });
-  }, []);
+    setRound1Metrics((prev) => {
+      if (prev.lookedUpWords.includes(clean)) return prev;
+      return {
+        ...prev,
+        lookedUpWords: [clean, ...prev.lookedUpWords].slice(0, 30),
+      };
+    });
+  }, [setRound1Metrics]);
 
   const handleSelectSynonym = useCallback((synWord: string) => {
     const clean = normalizeClickedWord(synWord);
@@ -248,9 +268,72 @@ export default function App() {
       showToast(`第 ${step.stepNumber} 步已通关！进入第 ${nextStep.stepNumber} 步：${nextStep.shortTitle}`);
     } else {
       selectTab('home');
-      showToast('全部 6 步考前冲刺已通关！今晚早点休息，明早稳过！');
+      setRound2Open(true);
+      showToast('第一轮 6 步已通关！已为你生成第二轮定点补漏追问！');
     }
   };
+
+  const handleReportWritingMetric = useCallback(
+    (data: {
+      latestScore: number;
+      wordCount: number;
+      errorCount: number;
+      topIssues: WritingIssueBrief[];
+    }) => {
+      setRound1Metrics((prev) => ({
+        ...prev,
+        writing: { ...data, updatedAt: Date.now() },
+      }));
+    },
+    [setRound1Metrics]
+  );
+
+  const handleReportReadingMetric = useCallback(
+    (correct: number, total: number) => {
+      setRound1Metrics((prev) => ({
+        ...prev,
+        reading: {
+          attempts: (prev.reading?.attempts ?? 0) + 1,
+          correct: (prev.reading?.correct ?? 0) + correct,
+          total: (prev.reading?.total ?? 0) + total,
+          updatedAt: Date.now(),
+        },
+      }));
+    },
+    [setRound1Metrics]
+  );
+
+  const handleReportListeningMetric = useCallback(
+    (correct: number, total: number) => {
+      setRound1Metrics((prev) => ({
+        ...prev,
+        listening: {
+          attempts: (prev.listening?.attempts ?? 0) + 1,
+          correct: (prev.listening?.correct ?? 0) + correct,
+          total: (prev.listening?.total ?? 0) + total,
+          updatedAt: Date.now(),
+        },
+      }));
+    },
+    [setRound1Metrics]
+  );
+
+  const handleReportTranslationMetric = useCallback(
+    (drillId: string) => {
+      setRound1Metrics((prev) => {
+        const existing = prev.translation?.completedDrillIds ?? [];
+        if (existing.includes(drillId)) return prev;
+        return {
+          ...prev,
+          translation: {
+            completedDrillIds: [...existing, drillId],
+            updatedAt: Date.now(),
+          },
+        };
+      });
+    },
+    [setRound1Metrics]
+  );
 
   // Infer which guided step matches the current page (or fallback to first incomplete step)
   const activeGuidedStepIndex = useMemo(() => {
@@ -322,11 +405,14 @@ export default function App() {
               <OverviewTab
                 doneStepIds={doneStepIds}
                 doneMicroTaskIds={doneMicroTaskIds}
+                round1Metrics={round1Metrics}
+                unresolvedMistakeCount={countUnresolvedMistakes(mistakes)}
                 onToggleStep={handleToggleStep}
                 onResetSteps={() => {
                   setDoneStepIds([]);
                   setDoneMicroTaskIds([]);
                 }}
+                onOpenRound2={() => setRound2Open(true)}
                 onNavigateStep={handleNavigateStep}
               />
             </ErrorBoundary>
@@ -353,6 +439,10 @@ export default function App() {
                   translationDrillId={translationDrillId}
                   onSaveWord={handleSaveWord}
                   onRecordMistakes={handleRecordMistakes}
+                  onReportWritingMetric={handleReportWritingMetric}
+                  onReportReadingMetric={handleReportReadingMetric}
+                  onReportListeningMetric={handleReportListeningMetric}
+                  onReportTranslationMetric={handleReportTranslationMetric}
                 />
               </Suspense>
             </ErrorBoundary>
@@ -385,6 +475,23 @@ export default function App() {
               onSelectSynonym={handleSelectSynonym}
               onBack={handleLookupBack}
               onSaveWord={handleSaveWord}
+            />
+          </Suspense>
+        )}
+
+        {round2Open && (
+          <Suspense fallback={null}>
+            <Round2DrillModal
+              open={round2Open}
+              onClose={() => setRound2Open(false)}
+              metrics={round1Metrics}
+              mistakes={mistakes}
+              savedWords={savedWords}
+              onResolveMistake={(id) =>
+                setMistakes((prev) =>
+                  prev.map((m) => (m.id === id ? { ...m, resolved: true } : m))
+                )
+              }
             />
           </Suspense>
         )}

@@ -10,12 +10,14 @@ import {
   Clock,
   Compass,
   Sparkles,
+  Target,
   X,
 } from 'lucide-react';
 import { useWordLookup } from '../context/WordLookupContext';
 import { EXAM_TIMELINE, GUIDED_SPRINT_STEPS } from '../data/sprintPlan';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import type { GuidedSprintStep, PracticeSubTab, ScoreInputs, TabId, VocabSubTab } from '../types/cet4';
+import { diagnoseRound1, type Round1Metrics } from '../utils/roundMetrics';
 import { calculateCet4Score } from '../utils/scoreCalculator';
 import { PRESET_HIGH_500, ScoreSimulator } from './ScoreSimulator';
 import { SprintCoach } from './SprintCoach';
@@ -23,8 +25,11 @@ import { SprintCoach } from './SprintCoach';
 interface OverviewTabProps {
   doneStepIds: string[];
   doneMicroTaskIds: string[];
+  round1Metrics: Round1Metrics;
+  unresolvedMistakeCount: number;
   onToggleStep: (stepId: string) => void;
   onResetSteps: () => void;
+  onOpenRound2: () => void;
   onNavigateStep: (tab: TabId, practiceSub?: PracticeSubTab, vocabSub?: VocabSubTab) => void;
 }
 
@@ -33,8 +38,11 @@ const DEMO_SYNONYM_WORDS = ['significant', 'alleviate', 'crucial', 'boost', 'sus
 export function OverviewTab({
   doneStepIds,
   doneMicroTaskIds,
+  round1Metrics,
+  unresolvedMistakeCount,
   onToggleStep,
   onResetSteps,
+  onOpenRound2,
   onNavigateStep,
 }: OverviewTabProps) {
   const { lookupWord } = useWordLookup();
@@ -42,6 +50,7 @@ export function OverviewTab({
   const [activeModal, setActiveModal] = useState<'coach' | 'score' | 'timeline' | null>(null);
 
   const scorePreview = calculateCet4Score(savedScoreInputs);
+  const round1Diag = diagnoseRound1(round1Metrics);
 
   const nextStep: GuidedSprintStep | undefined = GUIDED_SPRINT_STEPS.find(
     (s) => !doneStepIds.includes(s.id)
@@ -140,18 +149,77 @@ export function OverviewTab({
                 考前准备就绪，今晚 23:30 前早点休息。
               </h2>
               <p className="text-sm text-[var(--ink-secondary)]">
-                明早进考场前打开右上角「生词本」扫一眼收藏的词块和错题，稳住节奏直接冲 500+。
+                第一轮 6 步已全部打通！现在直接开启第二轮，系统会按你第一轮的评分、错题和点查过的词做精准定点追问。
               </p>
             </div>
-            <button
-              type="button"
-              onClick={onResetSteps}
-              className="self-start sm:self-center rounded-full bg-[var(--apple-fill)] hover:bg-[var(--apple-fill-hover)] px-4 py-2 text-xs font-medium text-[var(--ink-secondary)]"
-            >
-              重新开始勾选
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={onOpenRound2}
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--apple-blue)] hover:bg-[var(--apple-blue-hover)] px-5 py-3 text-sm font-semibold text-white shadow-xs"
+              >
+                <Target className="h-4 w-4" />
+                开启第二轮 · 按评分定点补漏
+              </button>
+              <button
+                type="button"
+                onClick={onResetSteps}
+                className="rounded-full bg-[var(--apple-fill)] hover:bg-[var(--apple-fill-hover)] px-4 py-2.5 text-xs font-medium text-[var(--ink-secondary)]"
+              >
+                重置第一轮
+              </button>
+            </div>
           </div>
         )}
+      </section>
+
+      {/* Round 2 Closed-Loop Targeted Follow-up Banner */}
+      <section className="apple-card rounded-3xl p-5 sm:p-6 border border-[var(--status-green)]/25 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="space-y-2 min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--status-green-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-green)]">
+              <Target className="h-3.5 w-3.5" />
+              第二轮闭环 · 定点提问补漏
+            </span>
+            {unresolvedMistakeCount > 0 && (
+              <span className="rounded-full bg-[var(--status-red-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-red)]">
+                待攻克错题 {unresolvedMistakeCount} 道
+              </span>
+            )}
+            <span className="text-xs text-[var(--ink-tertiary)]">
+              预计快速提分 {round1Diag.estimatedGain}
+            </span>
+          </div>
+          <h3 className="text-base sm:text-lg font-semibold text-[var(--ink-primary)]">
+            {round1Diag.headline}
+          </h3>
+          <div className="flex flex-wrap gap-2 pt-0.5">
+            {round1Diag.modules.map((m) => (
+              <span
+                key={m.key}
+                className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                  m.status === 'weak'
+                    ? 'bg-[var(--status-red-soft)] text-[var(--status-red)]'
+                    : m.status === 'strong'
+                      ? 'bg-[var(--status-green-soft)] text-[var(--status-green)]'
+                      : 'bg-[var(--apple-fill)] text-[var(--ink-secondary)]'
+                }`}
+              >
+                {m.label}：{m.scorePct !== null ? `${m.scorePct}%` : '待测'}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={onOpenRound2}
+          className="self-start md:self-center shrink-0 inline-flex items-center gap-2 rounded-full bg-[var(--ink-primary)] hover:opacity-90 px-5 py-3 text-xs sm:text-sm font-semibold text-[var(--apple-card)] transition-opacity"
+        >
+          <Target className="h-4 w-4" />
+          进入第二轮定点提问
+          <ArrowRight className="h-4 w-4" />
+        </button>
       </section>
 
       {/* Quick Demo Strip for Click-to-Lookup Synonyms */}

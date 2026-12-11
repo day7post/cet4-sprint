@@ -1,5 +1,6 @@
 import type { PracticeSubTab } from '../types/cet4';
 import type { MistakeItem } from '../utils/mistakeStore';
+import type { WritingIssueBrief } from '../utils/roundMetrics';
 import { ListeningTab } from './ListeningTab';
 import { ReadingTab } from './ReadingTab';
 import { TranslationTab } from './TranslationTab';
@@ -13,6 +14,15 @@ interface PracticeTabProps {
   translationDrillId?: string;
   onSaveWord: (word: string, meaning: string, source: string) => void;
   onRecordMistakes: (items: MistakeItem[]) => void;
+  onReportWritingMetric?: (data: {
+    latestScore: number;
+    wordCount: number;
+    errorCount: number;
+    topIssues: WritingIssueBrief[];
+  }) => void;
+  onReportReadingMetric?: (correct: number, total: number) => void;
+  onReportListeningMetric?: (correct: number, total: number) => void;
+  onReportTranslationMetric?: (drillId: string) => void;
 }
 
 const SUB_TABS: Array<{ id: PracticeSubTab; label: string; guide: string }> = [
@@ -46,6 +56,10 @@ export function PracticeTab({
   translationDrillId,
   onSaveWord,
   onRecordMistakes,
+  onReportWritingMetric,
+  onReportReadingMetric,
+  onReportListeningMetric,
+  onReportTranslationMetric,
 }: PracticeTabProps) {
   const currentMeta = SUB_TABS.find((t) => t.id === subTab) || SUB_TABS[0];
 
@@ -83,14 +97,28 @@ export function PracticeTab({
           externalTemplateId={writingTarget.templateId}
           externalPromptId={writingTarget.promptId}
           injectedSentence={injectedSentence}
+          onReportWritingMetric={onReportWritingMetric}
         />
       )}
       {subTab === 'translation' && (
-        <TranslationTab externalDrillId={translationDrillId} onSaveWord={onSaveWord} />
+        <TranslationTab
+          externalDrillId={translationDrillId}
+          onSaveWord={onSaveWord}
+          onReportTranslationMetric={onReportTranslationMetric}
+        />
       )}
-      {subTab === 'listening' && <ListeningTab onRecordMistakes={onRecordMistakes} />}
+      {subTab === 'listening' && (
+        <ListeningTab
+          onRecordMistakes={onRecordMistakes}
+          onReportListeningMetric={onReportListeningMetric}
+        />
+      )}
       {subTab === 'reading' && (
-        <ReadingTab onSaveWord={onSaveWord} onRecordMistakes={onRecordMistakes} />
+        <ReadingTab
+          onSaveWord={onSaveWord}
+          onRecordMistakes={onRecordMistakes}
+          onReportReadingMetric={onReportReadingMetric}
+        />
       )}
     </div>
   );
