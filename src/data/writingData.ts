@@ -49,6 +49,30 @@ First and foremost, {{we should raise our awareness of}} [主题价值] through 
 
 All in all, {{every small effort counts}}. Let us {{join hands and take the initiative}} to make our campus more vibrant, meaningful, and forward-looking.`,
   },
+  {
+    id: 'chart',
+    genre: '图表与数据描述类（Chart & Survey Data）',
+    badge: '柱状图 / 折线图 / 调研百分比常考',
+    whenToUse: '题目给出柱状图、折线图、饼图或校园问卷统计数据，要求描述趋势变化、分析原因并给出结论或展望。',
+    structureTip: '第1段用两句话概括图表主题与显著上升/下降趋势（引用起止年份与关键数字）；第2段分析2个核心原因；第3段预测趋势或提出理性建议。',
+    templateText: `As is clearly illustrated in {{the chart / survey above}}, there has been {{a dramatic shift in}} [图表核心主题] between [起始年份] and [结束年份]. Specifically, the percentage/figure of [上升项] {{witnessed a steady surge from ... to ...}}, whereas [下降项] {{experienced a noticeable decline}} over the same period.
+
+Several factors can {{account for this striking trend}}. First and foremost, {{with the rapid advancement of}} [技术/社会背景], college students now enjoy {{unprecedented convenience and broader choices}} in their daily routines. In addition, {{a growing awareness of}} [观念变化，如 self-improvement / efficiency] has prompted young people to {{adjust their habits accordingly}}.
+
+Judging from the data, {{this upward trend is very likely to continue}} in the foreseeable future. Therefore, both universities and students should {{adapt proactively to this change}} and make the most of the opportunities it brings.`,
+  },
+  {
+    id: 'proverb',
+    genre: '名言警句 / 青年哲理类（Proverb & Youth Growth）',
+    badge: '经典格言与成长思辨题型',
+    whenToUse: '题目给出一句英文谚语、名言或人生格言（如千里之行始于足下、终身学习、坚持与实践），要求阐释含义并结合大学生实际举例论述。',
+    structureTip: '第1段引出名言并解释其深层寓意；第2段用“道理阐释 + 大学生学习/成长实例”论证其价值；第3段联系青年自身，呼吁知行合一。',
+    templateText: `As the well-known saying goes, "{{[引用题干名言]}}." Simple as it may sound, this timeless proverb {{conveys a profound truth}} that {{steady accumulation and persistent action}} are the real foundation of any lasting achievement.
+
+This wisdom {{holds particular relevance for}} college students today. On the one hand, {{ambitious goals cannot be accomplished overnight}}; whether mastering a foreign language or conducting a research project, we must {{break big dreams into manageable daily steps}}. On the other hand, {{staying committed in the face of setbacks}} not only sharpens our skills but also {{builds the resilience needed for lifelong growth}}.
+
+In short, {{grand visions mean little without concrete effort}}. As young people standing at the starting point of adulthood, we should {{put this motto into everyday practice}} and move forward one solid step at a time.`,
+  },
 ];
 
 export const WRITING_PROMPTS: WritingPrompt[] = [
@@ -164,6 +188,90 @@ export const WRITING_PROMPTS: WritingPrompt[] = [
       '3. 呼吁防止流于形式，重在兴趣启发。',
     ],
   },
+  {
+    id: 'p-pred-chart-online',
+    title: '图表描述：大学生每周在线学习时长变化（2021–2026）',
+    tag: '2026.12 押题',
+    sourceNote: '图表趋势 + 原因分析经典考法回归预测',
+    genreId: 'chart',
+    promptEn:
+      'Directions: For this part, you are allowed 30 minutes to write an essay based on a survey chart showing changes in Chinese college students’ weekly online learning hours from 2021 to 2026 (rising steadily from 3.5 hours to 9.2 hours). Describe the trend, explain the reasons, and give your comments (120–180 words).',
+    outlines: [
+      '1. 概括图表趋势：2021 至 2026 年大学生每周在线学习时长从 3.5 小时稳步攀升至 9.2 小时；',
+      '2. 分析两大主因：慕课与 AI 辅导平台资源丰富 + 大学生考证/考研自主提升意识增强；',
+      '3. 给出展望与建议：合理规划线上与线下学习时间，注重专注力与深度思考。',
+    ],
+  },
+  {
+    id: 'p-pred-proverb-journey',
+    title: '名言理解：“千里之行，始于足下”与终身学习',
+    tag: '2026.12 押题',
+    sourceNote: '青年成长哲理与终身学习高频主题预测',
+    genreId: 'proverb',
+    promptEn:
+      'Directions: For this part, you are allowed 30 minutes to write an essay commenting on the saying "A journey of a thousand miles begins with a single step" and its significance for lifelong learning among college students. Write at least 120 words but no more than 180 words.',
+    outlines: [
+      '1. 阐释名言寓意：远大目标与终身学习都离不开脚踏实地的第一步和长期坚持；',
+      '2. 结合大学生实际举例：如每天背词、坚持阅读或逐步推进毕业项目，说明日积月累的力量；',
+      '3. 总结呼吁：拒绝空想与拖延，从当下微小的学习行动做起。',
+    ],
+  },
+  {
+    id: 'p-real-202512-academic',
+    title: '学术写作课程是否应列为大学必修课（2025.12 真题同源）',
+    tag: '真题同源',
+    sourceNote: '参考 2025.12 大学英语四级写作真题（必修课争议）',
+    genreId: 'opinion',
+    promptEn:
+      'Directions: Suppose your university is considering making an academic writing course compulsory for all undergraduates. Write an essay expressing your opinion on this proposal and giving reasons to support your view (120–180 words).',
+    outlines: [
+      '1. 引出高校拟将学术写作设为必修课的讨论，明确表达支持态度；',
+      '2. 阐述两点核心理由：提升逻辑思辨与严谨表达能力 + 为毕业论文、科研及未来职场报告打牢基础；',
+      '3. 让步与建议：课程应结合不同专业特点分层教学，避免枯燥说教。',
+    ],
+  },
+  {
+    id: 'p-real-202512-union',
+    title: '给学生会提建议：如何丰富大学生课余校园生活（2025.12 真题同源）',
+    tag: '真题同源',
+    sourceNote: '参考 2025.12 大学英语四级写作真题（校园活动提案）',
+    genreId: 'proposal',
+    promptEn:
+      'Directions: Suppose the Student Union is soliciting ideas on how to enrich students’ extracurricular campus life. Write a proposal putting forward your practical suggestions and explaining how they would benefit students (120–180 words).',
+    outlines: [
+      '1. 点明写信目的：回应学生会征集，助力营造更有活力的课余校园文化；',
+      '2. 两条具体建议：按兴趣增设跨院系周末俱乐部（摄影/辩论/户外）+ 搭建线上活动日历与报名平台；',
+      '3. 展望成效：帮助学生放松身心、结交挚友并实现全面发展。',
+    ],
+  },
+  {
+    id: 'p-real-202506-intercultural',
+    title: '大学生如何培养跨文化交际能力（2025.06 真题同源）',
+    tag: '真题同源',
+    sourceNote: '参考 2025.06 大学英语四级写作真题（校报投稿/能力培养）',
+    genreId: 'letter',
+    promptEn:
+      'Directions: Suppose your campus newspaper is inviting contributions on how college students can develop intercultural communication skills in an increasingly globalized world. Write an essay for the newspaper (120–180 words).',
+    outlines: [
+      '1. 指出全球化背景下跨文化交际能力对当代大学生的重要意义；',
+      '2. 给出具体路径：夯实外语基础与国际礼仪知识 + 积极参与国际交流项目、留学生文化沙龙；',
+      '3. 强调保持开放包容与文化自信，在交流中讲好中国故事。',
+    ],
+  },
+  {
+    id: 'p-real-202412-express',
+    title: '中国快递业快速发展对日常生活的影响（2024.12 真题同源）',
+    tag: '真题同源',
+    sourceNote: '参考 2024.12 大学英语四级写作真题（社会现象分析）',
+    genreId: 'survey',
+    promptEn:
+      'Directions: For this part, you are allowed 30 minutes to write an essay on the impact of the rapid development of China’s express delivery industry on people’s daily lives. Write at least 120 words but no more than 180 words.',
+    outlines: [
+      '1. 概括中国快递业迅猛发展、深入校园与千家万户的现状；',
+      '2. 辩证分析影响：极大便利网购与异地寄送、带动就业，但也带来包装浪费与冲动消费隐忧；',
+      '3. 呼吁推广可循环绿色包装，消费者理性下单，实现行业可持续发展。',
+    ],
+  },
 ];
 
 export const UPGRADE_PHRASES: UpgradePhrase[] = [
@@ -187,4 +295,16 @@ export const UPGRADE_PHRASES: UpgradePhrase[] = [
   { basic: 'try our best', advanced: 'spare no effort to', meaning: '不遗余力地' },
   { basic: 'pay attention to', advanced: 'attach great importance to', meaning: '高度重视' },
   { basic: 'different opinions', advanced: 'divergent views / heated debate', meaning: '不同观点/热烈讨论' },
+  { basic: 'go up fast', advanced: 'witness a sharp surge / rise dramatically', meaning: '急剧上升（图表高频）' },
+  { basic: 'go down slowly', advanced: 'experience a gradual decline', meaning: '逐步下降（图表高频）' },
+  { basic: 'stay the same', advanced: 'remain relatively stable', meaning: '保持相对稳定（图表高频）' },
+  { basic: 'show clearly', advanced: 'clearly illustrate / vividly reveal', meaning: '清晰展示/生动揭示' },
+  { basic: 'the reason is', advanced: 'several factors account for this trend', meaning: '多重因素解释了这一趋势' },
+  { basic: 'lead to', advanced: 'give rise to / contribute to', meaning: '引发/促成' },
+  { basic: 'although', advanced: 'admittedly / while it is true that', meaning: '诚然/尽管如此（让步高频）' },
+  { basic: 'but', advanced: 'nevertheless / nonetheless', meaning: '然而/不过（高级转折）' },
+  { basic: 'develop (a habit)', advanced: 'cultivate / foster', meaning: '培养（习惯/能力/精神）' },
+  { basic: 'reduce (stress/risk)', advanced: 'alleviate / mitigate', meaning: '缓解/减轻（压力/风险）' },
+  { basic: 'make better', advanced: 'optimize / streamline', meaning: '优化/精简流程' },
+  { basic: 'keep doing', advanced: 'persevere in / stay committed to', meaning: '坚持不懈地做' },
 ];

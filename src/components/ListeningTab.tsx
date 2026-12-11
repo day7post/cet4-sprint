@@ -53,6 +53,7 @@ export function ListeningTab() {
   const [loopB, setLoopB] = useState<number | null>(null);
 
   const activeSet = LISTENING_SETS.find((s) => s.id === activeSetId) || LISTENING_SETS[0];
+  const totalListeningQuestions = LISTENING_SETS.reduce((sum, s) => sum + s.questions.length, 0);
   const audioMeta = AUDIO_MANIFEST[activeSet.id];
   const resolvedAudioSrc = `${import.meta.env.BASE_URL}${(audioMeta?.audioUrl || `/audio/${activeSet.id}.mp3`).replace(/^\//, '')}`;
 
@@ -140,7 +141,7 @@ export function ListeningTab() {
         <div className="inline-flex rounded-xl bg-[var(--apple-fill)] p-1 text-xs sm:text-[13px]">
           {(
             [
-              { id: 'drill', label: 'AI 仿考场精听 (6套/20题)' },
+              { id: 'drill', label: `AI 仿考场精听 (${LISTENING_SETS.length}套/${totalListeningQuestions}题)` },
               { id: 'tactics', label: '考场 6 条铁律' },
               { id: 'local', label: '导入本地真题 MP3' },
             ] as const

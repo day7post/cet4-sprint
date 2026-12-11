@@ -512,5 +512,225 @@
         "explanation": "末句 over eighty percent... naturally keep going for half an hour or longer，对应 B。"
       }
     ]
+  },
+  {
+    "id": "ls-news-space",
+    "title": "短篇新闻 3 · 商业卫星监测海洋塑料与环保",
+    "type": "短篇新闻",
+    "topicTag": "科技环保新闻",
+    "voiceCast": "英式新闻播音 · Ryan (AI)",
+    "introAnnouncement": "News Report Three. Questions 1 and 2 are based on the news report you have just heard.",
+    "transcript": [
+      {
+        "id": 1,
+        "speaker": "News Anchor UK",
+        "text": "A European space startup has deployed three small commercial satellites to track floating plastic waste across the Mediterranean Sea.",
+        "cn": "一家欧洲航天初创公司已部署三颗小型商业卫星，用于追踪地中海上的漂浮塑料垃圾。",
+        "clueFor": [1]
+      },
+      {
+        "id": 2,
+        "speaker": "News Anchor UK",
+        "text": "Equipped with high-resolution optical sensors, the satellites can spot dense patches of marine debris even through light cloud cover.",
+        "cn": "这些卫星配备了高分辨率光学传感器，即使穿透薄云层也能识别密集的海洋垃圾带。"
+      },
+      {
+        "id": 3,
+        "speaker": "News Anchor UK",
+        "text": "Environmental agencies will receive updated drift maps every forty-eight hours, allowing cleanup vessels to intercept waste before it reaches coastal beaches.",
+        "cn": "环保机构每 48 小时就能收到更新的漂移地图，从而让清理船在垃圾冲上海岸海滩前将其拦截。",
+        "clueFor": [2]
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "questionText": "What is the main purpose of the three commercial satellites launched by the startup?",
+        "options": [
+          "To provide high-speed internet for ships at sea.",
+          "To monitor floating plastic waste in the Mediterranean.",
+          "To forecast extreme storms along European coastlines.",
+          "To guide fishing boats away from protected coral reefs."
+        ],
+        "answerIndex": 1,
+        "tacticTag": "导语出第 1 题 + 同义替换（track = monitor）",
+        "explanation": "新闻首句交代 deployed three small commercial satellites to track floating plastic waste across the Mediterranean Sea，track 同义替换 monitor，锁定 B。"
+      },
+      {
+        "id": 2,
+        "questionText": "How will the updated drift maps help environmental agencies?",
+        "options": [
+          "By reducing the fuel costs of commercial airlines.",
+          "By identifying illegal factories along inland rivers.",
+          "By helping cleanup ships collect waste before it hits beaches.",
+          "By measuring ocean temperatures across the globe."
+        ],
+        "answerIndex": 2,
+        "tacticTag": "allowing 引出结果与功能细节",
+        "explanation": "末句 allowing cleanup vessels to intercept waste before it reaches coastal beaches，cleanup vessels = cleanup ships，intercept = collect，锁定 C。"
+      }
+    ]
+  },
+  {
+    "id": "ls-conv-library",
+    "title": "长对话 3 · 图书馆小组课题分工与文献引用",
+    "type": "长对话",
+    "topicTag": "美式双人学术对话",
+    "voiceCast": "美式男女双人 · Jenny & Guy (AI)",
+    "introAnnouncement": "Conversation Three. Questions 1 to 3 are based on the conversation you have just heard.",
+    "transcript": [
+      {
+        "id": 1,
+        "speaker": "Woman US",
+        "text": "Hey Daniel, I reserved Group Study Room Four on the third floor for our sociology presentation rehearsal this Thursday.",
+        "cn": "嗨丹尼尔，我已经预订了三楼 4 号小组研讨室，用来这周四排练我们的社会学展示。"
+      },
+      {
+        "id": 2,
+        "speaker": "Man US",
+        "text": "Great, thanks! I just finished drafting the survey analysis, though I'm still struggling to format the academic references properly.",
+        "cn": "太好了，谢谢！我刚写完问卷分析初稿，不过我在规范排版学术参考文献上还是有点吃力。",
+        "clueFor": [1]
+      },
+      {
+        "id": 3,
+        "speaker": "Woman US",
+        "text": "Don't worry. Dr. Carter reminded us that at least five sources must come from peer-reviewed journals rather than ordinary news websites.",
+        "cn": "别担心。卡特博士提醒过我们，至少要有五篇文献来自同行评审期刊，而不能是普通新闻网站。",
+        "clueFor": [2]
+      },
+      {
+        "id": 4,
+        "speaker": "Man US",
+        "text": "Good thing you mentioned that—I'll replace two blog articles with journal papers from the library database tonight.",
+        "cn": "幸好你提醒了——我今晚就用图书馆数据库里的期刊论文把两篇博客文章替换掉。"
+      },
+      {
+        "id": 5,
+        "speaker": "Woman US",
+        "text": "And before we rehearse on Thursday, let's stop by the reference desk so a librarian can check our citation style and help us book a projector.",
+        "cn": "另外周四排练之前，我们先去一趟参考咨询台，让馆员检查一下引用格式并帮我们借一台投影仪。",
+        "clueFor": [3]
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "questionText": "What is the man having trouble with right now?",
+        "options": [
+          "Collecting enough responses for the class survey.",
+          "Formatting the academic references accurately.",
+          "Finding an available study room on the third floor.",
+          "Preparing visual slides for his part of the talk."
+        ],
+        "answerIndex": 1,
+        "tacticTag": "though 转折引出困难点",
+        "explanation": "男生说 though I'm still struggling to format the academic references properly，struggling to = having trouble with，对应 B。"
+      },
+      {
+        "id": 2,
+        "questionText": "What did Dr. Carter require regarding the group's references?",
+        "options": [
+          "All sources must be published within the past two years.",
+          "At least five sources should be from peer-reviewed journals.",
+          "Students should interview three local newspaper reporters.",
+          "Blog articles must make up half of the reading list."
+        ],
+        "answerIndex": 1,
+        "tacticTag": "数字 + rather than 排他要求",
+        "explanation": "女生明确转述 at least five sources must come from peer-reviewed journals rather than ordinary news websites，精准对应 B。"
+      },
+      {
+        "id": 3,
+        "questionText": "Why do the speakers plan to visit the reference desk before Thursday's rehearsal?",
+        "options": [
+          "To return overdue sociology textbooks.",
+          "To ask a librarian to verify their citations and reserve a projector.",
+          "To print out paper handouts for the entire class.",
+          "To reschedule their presentation with Dr. Carter."
+        ],
+        "answerIndex": 1,
+        "tacticTag": "结尾计划句（let's stop by... so...）",
+        "explanation": "末句 let's stop by the reference desk so a librarian can check our citation style and help us book a projector，check = verify，book = reserve，选 B。"
+      }
+    ]
+  },
+  {
+    "id": "ls-passage-coffee",
+    "title": "听力篇章 3 · 咖啡因摄入时机与大脑专注力科学",
+    "type": "听力篇章",
+    "topicTag": "脑科学与生活（14.2分/题）",
+    "voiceCast": "美式学术播音 · Andrew (AI)",
+    "introAnnouncement": "Passage Three. Questions 1 to 3 are based on the passage you have just heard.",
+    "transcript": [
+      {
+        "id": 1,
+        "speaker": "Narrator US",
+        "text": "Millions of students reach for a cup of strong coffee the moment they wake up, hoping to sharpen their focus for morning classes.",
+        "cn": "数百万学生一醒来就去拿一杯浓咖啡，希望能为早课提神专注。"
+      },
+      {
+        "id": 2,
+        "speaker": "Narrator US",
+        "text": "Neuroscientists, however, suggest waiting sixty to ninety minutes after waking, because the body naturally releases a peak wave of alertness hormones early in the morning.",
+        "cn": "然而，神经科学家建议醒后等待 60 到 90 分钟再喝，因为人体在清晨会自然分泌一波让人清醒的激素高峰。",
+        "clueFor": [1]
+      },
+      {
+        "id": 3,
+        "speaker": "Narrator US",
+        "text": "Drinking caffeine too early interferes with that natural rhythm and often triggers a sharper afternoon energy crash once the coffee wears off.",
+        "cn": "过早摄入咖啡因会干扰这种自然节律，往往在咖啡效果消退后引发更剧烈的午后精力骤降。",
+        "clueFor": [2]
+      },
+      {
+        "id": 4,
+        "speaker": "Narrator US",
+        "text": "To keep both focus and nighttime sleep intact, experts also advise setting a strict caffeine cutoff at least eight hours before bedtime.",
+        "cn": "为了同时兼顾专注力和夜间睡眠，专家还建议至少在睡前 8 小时严格停止摄入咖啡因。",
+        "clueFor": [3]
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "questionText": "Why do neuroscientists recommend delaying morning coffee by sixty to ninety minutes?",
+        "options": [
+          "Coffee tastes bitter right after brushing one's teeth.",
+          "The body already produces peak alertness hormones upon waking.",
+          "Morning classes rarely require intense mental concentration.",
+          "Drinking water first doubles the amount of caffeine absorbed."
+        ],
+        "answerIndex": 1,
+        "tacticTag": "however + because 科学原理句",
+        "explanation": "第 2 句用 however 转折并给出原因：because the body naturally releases a peak wave of alertness hormones early in the morning，对应 B。"
+      },
+      {
+        "id": 2,
+        "questionText": "What is a common consequence of drinking caffeine immediately after waking up?",
+        "options": [
+          "A more noticeable drop in energy later in the afternoon.",
+          "An immediate headache that lasts until lunchtime.",
+          "Complete immunity to caffeine for the rest of the week.",
+          "A sudden loss of appetite during morning lectures."
+        ],
+        "answerIndex": 0,
+        "tacticTag": "结果动词 triggers 定位",
+        "explanation": "第 3 句指出 triggers a sharper afternoon energy crash，energy crash 同义替换 drop in energy，选 A。"
+      },
+      {
+        "id": 3,
+        "questionText": "What do experts advise in order to protect nighttime sleep?",
+        "options": [
+          "Switching from hot coffee to iced energy drinks after noon.",
+          "Stopping caffeine intake at least eight hours before going to bed.",
+          "Taking a short twenty-minute nap after every cup of coffee.",
+          "Limiting daily study sessions to four hours in the morning."
+        ],
+        "answerIndex": 1,
+        "tacticTag": "结尾专家建议 + 数字（at least 8 hours）",
+        "explanation": "末句 advise setting a strict caffeine cutoff at least eight hours before bedtime，cutoff = stopping intake，对应 B。"
+      }
+    ]
   }
 ]

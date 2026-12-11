@@ -19,6 +19,10 @@ export const TRANSLATION_THEMES: TranslationTheme[] = [
       { id: 't-tech-11', themeId: 'tech', zh: '信息安全 / 隐私保护', en: 'information security / privacy protection' },
       { id: 't-tech-12', themeId: 'tech', zh: '提高工作效率', en: 'improve work efficiency' },
       { id: 't-tech-13', themeId: 'tech', zh: '创新驱动发展', en: 'innovation-driven development' },
+      { id: 't-tech-14', themeId: 'tech', zh: '生成式人工智能', en: 'generative AI' },
+      { id: 't-tech-15', themeId: 'tech', zh: '智慧城市', en: 'smart cities' },
+      { id: 't-tech-16', themeId: 'tech', zh: '无现金社会', en: 'a cashless society' },
+      { id: 't-tech-17', themeId: 'tech', zh: '电子政务 / 一网通办', en: 'e-government / online public services' },
     ],
   },
   {
@@ -38,6 +42,11 @@ export const TRANSLATION_THEMES: TranslationTheme[] = [
       { id: 't-eco-10', themeId: 'eco', zh: '减少一次性塑料', en: 'reduce single-use plastics' },
       { id: 't-eco-11', themeId: 'eco', zh: '绿水青山', en: 'lucid waters and lush mountains' },
       { id: 't-eco-12', themeId: 'eco', zh: '能源转型', en: 'energy transition' },
+      { id: 't-eco-13', themeId: 'eco', zh: '碳中和 / 碳达峰', en: 'carbon neutrality / carbon peaking' },
+      { id: 't-eco-14', themeId: 'eco', zh: '光伏与风力发电', en: 'solar and wind power generation' },
+      { id: 't-eco-15', themeId: 'eco', zh: '节能减排', en: 'energy conservation and emission reduction' },
+      { id: 't-eco-16', themeId: 'eco', zh: '人与自然和谐共生', en: 'harmony between humanity and nature' },
+      { id: 't-eco-17', themeId: 'eco', zh: '可循环包装', en: 'recyclable packaging' },
     ],
   },
   {
@@ -58,6 +67,10 @@ export const TRANSLATION_THEMES: TranslationTheme[] = [
       { id: 't-cul-11', themeId: 'culture', zh: '春节 / 端午 / 中秋', en: 'the Spring / Dragon Boat / Mid-Autumn Festival' },
       { id: 't-cul-12', themeId: 'culture', zh: '瓷器 / 丝绸 / 剪纸 / 书法', en: 'porcelain / silk / paper-cutting / calligraphy' },
       { id: 't-cul-13', themeId: 'culture', zh: '礼尚往来', en: 'reciprocity / returning kindness with kindness' },
+      { id: 't-cul-14', themeId: 'culture', zh: '餐桌礼仪', en: 'table manners / dining etiquette' },
+      { id: 't-cul-15', themeId: 'culture', zh: '二十四节气', en: 'the 24 Solar Terms' },
+      { id: 't-cul-16', themeId: 'culture', zh: '尊老爱幼', en: 'respect the elderly and care for the young' },
+      { id: 't-cul-17', themeId: 'culture', zh: '文化自信', en: 'cultural confidence' },
     ],
   },
   {
@@ -77,6 +90,10 @@ export const TRANSLATION_THEMES: TranslationTheme[] = [
       { id: 't-edu-10', themeId: 'edu', zh: '拓宽视野', en: 'broaden one’s horizons' },
       { id: 't-edu-11', themeId: 'edu', zh: '职业教育', en: 'vocational education' },
       { id: 't-edu-12', themeId: 'edu', zh: '缩小城乡教育差距', en: 'narrow the urban-rural education gap' },
+      { id: 't-edu-13', themeId: 'edu', zh: '素质教育 / 全面发展', en: 'well-rounded education / all-round development' },
+      { id: 't-edu-14', themeId: 'edu', zh: '跨文化交流', en: 'intercultural communication' },
+      { id: 't-edu-15', themeId: 'edu', zh: '学术诚信', en: 'academic integrity' },
+      { id: 't-edu-16', themeId: 'edu', zh: '自主学习能力', en: 'independent learning ability' },
     ],
   },
   {
@@ -96,6 +113,11 @@ export const TRANSLATION_THEMES: TranslationTheme[] = [
       { id: 't-inf-10', themeId: 'infra', zh: '当天送达', en: 'same-day delivery' },
       { id: 't-inf-11', themeId: 'infra', zh: '带动当地就业', en: 'create local jobs' },
       { id: 't-inf-12', themeId: 'infra', zh: '交通枢纽', en: 'a transportation hub' },
+      { id: 't-inf-13', themeId: 'infra', zh: '区域协同发展', en: 'coordinated regional development' },
+      { id: 't-inf-14', themeId: 'infra', zh: '城市漫步', en: 'city walk' },
+      { id: 't-inf-15', themeId: 'infra', zh: '跨海大桥与隧道', en: 'cross-sea bridges and tunnels' },
+      { id: 't-inf-16', themeId: 'infra', zh: '冷链物流', en: 'cold-chain logistics' },
+      { id: 't-inf-17', themeId: 'infra', zh: '高速铁路运营里程', en: 'operating mileage of high-speed railways' },
     ],
   },
   {
@@ -115,6 +137,10 @@ export const TRANSLATION_THEMES: TranslationTheme[] = [
       { id: 't-soc-10', themeId: 'society', zh: '便捷高效的公共服务', en: 'convenient and efficient public services' },
       { id: 't-soc-11', themeId: 'society', zh: '志愿服务', en: 'volunteer service' },
       { id: 't-soc-12', themeId: 'society', zh: '老龄化社会', en: 'an aging society' },
+      { id: 't-soc-13', themeId: 'society', zh: '特色农产品', en: 'local specialty agricultural products' },
+      { id: 't-soc-14', themeId: 'society', zh: '返乡创业', en: 'return to one’s hometown to start a business' },
+      { id: 't-soc-15', themeId: 'society', zh: '医疗保障体系', en: 'medical security system' },
+      { id: 't-soc-16', themeId: 'society', zh: '共同富裕', en: 'common prosperity' },
     ],
   },
 ];
@@ -404,6 +430,172 @@ export const TRANSLATION_DRILLS: TranslationDrill[] = [
         structureHint: 'This flexible way of learning not only helps narrow..., but also encourages...',
         referenceEn:
           'This flexible way of learning not only helps narrow the urban-rural education gap, but also encourages people to pursue lifelong learning.',
+      },
+    ],
+  },
+  {
+    id: 'drill-etiquette-2026',
+    title: '尊师重教与餐桌礼仪',
+    tag: '真题同源',
+    category: '传统文化与非遗',
+    sentences: [
+      {
+        id: 'et-1',
+        zh: '自古以来，尊师重教和讲究礼仪就是中华民族的优良传统。',
+        keyTerms: [
+          { zh: '自古以来', en: 'since ancient times' },
+          { zh: '尊师重教', en: 'respecting teachers and valuing education' },
+          { zh: '优良传统', en: 'fine traditions' },
+        ],
+        structureHint: 'Since ancient times, 动名词短语 A and B have been fine traditions of the Chinese nation.',
+        referenceEn:
+          'Since ancient times, respecting teachers, valuing education, and observing proper etiquette have been fine traditions of the Chinese nation.',
+      },
+      {
+        id: 'et-2',
+        zh: '在家庭聚餐或正式宴会上，人们通常先请长辈和贵宾入座并动筷，以示尊敬。',
+        keyTerms: [
+          { zh: '家庭聚餐', en: 'family gatherings / dinners' },
+          { zh: '长辈和贵宾', en: 'elders and honored guests' },
+          { zh: '以示尊敬', en: 'to show respect' },
+        ],
+        structureHint: 'At family dinners or formal banquets, people usually invite... to be seated and start eating first to show respect.',
+        referenceEn:
+          'At family dinners or formal banquets, people usually invite elders and honored guests to take their seats and start eating first to show respect.',
+      },
+      {
+        id: 'et-3',
+        zh: '此外，中国餐桌礼仪强调分享与节俭，鼓励大家使用公筷并避免浪费粮食。',
+        keyTerms: [
+          { zh: '餐桌礼仪', en: 'table manners' },
+          { zh: '公筷', en: 'serving chopsticks' },
+          { zh: '避免浪费粮食', en: 'avoid food waste' },
+        ],
+        structureHint: 'In addition, Chinese table manners emphasize A and B, encouraging everyone to use... and avoid...',
+        referenceEn:
+          'In addition, Chinese table manners emphasize sharing and thrift, encouraging everyone to use serving chopsticks and avoid food waste.',
+      },
+      {
+        id: 'et-4',
+        zh: '这些代代相传的礼节不仅增进了人际和谐，也让世界更好地了解中国文化。',
+        keyTerms: [
+          { zh: '代代相传', en: 'passed down from generation to generation' },
+          { zh: '人际和谐', en: 'interpersonal harmony' },
+        ],
+        structureHint: 'These customs passed down... not only promote..., but also help the world better understand...',
+        referenceEn:
+          'These customs, passed down from generation to generation, not only promote interpersonal harmony, but also help the world gain a better understanding of Chinese culture.',
+      },
+    ],
+  },
+  {
+    id: 'drill-high-speed-rail',
+    title: '中国高铁网络与区域协同发展',
+    tag: '2026.12 押题',
+    category: '交通基建与文旅',
+    sentences: [
+      {
+        id: 'hsr-1',
+        zh: '经过十余年的快速发展，中国已建成世界上规模最大、最现代化的高速铁路网络。',
+        keyTerms: [
+          { zh: '十余年', en: 'more than a decade' },
+          { zh: '规模最大', en: 'the largest' },
+          { zh: '高速铁路网络', en: 'high-speed rail network' },
+        ],
+        structureHint: 'After more than a decade of rapid development, China has built the world’s largest and most modern...',
+        referenceEn:
+          'After more than a decade of rapid development, China has built the world’s largest and most modern high-speed rail network.',
+      },
+      {
+        id: 'hsr-2',
+        zh: '凭借安全、准点和舒适的优势，高铁极大地缩短了主要城市之间的旅行时间。',
+        keyTerms: [
+          { zh: '凭借……优势', en: 'with the advantages of' },
+          { zh: '准点', en: 'punctuality' },
+          { zh: '缩短旅行时间', en: 'shorten travel time' },
+        ],
+        structureHint: 'With the advantages of safety, punctuality, and comfort, high-speed trains have greatly shortened...',
+        referenceEn:
+          'With the advantages of safety, punctuality, and comfort, high-speed rail has greatly shortened travel time between major cities.',
+      },
+      {
+        id: 'hsr-3',
+        zh: '它不仅方便了数亿人的日常出行与探亲，还促进了沿线城市的旅游业和贸易往来。',
+        keyTerms: [
+          { zh: '探亲', en: 'visiting relatives' },
+          { zh: '沿线城市', en: 'cities along the routes' },
+          { zh: '贸易往来', en: 'trade exchanges' },
+        ],
+        structureHint: 'It not only facilitates... for hundreds of millions of people, but also boosts tourism and trade in...',
+        referenceEn:
+          'It not only facilitates daily commuting and family visits for hundreds of millions of people, but also boosts tourism and trade exchanges in cities along the routes.',
+      },
+      {
+        id: 'hsr-4',
+        zh: '如今，四通八达的高铁网正成为推动中国区域协同发展的重要引擎。',
+        keyTerms: [
+          { zh: '四通八达的', en: 'well-connected' },
+          { zh: '区域协同发展', en: 'coordinated regional development' },
+          { zh: '重要引擎', en: 'a vital engine' },
+        ],
+        structureHint: 'Today, the well-connected high-speed rail network is serving as a vital engine driving...',
+        referenceEn:
+          'Today, the well-connected high-speed rail network is serving as a vital engine driving China’s coordinated regional development.',
+      },
+    ],
+  },
+  {
+    id: 'drill-rural-ecommerce',
+    title: '直播电商助力乡村振兴',
+    tag: '2026.12 押题',
+    category: '社会民生与乡村振兴',
+    sentences: [
+      {
+        id: 're-1',
+        zh: '近年来，直播电商迅速兴起，为推动中国乡村振兴注入了新活力。',
+        keyTerms: [
+          { zh: '直播电商', en: 'live-streaming e-commerce' },
+          { zh: '乡村振兴', en: 'rural revitalization' },
+          { zh: '注入新活力', en: 'inject new vitality into' },
+        ],
+        structureHint: 'In recent years, live-streaming e-commerce has risen rapidly, injecting new vitality into...',
+        referenceEn:
+          'In recent years, live-streaming e-commerce has risen rapidly, injecting new vitality into China’s rural revitalization.',
+      },
+      {
+        id: 're-2',
+        zh: '借助一部智能手机，农民可以直接向全国各地的消费者展示并销售新鲜的特色农产品。',
+        keyTerms: [
+          { zh: '借助', en: 'with the help of' },
+          { zh: '全国各地的消费者', en: 'consumers across the country' },
+          { zh: '特色农产品', en: 'local specialty agricultural products' },
+        ],
+        structureHint: 'With just a smartphone, farmers can directly showcase and sell... to consumers across the country.',
+        referenceEn:
+          'With just a smartphone, farmers can directly showcase and sell fresh local specialty agricultural products to consumers across the country.',
+      },
+      {
+        id: 're-3',
+        zh: '与此同时，日益完善的冷链物流和快递网络确保这些商品能够快速、完好地送达买家手中。',
+        keyTerms: [
+          { zh: '日益完善的', en: 'increasingly improved' },
+          { zh: '冷链物流', en: 'cold-chain logistics' },
+          { zh: '完好地送达', en: 'be delivered intact / in good condition' },
+        ],
+        structureHint: 'Meanwhile, increasingly improved... ensure that these goods can be delivered quickly and in good condition to buyers.',
+        referenceEn:
+          'Meanwhile, increasingly improved cold-chain logistics and express delivery networks ensure that these goods can be delivered quickly and in good condition to buyers.',
+      },
+      {
+        id: 're-4',
+        zh: '这种新模式不仅显著增加了农民收入，也吸引了越来越多年轻人返乡创业。',
+        keyTerms: [
+          { zh: '增加农民收入', en: 'increase farmers’ income' },
+          { zh: '返乡创业', en: 'return to their hometowns to start businesses' },
+        ],
+        structureHint: 'This new model not only significantly increases..., but also attracts more and more young people to...',
+        referenceEn:
+          'This new model not only significantly increases farmers’ income, but also attracts an increasing number of young people to return to their hometowns to start businesses.',
       },
     ],
   },

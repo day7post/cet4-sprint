@@ -8,7 +8,7 @@ export interface CorpusTrackMeta {
 export const CORPUS_AUDIO = {
   "listening": {
     "audioUrl": "/audio/corpus-listening.mp3",
-    "totalDuration": 89.21,
+    "totalDuration": 137.6,
     "timings": {
       "lc-1": {
         "start": 0.0,
@@ -57,12 +57,36 @@ export const CORPUS_AUDIO = {
       "lc-12": {
         "start": 81.91,
         "end": 88.56
+      },
+      "lc-13": {
+        "start": 89.21,
+        "end": 96.72
+      },
+      "lc-14": {
+        "start": 97.37,
+        "end": 104.23
+      },
+      "lc-15": {
+        "start": 104.88,
+        "end": 111.91
+      },
+      "lc-16": {
+        "start": 112.56,
+        "end": 120.12
+      },
+      "lc-17": {
+        "start": 120.77,
+        "end": 128.64
+      },
+      "lc-18": {
+        "start": 129.29,
+        "end": 136.95
       }
     }
   },
   "writing": {
     "audioUrl": "/audio/corpus-writing.mp3",
-    "totalDuration": 93.07,
+    "totalDuration": 154.74,
     "timings": {
       "ws-1": {
         "start": 0.0,
@@ -103,6 +127,30 @@ export const CORPUS_AUDIO = {
       "ws-10": {
         "start": 83.42,
         "end": 92.42
+      },
+      "ws-11": {
+        "start": 93.07,
+        "end": 106.1
+      },
+      "ws-12": {
+        "start": 106.75,
+        "end": 116.66
+      },
+      "ws-13": {
+        "start": 117.31,
+        "end": 125.52
+      },
+      "ws-14": {
+        "start": 126.17,
+        "end": 134.55
+      },
+      "ws-15": {
+        "start": 135.2,
+        "end": 142.95
+      },
+      "ws-16": {
+        "start": 143.6,
+        "end": 154.09
       }
     }
   }

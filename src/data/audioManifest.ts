@@ -247,5 +247,109 @@ export const AUDIO_MANIFEST: Record<string, ListeningAudioMeta> = {
         "end": 70.49
       }
     }
+  },
+  "ls-news-space": {
+    "audioUrl": "/audio/ls-news-space.mp3",
+    "totalDuration": 55.56,
+    "lineTimings": {
+      "1": {
+        "start": 8.11,
+        "end": 16.44
+      },
+      "2": {
+        "start": 16.99,
+        "end": 25.17
+      },
+      "3": {
+        "start": 25.72,
+        "end": 35.63
+      }
+    },
+    "questionTimings": {
+      "1": {
+        "start": 37.33,
+        "end": 44.58
+      },
+      "2": {
+        "start": 46.78,
+        "end": 53.36
+      }
+    }
+  },
+  "ls-conv-library": {
+    "audioUrl": "/audio/ls-conv-library.mp3",
+    "totalDuration": 79.86,
+    "lineTimings": {
+      "1": {
+        "start": 8.35,
+        "end": 15.98
+      },
+      "2": {
+        "start": 16.53,
+        "end": 25.94
+      },
+      "3": {
+        "start": 26.49,
+        "end": 35.99
+      },
+      "4": {
+        "start": 36.54,
+        "end": 43.12
+      },
+      "5": {
+        "start": 43.67,
+        "end": 52.45
+      }
+    },
+    "questionTimings": {
+      "1": {
+        "start": 54.15,
+        "end": 59.31
+      },
+      "2": {
+        "start": 61.51,
+        "end": 68.06
+      },
+      "3": {
+        "start": 70.26,
+        "end": 77.65
+      }
+    }
+  },
+  "ls-passage-coffee": {
+    "audioUrl": "/audio/ls-passage-coffee.mp3",
+    "totalDuration": 75.11,
+    "lineTimings": {
+      "1": {
+        "start": 7.73,
+        "end": 15.19
+      },
+      "2": {
+        "start": 15.74,
+        "end": 26.2
+      },
+      "3": {
+        "start": 26.75,
+        "end": 35.51
+      },
+      "4": {
+        "start": 36.06,
+        "end": 44.84
+      }
+    },
+    "questionTimings": {
+      "1": {
+        "start": 46.54,
+        "end": 54.53
+      },
+      "2": {
+        "start": 56.73,
+        "end": 64.1
+      },
+      "3": {
+        "start": 66.3,
+        "end": 72.9
+      }
+    }
   }
 };

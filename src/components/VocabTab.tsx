@@ -9,10 +9,10 @@ interface VocabTabProps {
 }
 
 const DECKS: Array<{ id: VocabDeckId; label: string; desc: string }> = [
-  { id: 'core', label: '高频核心词 (120)', desc: '四级真题出现率最高、最影响句意理解的核心词汇' },
-  { id: 'signal', label: '听读信号词 (25)', desc: '决定答案在哪一句的逻辑路标词，听到/看到立刻警觉' },
-  { id: 'paraphrase', label: '同义替换 (20)', desc: '仔细阅读正确答案 90% 靠这组词改写原文' },
-  { id: 'polysemy', label: '熟词僻义 (18)', desc: '认识表面意思却容易选错的考场经典陷阱' },
+  { id: 'core', label: `高频核心词 (${VOCAB_ITEMS.filter((v) => v.deck === 'core').length})`, desc: '四级真题出现率最高、最影响句意理解的核心词汇' },
+  { id: 'signal', label: `听读信号词 (${VOCAB_ITEMS.filter((v) => v.deck === 'signal').length})`, desc: '决定答案在哪一句的逻辑路标词，听到/看到立刻警觉' },
+  { id: 'paraphrase', label: `同义替换 (${VOCAB_ITEMS.filter((v) => v.deck === 'paraphrase').length})`, desc: '仔细阅读正确答案 90% 靠这组词改写原文' },
+  { id: 'polysemy', label: `熟词僻义 (${VOCAB_ITEMS.filter((v) => v.deck === 'polysemy').length})`, desc: '认识表面意思却容易选错的考场经典陷阱' },
 ];
 
 export function VocabTab({ onSaveWord }: VocabTabProps) {

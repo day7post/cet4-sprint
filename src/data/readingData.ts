@@ -271,11 +271,265 @@ export const CAREFUL_PASSAGES: CarefulReadingPassage[] = [
       },
     ],
   },
+  {
+    id: 'cr-remote-retail',
+    title: '仔细阅读 C · 远程办公兴起与城市中心商圈转型',
+    topicTag: '经济与城市转型',
+    paragraphs: [
+      {
+        sentences: [
+          {
+            id: 'c-p1-s1',
+            text: 'For decades, downtown business districts relied on a predictable weekday rhythm: millions of office commuters poured off trains at eight, bought coffee and lunch from street-level shops, and vanished by six.',
+          },
+          {
+            id: 'c-p1-s2',
+            text: 'The widespread adoption of hybrid and remote work has permanently disrupted that formula, leaving office towers half-empty on Mondays and Fridays and cutting weekday foot traffic by roughly a third in several major cities.',
+          },
+          {
+            id: 'c-p1-s3',
+            text: 'Small cafés, dry cleaners, and lunch counters that once thrived on routine commuter spending have been hit hardest, forcing commercial landlords to rethink what a city center is actually for.',
+          },
+        ],
+      },
+      {
+        sentences: [
+          {
+            id: 'c-p2-s1',
+            text: 'Rather than waiting in vain for five-day office attendance to return, forward-looking urban economists argue that downtowns must shift from single-purpose work zones to mixed-use neighborhoods.',
+          },
+          {
+            id: 'c-p2-s2',
+            text: 'In cities such as Toronto and Melbourne, municipal incentives are helping developers convert aging office floors into affordable apartments, community art studios, and evening dining spaces.',
+          },
+          {
+            id: 'c-p2-s3',
+            text: 'Early data suggest that neighborhoods with a higher share of permanent residents weather work-from-home trends far better, because locals shop, dine, and attend cultural events on weekends as well as weekdays.',
+          },
+        ],
+      },
+      {
+        sentences: [
+          {
+            id: 'c-p3-s1',
+            text: 'Still, turning glass skyscrapers into livable housing is neither cheap nor simple, as deep floor plates often lack the natural light and plumbing layouts residential buildings require.',
+          },
+          {
+            id: 'c-p3-s2',
+            text: 'Critics also caution that without strict affordability rules, downtown revivals risk creating luxury enclaves that price out the very service workers who keep restaurants and transit running.',
+          },
+          {
+            id: 'c-p3-s3',
+            text: 'Even so, most planners remain cautiously optimistic that flexible, people-centered districts will eventually prove more resilient than the commuter-only centers of the past.',
+          },
+        ],
+      },
+    ],
+    questions: [
+      {
+        id: 1,
+        stem: 'How has hybrid and remote work affected traditional downtown business districts?',
+        options: [
+          'It has caused severe train overcrowding on Mondays and Fridays.',
+          'It has reduced weekday foot traffic and hurt commuter-dependent shops.',
+          'It has prompted most office workers to move permanently to rural farms.',
+          'It has forced major corporations to shut down their online services.',
+        ],
+        answerIndex: 1,
+        evidenceSentenceId: 'c-p1-s2',
+        explanation:
+          '定位第 1 段第 2–3 句：cutting weekday foot traffic by roughly a third 且 small cafés... that once thrived on routine commuter spending have been hit hardest，对应 B（减少工作日客流并冲击依赖通勤客的小店）。',
+      },
+      {
+        id: 2,
+        stem: 'What do forward-looking urban economists suggest city centers should do?',
+        options: [
+          'Offer tax penalties to companies that allow working from home.',
+          'Wait patiently until five-day office attendance fully recovers.',
+          'Transform from office-only hubs into multifunctional living spaces.',
+          'Demolish all aging skyscrapers to build wider suburban highways.',
+        ],
+        answerIndex: 2,
+        evidenceSentenceId: 'c-p2-s1',
+        explanation:
+          '定位第 2 段首句：Rather than waiting in vain（排除 B）... shift from single-purpose work zones to mixed-use neighborhoods，同义替换为 transform from office-only hubs into multifunctional living spaces（选 C）。',
+      },
+      {
+        id: 3,
+        stem: 'Why do districts with more permanent residents cope better with remote-work shifts?',
+        options: [
+          'Permanent residents spend money consistently throughout the entire week.',
+          'They receive higher government subsidies than commercial landlords.',
+          'They prefer buying coffee from mobile delivery trucks.',
+          'They rarely travel outside the city during public holidays.',
+        ],
+        answerIndex: 0,
+        evidenceSentenceId: 'c-p2-s3',
+        explanation:
+          '定位第 2 段末句：locals shop, dine, and attend cultural events on weekends as well as weekdays，同义替换为 spend money consistently throughout the entire week（选 A）。',
+      },
+      {
+        id: 4,
+        stem: 'What concern do critics raise about downtown redevelopment in Paragraph 3?',
+        options: [
+          'Glass skyscrapers cannot support evening dining spaces safely.',
+          'Converted apartments may become too expensive for essential service staff.',
+          'Art studios will attract noisy crowds that disturb office workers.',
+          'Public transit systems will stop operating after six in the evening.',
+        ],
+        answerIndex: 1,
+        evidenceSentenceId: 'c-p3-s2',
+        explanation:
+          '定位第 3 段第 2 句：price out the very service workers who keep restaurants and transit running（把服务业员工挤出市中心），对应 B（改造后的公寓可能让基层服务人员负担不起）。',
+      },
+      {
+        id: 5,
+        stem: 'What is most planners’ overall attitude toward the future of transformed downtowns?',
+        options: [
+          'Deeply pessimistic.',
+          'Completely indifferent.',
+          'Cautiously hopeful.',
+          'Strongly disapproving.',
+        ],
+        answerIndex: 2,
+        evidenceSentenceId: 'c-p3-s3',
+        explanation:
+          '态度题定位第 3 段末句：most planners remain cautiously optimistic...，cautiously optimistic 直接同义替换为 cautiously hopeful（选 C）。',
+      },
+    ],
+  },
+  {
+    id: 'cr-ultra-processed',
+    title: '仔细阅读 D · 超加工食品与青年注意力营养学研究',
+    topicTag: '健康与营养科学',
+    paragraphs: [
+      {
+        sentences: [
+          {
+            id: 'd-p1-s1',
+            text: 'Between back-to-back lectures and late-night library sessions, packaged snacks, sweetened iced teas, and instant noodles have become dietary staples for millions of college students.',
+          },
+          {
+            id: 'd-p1-s2',
+            text: 'Nutritionists classify many of these ready-to-eat items as ultra-processed foods—industrial formulations rich in refined starches, added sugars, and flavor enhancers but stripped of natural fiber.',
+          },
+          {
+            id: 'd-p1-s3',
+            text: 'While their links to weight gain are widely recognized, emerging cognitive research suggests that heavy consumption may also quietly undermine sustained attention and daytime alertness.',
+          },
+        ],
+      },
+      {
+        sentences: [
+          {
+            id: 'd-p2-s1',
+            text: 'In a controlled six-week trial involving three hundred university volunteers, researchers assigned half the participants to replace packaged afternoon snacks with whole foods such as nuts, fruit, and plain yogurt.',
+          },
+          {
+            id: 'd-p2-s2',
+            text: 'Even though both groups consumed virtually the same number of daily calories, students on the whole-food menu showed steadier blood-sugar levels and made twenty percent fewer errors on late-afternoon concentration tests.',
+          },
+          {
+            id: 'd-p2-s3',
+            text: 'Researchers explain that rapid blood-sugar spikes followed by sharp crashes trigger sluggishness, making it far harder for students to stay engaged during complex reading or problem-solving.',
+          },
+        ],
+      },
+      {
+        sentences: [
+          {
+            id: 'd-p3-s1',
+            text: 'Dietitians stress that young adults do not need to pursue an unrealistic “zero-processed” lifestyle, especially when campus budgets and cooking facilities are limited.',
+          },
+          {
+            id: 'd-p3-s2',
+            text: 'Instead, they recommend simple swaps—such as pairing convenience meals with a side of vegetables or choosing unsweetened drinks—to blunt glucose swings without adding hours in the kitchen.',
+          },
+          {
+            id: 'd-p3-s3',
+            text: 'Several universities have also begun stocking library vending machines with roasted chickpeas and fresh fruit cups, demonstrating that healthier campus choices depend as much on environment as on individual willpower.',
+          },
+        ],
+      },
+    ],
+    questions: [
+      {
+        id: 1,
+        stem: 'What new finding about ultra-processed foods is highlighted in Paragraph 1?',
+        options: [
+          'They are more expensive than fresh campus dining meals.',
+          'They contain higher levels of natural fiber than previously thought.',
+          'Frequent intake may weaken students’ ability to maintain focus.',
+          'They only affect students who stay in libraries after midnight.',
+        ],
+        answerIndex: 2,
+        evidenceSentenceId: 'd-p1-s3',
+        explanation:
+          '定位第 1 段末句：heavy consumption may also quietly undermine sustained attention and daytime alertness，undermine sustained attention 同义替换为 weaken students’ ability to maintain focus（选 C）。',
+      },
+      {
+        id: 2,
+        stem: 'What was notable about the two groups in the six-week university trial?',
+        options: [
+          'The whole-food group ate far fewer daily calories than the control group.',
+          'Both groups had similar calorie intake, yet the whole-food group focused better.',
+          'The packaged-snack group performed better on late-afternoon reading tests.',
+          'Volunteers were required to cook three full meals from scratch every day.',
+        ],
+        answerIndex: 1,
+        evidenceSentenceId: 'd-p2-s2',
+        explanation:
+          '定位第 2 段第 2 句：consumed virtually the same number of daily calories，但 whole-food 组在下午专注力测试中错误率低 20%，对应 B。',
+      },
+      {
+        id: 3,
+        stem: 'According to the researchers, why do sugary packaged snacks harm afternoon study performance?',
+        options: [
+          'They cause sharp rises and drops in blood sugar that lead to tiredness.',
+          'They prevent students from drinking enough water during lectures.',
+          'They permanently damage memory cells within six weeks.',
+          'They require too much chewing time during short breaks.',
+        ],
+        answerIndex: 0,
+        evidenceSentenceId: 'd-p2-s3',
+        explanation:
+          '定位第 2 段末句：rapid blood-sugar spikes followed by sharp crashes trigger sluggishness（血糖骤升骤降引发困倦乏力），对应 A。',
+      },
+      {
+        id: 4,
+        stem: 'What practical advice do dietitians offer to busy college students?',
+        options: [
+          'Eliminate all packaged and convenience foods immediately.',
+          'Spend several hours each weekend preparing complex gourmet meals.',
+          'Make small, manageable dietary adjustments rather than aiming for perfection.',
+          'Skip afternoon snacks altogether to keep blood sugar low.',
+        ],
+        answerIndex: 2,
+        evidenceSentenceId: 'd-p3-s2',
+        explanation:
+          '定位第 3 段第 1–2 句：do not need to pursue an unrealistic “zero-processed” lifestyle... recommend simple swaps，对应 C（做简单可行的微调而非追求极致完美）。',
+      },
+      {
+        id: 5,
+        stem: 'What does the example of library vending machines in the last sentence illustrate?',
+        options: [
+          'Students refuse to buy fresh fruit unless it is given away for free.',
+          'Supportive food environments matter just as much as personal self-control.',
+          'Vending machine companies make higher profits from roasted chickpeas.',
+          'Universities should ban all snack machines inside academic buildings.',
+        ],
+        answerIndex: 1,
+        evidenceSentenceId: 'd-p3-s3',
+        explanation:
+          '定位第 3 段末句：healthier campus choices depend as much on environment as on individual willpower，同义替换为 supportive food environments matter just as much as personal self-control（选 B）。',
+      },
+    ],
+  },
 ];
 
 export const LONG_MATCH_DRILL: LongMatchDrill = {
   id: 'lm-digital-minimalism',
-  title: '长篇匹配特训 · 数字极简主义与注意力夺回战（浓缩 6 段模拟）',
+  title: '长篇匹配特训 · 数字极简主义与注意力夺回战（完整 10 段真题标准模拟）',
   topicTag: '数字生活与专注力',
   paragraphs: [
     {
@@ -301,6 +555,22 @@ export const LONG_MATCH_DRILL: LongMatchDrill = {
     {
       label: 'F',
       text: 'Early results from campus surveys are encouraging: students who batch-check messages twice a day report lower anxiety and finish homework earlier without sacrificing their friendships.',
+    },
+    {
+      label: 'G',
+      text: 'The push for digital boundaries has also reached young professionals entering the workforce. Several European nations and progressive tech firms have introduced “right-to-disconnect” policies, discouraging managers from sending non-urgent emails after 7 p.m. so employees can genuinely recharge.',
+    },
+    {
+      label: 'H',
+      text: 'Cognitive scientists point to a phenomenon known as “attention residue” to explain why even brief glances at a phone are so costly. Each time a person switches from a dense textbook to a ten-second message, part of their mental bandwidth remains stuck on the interruption for up to twenty minutes.',
+    },
+    {
+      label: 'I',
+      text: 'Filling the newly reclaimed hours is just as important as deleting apps. Across major cities, weekend “offline clubs” are booming, inviting young adults to lock their phones in a pouch and spend Sunday afternoons knitting, sketching, or playing board games with strangers.',
+    },
+    {
+      label: 'J',
+      text: 'Ultimately, advocates stress that digital minimalism is not anti-technology nostalgia. The true aim is intentional ownership: deciding in advance when and why a screen enters your day, rather than letting algorithms quietly auction off your spare hours.',
     },
   ],
   statements: [
@@ -345,6 +615,34 @@ export const LONG_MATCH_DRILL: LongMatchDrill = {
       answerLabel: 'C',
       keywords: ['30-day audit', 'digital minimalism', 'clear personal goal'],
       explanation: 'C 段介绍 30-day audit（一月重置自查）并只重新引入服务明确目标的工具。',
+    },
+    {
+      id: 7,
+      statement: 'In-person weekend gatherings are growing popular for young people seeking hands-on hobbies away from phones.',
+      answerLabel: 'I',
+      keywords: ['offline clubs', 'weekend', 'knitting', 'board games'],
+      explanation: 'I 段描述大城市兴起 weekend “offline clubs”，年轻人锁起手机一起做手工、素描或玩桌游。',
+    },
+    {
+      id: 8,
+      statement: 'Some governments and employers are limiting after-hours work messages to protect staff rest.',
+      answerLabel: 'G',
+      keywords: ['European nations', 'right-to-disconnect', 'after 7 p.m.', 'recharge'],
+      explanation: 'G 段提到欧洲多国与科技公司推行“离线权”政策，不鼓励晚 7 点后发非紧急工作邮件。',
+    },
+    {
+      id: 9,
+      statement: 'Supporters emphasize that the movement is about deliberate screen use rather than rejecting modern tech.',
+      answerLabel: 'J',
+      keywords: ['not anti-technology', 'intentional ownership', 'algorithms'],
+      explanation: 'J 段总结数字极简主义并非反科技怀旧，而是主动掌控使用屏幕的时机与目的。',
+    },
+    {
+      id: 10,
+      statement: 'Briefly checking a message during study can linger in the mind and impair concentration for many minutes.',
+      answerLabel: 'H',
+      keywords: ['attention residue', 'ten-second message', 'twenty minutes'],
+      explanation: 'H 段解释“注意力残留”现象：哪怕看 10 秒消息，也会在长达 20 分钟内占用思维带宽。',
     },
   ],
 };

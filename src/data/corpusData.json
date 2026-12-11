@@ -95,6 +95,54 @@
       "zh": "更令人惊讶的是，把手机调成静音的学生夜间依然醒得更频繁。",
       "paraphrase": "Even more surprising = 实验反常结论，90% 出细节单选题",
       "keywords": ["even more surprising", "frequently", "silent mode"]
+    },
+    {
+      "id": "lc-13",
+      "scene": "机场出行与行程变更",
+      "en": "Due to heavy fog at the destination airport, our departure has been delayed by two hours and moved to Gate Twelve.",
+      "zh": "由于目的地机场大雾，我们的出发时间推迟了两小时，登机口改到了 12 号。",
+      "paraphrase": "delayed by = postponed；moved to = changed to（出行通知高频双考点）",
+      "keywords": ["due to", "delayed", "boarding gate"]
+    },
+    {
+      "id": "lc-14",
+      "scene": "机场出行与行程变更",
+      "en": "Passengers with connecting flights should proceed straight to the transfer desk to rebook their seats free of charge.",
+      "zh": "需要转机的乘客请直接前往中转柜台，免费改签座位。",
+      "paraphrase": "free of charge = at no extra cost；proceed to = head to",
+      "keywords": ["connecting flight", "rebook", "free of charge"]
+    },
+    {
+      "id": "lc-15",
+      "scene": "图书馆与学术检索",
+      "en": "Professor Carter reminded us that at least five references must come from peer-reviewed journals rather than blogs.",
+      "zh": "卡特教授提醒我们，至少要有五篇参考文献来自同行评审期刊，而不是博客。",
+      "paraphrase": "at least = no fewer than；peer-reviewed = academic / scholarly",
+      "keywords": ["reference", "peer-reviewed", "journal"]
+    },
+    {
+      "id": "lc-16",
+      "scene": "图书馆与学术检索",
+      "en": "If the printed copy is already checked out, you can request an interlibrary loan online within three business days.",
+      "zh": "如果纸质版已经被借出，你可以在网上申请馆际互借，三个工作日内送达。",
+      "paraphrase": "checked out = borrowed by someone else；business days = working days",
+      "keywords": ["checked out", "interlibrary loan", "request"]
+    },
+    {
+      "id": "lc-17",
+      "scene": "数字计算与态度陷阱",
+      "en": "The workshop normally costs eighty dollars, but full-time students receive a twenty-five-percent discount upon registration.",
+      "zh": "该工作坊原价 80 美元，但全日制学生在报名时可享受 25% 的折扣。",
+      "paraphrase": "normally... but discount = 价格计算坑（80 × 75% = 60 美元，别直接选 80 或 25）",
+      "keywords": ["normally", "discount", "registration"]
+    },
+    {
+      "id": "lc-18",
+      "scene": "数字计算与态度陷阱",
+      "en": "While the new policy sounds promising on paper, several economists remain skeptical about its long-term affordability.",
+      "zh": "尽管新政策纸面上听起来前景光明，但几位经济学家对其长期可负担性仍持怀疑态度。",
+      "paraphrase": "sounds promising... remain skeptical = 态度题典型先扬后抑（选 doubtful / cautious）",
+      "keywords": ["promising", "skeptical", "affordability"]
     }
   ],
   "writingSentences": [
@@ -177,6 +225,54 @@
       "template": "In recent years, {{the widespread adoption of}} [技术] has {{made it much easier for}} citizens to enjoy convenient public services.",
       "plainEn": "In recent years, the widespread adoption of mobile payment has made it much easier for citizens to enjoy convenient public services.",
       "zh": "近年来，移动支付的广泛普及让市民享受便捷的公共服务变得更加容易。"
+    },
+    {
+      "id": "ws-11",
+      "category": "图表与趋势描写句",
+      "useCase": "图表作文首段 · 数据上升趋势总括",
+      "template": "As is clearly illustrated in the chart, the proportion of [对象] {{experienced a steady upward trend}}, rising sharply from 25% to nearly 68% over the past decade.",
+      "plainEn": "As is clearly illustrated in the chart, the proportion of students using online courses experienced a steady upward trend, rising sharply from 25 percent to nearly 68 percent over the past decade.",
+      "zh": "如图表清晰所示，使用在线课程的学生比例呈稳步上升趋势，过去十年间从 25% 急剧攀升至近 68%。"
+    },
+    {
+      "id": "ws-12",
+      "category": "图表与趋势描写句",
+      "useCase": "图表作文对比段 · 显著差距与反差",
+      "template": "By sharp contrast, the figure for [对比项] {{remained relatively modest}}, which {{mirrors a fundamental shift in}} young people's lifestyle.",
+      "plainEn": "By sharp contrast, the figure for traditional print reading remained relatively modest, which mirrors a fundamental shift in young people's lifestyle.",
+      "zh": "形成鲜明对比的是，传统纸质阅读的数据仍然相对偏低，这反映出年轻人生活方式的根本转变。"
+    },
+    {
+      "id": "ws-13",
+      "category": "哲理与成长论证句",
+      "useCase": "名言哲理 / 逆境成长类核心论证",
+      "template": "Just as the old saying goes, {{smooth seas never make skilled sailors}}; it is through {{overcoming setbacks}} that we cultivate true resilience.",
+      "plainEn": "Just as the old saying goes, smooth seas never make skilled sailors; it is through overcoming setbacks that we cultivate true resilience.",
+      "zh": "正如古语所言，风平浪静造就不出熟练的水手；正是通过克服挫折，我们才培养出真正的韧性。（强调句型加分！）"
+    },
+    {
+      "id": "ws-14",
+      "category": "哲理与成长论证句",
+      "useCase": "坚持与积累 / 终身学习类论证",
+      "template": "Instead of {{chasing overnight success}}, college students ought to {{embrace consistent daily progress}} that compounds over time.",
+      "plainEn": "Instead of chasing overnight success, college students ought to embrace consistent daily progress that compounds over time.",
+      "zh": "与其追逐一夜成名，大学生更应当拥抱日复一日、随时间复利增长的持续进步。"
+    },
+    {
+      "id": "ws-15",
+      "category": "翻译万能高分句",
+      "useCase": "生态环保 / 绿色发展类翻译通用",
+      "template": "To achieve {{sustainable development}}, the government has {{stepped up efforts to}} promote clean energy and protect fragile ecosystems.",
+      "plainEn": "To achieve sustainable development, the government has stepped up efforts to promote clean energy and protect fragile ecosystems.",
+      "zh": "为实现可持续发展，政府已加大力度推广清洁能源并保护脆弱的生态系统。"
+    },
+    {
+      "id": "ws-16",
+      "category": "翻译万能高分句",
+      "useCase": "科技创新 / 产业升级类翻译通用",
+      "template": "Driven by {{continuous technological innovation}}, China's [产业] has {{gained growing global recognition}} for its efficiency and reliability.",
+      "plainEn": "Driven by continuous technological innovation, China's high-speed railway network has gained growing global recognition for its efficiency and reliability.",
+      "zh": "在持续技术创新的驱动下，中国高铁网络凭借其高效与可靠赢得了日益广泛的国际认可。"
     }
   ]
 }

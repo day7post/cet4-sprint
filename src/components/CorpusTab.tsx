@@ -121,7 +121,7 @@ export function CorpusTab({ onSaveWord, onUseSentenceInWriting }: CorpusTabProps
                 : 'text-[var(--ink-secondary)]'
             }`}
           >
-            听力高频场景语料 (12句)
+            听力高频场景语料 ({LISTENING_CORPUS.length}句)
           </button>
           <button
             type="button"
@@ -132,7 +132,7 @@ export function CorpusTab({ onSaveWord, onUseSentenceInWriting }: CorpusTabProps
                 : 'text-[var(--ink-secondary)]'
             }`}
           >
-            写作/翻译高分好句 (10句)
+            写作/翻译高分好句 ({WRITING_SENTENCES.length}句)
           </button>
         </div>
 

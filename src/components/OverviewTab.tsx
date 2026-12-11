@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
+  Compass,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -15,6 +16,7 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 import type { GuidedSprintStep, PracticeSubTab, ScoreInputs, TabId, VocabSubTab } from '../types/cet4';
 import { calculateCet4Score } from '../utils/scoreCalculator';
 import { PRESET_HIGH_500, ScoreSimulator } from './ScoreSimulator';
+import { SprintCoach } from './SprintCoach';
 
 interface OverviewTabProps {
   onNavigateStep: (tab: TabId, practiceSub?: PracticeSubTab, vocabSub?: VocabSubTab) => void;
@@ -23,7 +25,7 @@ interface OverviewTabProps {
 export function OverviewTab({ onNavigateStep }: OverviewTabProps) {
   const [doneStepIds, setDoneStepIds] = useLocalStorage<string[]>('cet4-guided-steps-done', []);
   const [savedScoreInputs] = useLocalStorage<ScoreInputs>('cet4-score-inputs', PRESET_HIGH_500);
-  const [activeModal, setActiveModal] = useState<'score' | 'timeline' | null>(null);
+  const [activeModal, setActiveModal] = useState<'coach' | 'score' | 'timeline' | null>(null);
 
   const scorePreview = calculateCet4Score(savedScoreInputs);
 
@@ -191,8 +193,33 @@ export function OverviewTab({ onNavigateStep }: OverviewTabProps) {
         </div>
       </section>
 
-      {/* Two Clean Utility Entry Cards */}
-      <section className="grid gap-4 md:grid-cols-2">
+      {/* Three Clean Utility Entry Cards */}
+      <section className="grid gap-4 md:grid-cols-3">
+        <button
+          type="button"
+          onClick={() => setActiveModal('coach')}
+          className="apple-card group rounded-3xl p-6 text-left transition-transform hover:-translate-y-0.5"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--status-green-soft)] text-[var(--status-green)]">
+              <Compass className="h-5 w-5" />
+            </div>
+            <span className="rounded-full bg-[var(--status-green-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-green)]">
+              摸底 + 番茄 + 防崩
+            </span>
+          </div>
+          <h3 className="mt-4 text-lg font-semibold text-[var(--ink-primary)] group-hover:text-[var(--apple-blue)] transition-colors">
+            考前智能冲刺教练
+          </h3>
+          <p className="mt-1.5 text-sm text-[var(--ink-secondary)] leading-relaxed">
+            1 分钟生成你的专属冲刺处方、绑任务番茄计时，并备好 5 大考场突发止损口诀。
+          </p>
+          <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--apple-blue)]">
+            打开冲刺教练
+            <ChevronRight className="h-3.5 w-3.5" />
+          </div>
+        </button>
+
         <button
           type="button"
           onClick={() => setActiveModal('score')}
@@ -256,14 +283,18 @@ export function OverviewTab({ onNavigateStep }: OverviewTabProps) {
             <div className="flex items-center justify-between gap-3 pb-4 border-b border-[var(--apple-border)]">
               <div>
                 <h2 className="text-xl font-semibold text-[var(--ink-primary)]">
-                  {activeModal === 'score'
-                    ? '目标分数模拟器（保 425 · 冲 500+）'
-                    : '明早考场 08:45–11:20 作战时间红线'}
+                  {activeModal === 'coach'
+                    ? '考前智能冲刺教练'
+                    : activeModal === 'score'
+                      ? '目标分数模拟器（保 425 · 冲 500+）'
+                      : '明早考场 08:45–11:20 作战时间红线'}
                 </h2>
                 <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                  {activeModal === 'score'
-                    ? '按四级 710 分制真实题型权重实时测算'
-                    : '守住每一条交卷红线，不丢一分冤枉分'}
+                  {activeModal === 'coach'
+                    ? '按弱项定制今晚处方、专注番茄计时与考场应急止损'
+                    : activeModal === 'score'
+                      ? '按四级 710 分制真实题型权重实时测算'
+                      : '守住每一条交卷红线，不丢一分冤枉分'}
                 </p>
               </div>
               <button
@@ -277,7 +308,12 @@ export function OverviewTab({ onNavigateStep }: OverviewTabProps) {
             </div>
 
             <div className="mt-5">
-              {activeModal === 'score' ? (
+              {activeModal === 'coach' ? (
+                <SprintCoach
+                  onNavigate={onNavigateStep}
+                  onClose={() => setActiveModal(null)}
+                />
+              ) : activeModal === 'score' ? (
                 <ScoreSimulator />
               ) : (
                 <div className="space-y-3">
