@@ -6,6 +6,8 @@ export type VocabSubTab = 'corpus' | 'cards' | 'resources';
 export interface GuidedSprintMicroTask {
   id: string;
   label: string;
+  anchorId?: string;
+  forecastSubView?: 'writing' | 'translation' | 'trends';
 }
 
 export interface GuidedSprintStep {

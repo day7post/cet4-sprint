@@ -145,7 +145,7 @@ export function ListeningTab({
   ).length;
 
   return (
-    <div className="space-y-6">
+    <div id="listening-main-section" className="space-y-6 scroll-mt-24">
       {/* Sub-navigation */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex rounded-xl bg-[var(--apple-fill)] p-1 text-xs sm:text-[13px]">

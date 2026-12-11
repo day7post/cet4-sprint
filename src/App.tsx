@@ -6,7 +6,14 @@ import { OverviewTab } from './components/OverviewTab';
 import { WordLookupContext } from './context/WordLookupContext';
 import { GUIDED_SPRINT_STEPS } from './data/sprintPlan';
 import { useLocalStorage } from './hooks/useLocalStorage';
-import type { GuidedSprintStep, PracticeSubTab, SavedWord, TabId, VocabSubTab } from './types/cet4';
+import type {
+  GuidedSprintMicroTask,
+  GuidedSprintStep,
+  PracticeSubTab,
+  SavedWord,
+  TabId,
+  VocabSubTab,
+} from './types/cet4';
 import {
   countUnresolvedMistakes,
   toggleMistakeResolved,
@@ -121,6 +128,10 @@ export default function App() {
     nonce: number;
   } | null>(null);
   const [translationDrillId, setTranslationDrillId] = useState<string | undefined>(undefined);
+  const [forecastViewTarget, setForecastViewTarget] = useState<{
+    view: 'writing' | 'translation' | 'trends';
+    nonce: number;
+  } | null>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -261,6 +272,22 @@ export default function App() {
     );
   };
 
+  const handleJumpMicroTask = (task: GuidedSprintMicroTask) => {
+    if (task.forecastSubView) {
+      setForecastViewTarget({ view: task.forecastSubView, nonce: Date.now() });
+    }
+    if (!task.anchorId) return;
+    window.setTimeout(() => {
+      const el = document.getElementById(task.anchorId!);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.classList.remove('glass-anchor-focus');
+      void el.offsetWidth;
+      el.classList.add('glass-anchor-focus');
+      window.setTimeout(() => el.classList.remove('glass-anchor-focus'), 3400);
+    }, 120);
+  };
+
   const handleSelectGuidedStep = (step: GuidedSprintStep) => {
     handleNavigateStep(step.targetTab, step.practiceSubTab, step.vocabSubTab);
   };
@@ -385,7 +412,7 @@ export default function App() {
 
   return (
     <WordLookupContext.Provider value={lookupContextValue}>
-      <div className="min-h-screen flex flex-col bg-[var(--apple-bg)] text-[var(--ink-primary)]">
+      <div className="min-h-screen flex flex-col text-[var(--ink-primary)]">
         <Header
           activeTab={activeTab}
           onSelectTab={selectTab}
@@ -404,6 +431,7 @@ export default function App() {
               doneStepIds={doneStepIds}
               doneMicroTaskIds={doneMicroTaskIds}
               onToggleMicroTask={handleToggleMicroTask}
+              onJumpMicroTask={handleJumpMicroTask}
               onSelectStep={handleSelectGuidedStep}
               onCompleteAndAdvance={handleCompleteAndAdvance}
             />
@@ -431,6 +459,7 @@ export default function App() {
             <ErrorBoundary scopeName="考前押题">
               <Suspense fallback={<TabSkeleton />}>
                 <ForecastTab
+                  externalView={forecastViewTarget}
                   onJumpToWriting={handleJumpToWriting}
                   onJumpToTranslation={handleJumpToTranslation}
                   onSaveWord={handleSaveWord}

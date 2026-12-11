@@ -85,7 +85,7 @@ export function ReadingTab({
   };
 
   return (
-    <div className="space-y-5">
+    <div id="reading-main-section" className="space-y-5 scroll-mt-24">
       {/* Mode Segmented Bar + Word Capture */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex rounded-xl bg-[var(--apple-fill)] p-1 text-xs sm:text-[13px]">

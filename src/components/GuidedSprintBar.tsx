@@ -10,13 +10,14 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { GUIDED_SPRINT_STEPS } from '../data/sprintPlan';
-import type { GuidedSprintStep } from '../types/cet4';
+import type { GuidedSprintMicroTask, GuidedSprintStep } from '../types/cet4';
 
 interface GuidedSprintBarProps {
   currentStepIndex: number;
   doneStepIds: string[];
   doneMicroTaskIds: string[];
   onToggleMicroTask: (taskId: string) => void;
+  onJumpMicroTask: (task: GuidedSprintMicroTask) => void;
   onSelectStep: (step: GuidedSprintStep) => void;
   onCompleteAndAdvance: (step: GuidedSprintStep) => void;
 }
@@ -26,6 +27,7 @@ export function GuidedSprintBar({
   doneStepIds,
   doneMicroTaskIds,
   onToggleMicroTask,
+  onJumpMicroTask,
   onSelectStep,
   onCompleteAndAdvance,
 }: GuidedSprintBarProps) {
@@ -45,7 +47,7 @@ export function GuidedSprintBar({
   return (
     <section
       aria-label="分步复习向导"
-      className="mb-6 rounded-3xl border border-[var(--apple-blue)]/20 bg-[var(--apple-card)] shadow-xs overflow-hidden no-print"
+      className="mb-6 apple-card rounded-3xl overflow-hidden no-print"
     >
       {/* Top Strip: Current Step + Progress Dots + Collapse Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5 bg-[var(--apple-blue-soft)]/55">
@@ -126,27 +128,40 @@ export function GuidedSprintBar({
               {step.microTasks.map((task) => {
                 const checked = doneMicroTaskIds.includes(task.id);
                 return (
-                  <button
+                  <div
                     key={task.id}
-                    type="button"
-                    onClick={() => onToggleMicroTask(task.id)}
-                    className={`flex items-start gap-2 rounded-2xl px-3 py-2 text-left text-xs sm:text-[13px] transition-colors ${
+                    className={`flex items-start justify-between gap-2 rounded-2xl px-3 py-2 text-xs sm:text-[13px] transition-colors ${
                       checked
                         ? 'bg-[var(--status-green-soft)]/70 text-[var(--ink-secondary)]'
-                        : 'bg-[var(--apple-bg)] hover:bg-[var(--apple-fill)] text-[var(--ink-primary)]'
+                        : 'bg-[var(--apple-bg)] text-[var(--ink-primary)]'
                     }`}
                   >
-                    <span
-                      className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                        checked
-                          ? 'border-[var(--status-green)] bg-[var(--status-green)] text-white'
-                          : 'border-[var(--ink-tertiary)]/60 text-transparent'
-                      }`}
+                    <button
+                      type="button"
+                      onClick={() => onToggleMicroTask(task.id)}
+                      className="flex items-start gap-2 text-left flex-1 min-w-0"
                     >
-                      <Check className="h-2.5 w-2.5" />
-                    </span>
-                    <span className={checked ? 'line-through' : ''}>{task.label}</span>
-                  </button>
+                      <span
+                        className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                          checked
+                            ? 'border-[var(--status-green)] bg-[var(--status-green)] text-white'
+                            : 'border-[var(--ink-tertiary)]/60 text-transparent'
+                        }`}
+                      >
+                        <Check className="h-2.5 w-2.5" />
+                      </span>
+                      <span className={checked ? 'line-through' : ''}>{task.label}</span>
+                    </button>
+                    {task.anchorId && (
+                      <button
+                        type="button"
+                        onClick={() => onJumpMicroTask(task)}
+                        className="shrink-0 rounded-full bg-[var(--apple-blue-soft)] hover:bg-[var(--apple-blue)] hover:text-white px-2.5 py-0.5 text-[11px] font-semibold text-[var(--apple-blue)] transition-colors"
+                      >
+                        定位 →
+                      </button>
+                    )}
+                  </div>
                 );
               })}
             </div>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronUp, Plus, Star } from 'lucide-react';
 import {
   CAREFUL_QUESTION_TYPES,
@@ -15,6 +15,7 @@ import {
 import { ClickableEnglishText } from './ClickableEnglishText';
 
 interface ForecastTabProps {
+  externalView?: { view: 'writing' | 'translation' | 'trends'; nonce: number } | null;
   onJumpToWriting: (templateId: string, promptId: string) => void;
   onJumpToTranslation: (drillId?: string) => void;
   onSaveWord: (word: string, meaning: string, source: string) => void;
@@ -23,11 +24,18 @@ interface ForecastTabProps {
 type ForecastView = 'writing' | 'translation' | 'trends';
 
 export function ForecastTab({
+  externalView,
   onJumpToWriting,
   onJumpToTranslation,
   onSaveWord,
 }: ForecastTabProps) {
   const [view, setView] = useState<ForecastView>('writing');
+
+  useEffect(() => {
+    if (externalView?.view) {
+      setView(externalView.view);
+    }
+  }, [externalView?.nonce, externalView?.view]);
   const [showPastTable, setShowPastTable] = useState(false);
   const [expandedTransId, setExpandedTransId] = useState<string | null>('tp-digital-life');
 
@@ -70,7 +78,7 @@ export function ForecastTab({
 
       {/* View 1: Writing Top 5 */}
       {view === 'writing' && (
-        <section className="grid gap-5 md:grid-cols-2">
+        <section id="forecast-writing-top" className="grid gap-5 md:grid-cols-2 scroll-mt-24">
           {WRITING_PREDICTIONS.map((item) => (
             <article
               key={item.id}
@@ -78,8 +86,19 @@ export function ForecastTab({
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-[var(--apple-blue-soft)] px-3 py-1 text-xs font-semibold text-[var(--apple-blue)]">
-                    Top {item.rank} · {item.genre}
+                  <span
+                    className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                      item.rank <= 2
+                        ? 'bg-[var(--status-red-soft)] text-[var(--status-red)]'
+                        : 'bg-[var(--apple-blue-soft)] text-[var(--apple-blue)]'
+                    }`}
+                  >
+                    {item.rank === 1
+                      ? 'Top 1 最高危必背'
+                      : item.rank === 2
+                        ? 'Top 2 高危必背'
+                        : `Top ${item.rank}`}{' '}
+                    · {item.genre}
                   </span>
                   <span className="inline-flex items-center gap-0.5 text-[var(--status-amber)]">
                     {Array.from({ length: item.stars }).map((_, idx) => (
@@ -95,9 +114,9 @@ export function ForecastTab({
                   {item.rationale}
                 </p>
 
-                <div className="rounded-2xl bg-[var(--apple-bg)] p-4">
-                  <div className="text-xs font-semibold text-[var(--ink-secondary)] mb-1.5">
-                    高分开篇金句
+                <div className="rounded-2xl bg-[var(--apple-bg)] p-4 border border-[var(--apple-border)]">
+                  <div className="text-xs font-semibold text-[var(--apple-blue)] mb-1.5">
+                    开头万能钩子句（直接背 · 考场通用，点词查近义词与发音）
                   </div>
                   <p className="font-passage text-[15px] leading-relaxed text-[var(--ink-primary)]">
                     <ClickableEnglishText
@@ -141,7 +160,7 @@ export function ForecastTab({
 
       {/* View 2: Translation Top 6 */}
       {view === 'translation' && (
-        <section className="grid gap-5 md:grid-cols-2">
+        <section id="forecast-translation-top" className="grid gap-5 md:grid-cols-2 scroll-mt-24">
           {TRANSLATION_PREDICTIONS.map((tp) => {
             const expanded = expandedTransId === tp.id;
             return (

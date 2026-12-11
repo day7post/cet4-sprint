@@ -160,7 +160,7 @@ export function WritingTab({
   return (
     <div className="space-y-6">
       {/* Step 1: Templates & Cloze */}
-      <section className="apple-card rounded-3xl p-6 sm:p-7 space-y-5">
+      <section id="writing-template-section" className="apple-card rounded-3xl p-6 sm:p-7 space-y-5 scroll-mt-24">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
@@ -319,7 +319,7 @@ export function WritingTab({
       </section>
 
       {/* Step 2: 30-Minute Timed Writing Studio */}
-      <section className="apple-card rounded-3xl p-6 sm:p-7 space-y-5">
+      <section id="writing-editor-section" className="apple-card rounded-3xl p-6 sm:p-7 space-y-5 scroll-mt-24">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-semibold text-[var(--ink-primary)]">

@@ -10,8 +10,18 @@ export const GUIDED_SPRINT_STEPS: GuidedSprintStep[] = [
     why: '先看近 4 次真题命题规律，把今晚有限精力锁定在命中率最高的 2 个作文和翻译主题上，拒绝漫无目的刷题。',
     passCriteria: '记下 2 个高危作文主题 + 扫完 2 组翻译热点词块即可过关',
     microTasks: [
-      { id: 'step-1-a', label: '通读 Top 2 高危作文预测与开头万能钩子句' },
-      { id: 'step-1-b', label: '扫一遍 Top 2 翻译热点关键词，遇到生词点一下看近义词并收藏' },
+      {
+        id: 'step-1-a',
+        label: '看下方「写作押题 Top 5」第 #1、#2 题卡片里的「开头万能钩子句」',
+        anchorId: 'forecast-writing-top',
+        forecastSubView: 'writing',
+      },
+      {
+        id: 'step-1-b',
+        label: '切到「翻译押题 Top 6」扫第 #1、#2 题的关键词标签与高分例句',
+        anchorId: 'forecast-translation-top',
+        forecastSubView: 'translation',
+      },
     ],
     ctaLabel: '进入第 1 步 · 看押题',
     targetTab: 'forecast',
@@ -25,8 +35,16 @@ export const GUIDED_SPRINT_STEPS: GuidedSprintStep[] = [
     why: '写作是考前唯一能稳拿 15–25 分增量的板块。用「挖空默写」背熟骨架，再写 1 篇让系统自动查错并按 15 分制打分。',
     passCriteria: '完成 1 套挖空默写 + 实战写满 120 词并清零红色语法硬伤',
     microTasks: [
-      { id: 'step-2-a', label: '切到「挖空默写」背熟「提案建议」或「调查回应」任 1 套骨架' },
-      { id: 'step-2-b', label: '实战默写 1 篇 120–150 词作文，一键修复实时拼写/中式语法提示' },
+      {
+        id: 'step-2-a',
+        label: '在「万能模板背诵区」切到「挖空默写」背熟 1 套提案/调查骨架',
+        anchorId: 'writing-template-section',
+      },
+      {
+        id: 'step-2-b',
+        label: '在「实战默写与 15 句句式账本」写 1 篇并一键修复拼写/语法提示',
+        anchorId: 'writing-editor-section',
+      },
     ],
     ctaLabel: '进入第 2 步 · 写作文',
     targetTab: 'practice',
@@ -41,8 +59,16 @@ export const GUIDED_SPRINT_STEPS: GuidedSprintStep[] = [
     why: '翻译最怕卡壳留白。背熟数字生活、新能源与传统文化词块，遇上不会写的长难词直接用近义简单词降级兜底。',
     passCriteria: '过完 2 组主题热词 + 练完 1 篇段落翻译对照',
     microTasks: [
-      { id: 'step-3-a', label: '刷完 2 组高频主题热词（点击不会的英文词查看近义词替换）' },
-      { id: 'step-3-b', label: '任选 1 篇段落翻译按「抓主干 + 降级」写完并核对参考译文' },
+      {
+        id: 'step-3-a',
+        label: '过「高频热词闪卡」与「12 句式与提示边界」（红标词今晚必背）',
+        anchorId: 'translation-main-section',
+      },
+      {
+        id: 'step-3-b',
+        label: '切到「押题逐句自测」任选 1 篇按「抓主干 + 降级」对照参考译文',
+        anchorId: 'translation-main-section',
+      },
     ],
     ctaLabel: '进入第 3 步 · 练翻译',
     targetTab: 'practice',
@@ -57,8 +83,16 @@ export const GUIDED_SPRINT_STEPS: GuidedSprintStep[] = [
     why: '仔细阅读每题 14.2 分性价比最高！答案 90% 是原文定位句的英文同义替换，文章里不会的词直接单击查近义词。',
     passCriteria: '做完 1 篇 5 题仔细阅读 + 逐题回原文核对同义替换句',
     microTasks: [
-      { id: 'step-4-a', label: '限时 10 分钟做完 1 篇仔细阅读（5 题），不认识的词直接单击查近义词' },
-      { id: 'step-4-b', label: '提交后点击每题「回原文定位」，看懂正确答案的同义替换逻辑' },
+      {
+        id: 'step-4-a',
+        label: '在下方「仔细阅读」做完 1 篇（5 题），不认识的英文词直接单击查近义词',
+        anchorId: 'reading-main-section',
+      },
+      {
+        id: 'step-4-b',
+        label: '交卷后点每题「定位原文证据句」，看懂正确答案的同义替换',
+        anchorId: 'reading-main-section',
+      },
     ],
     ctaLabel: '进入第 4 步 · 刷阅读',
     targetTab: 'practice',
@@ -73,8 +107,16 @@ export const GUIDED_SPRINT_STEPS: GuidedSprintStep[] = [
     why: '明早 09:40 写作一停立刻开听，10:05 瞬间收卡。今晚必须用真考场节奏盲听 1 套，练熟「预读划词 + 视听一致」。',
     passCriteria: '盲听完成 1 套新闻或长对话 + 打开原文复盘错题',
     microTasks: [
-      { id: 'step-5-a', label: '不看原文盲听 1 套 AI 考场录音并完成作答（感受真实语速）' },
-      { id: 'step-5-b', label: '提交核对答案，展开原文点击没听懂的词查近义词与出题句' },
+      {
+        id: 'step-5-a',
+        label: '在下方「AI 考场播音」不看原文盲听 1 套新闻或长对话并作答',
+        anchorId: 'listening-main-section',
+      },
+      {
+        id: 'step-5-b',
+        label: '交卷后展开「同步精听原文」，点任意英文词查近义词并复盘错题',
+        anchorId: 'listening-main-section',
+      },
     ],
     ctaLabel: '进入第 5 步 · 磨听力',
     targetTab: 'practice',
@@ -89,8 +131,15 @@ export const GUIDED_SPRINT_STEPS: GuidedSprintStep[] = [
     why: '拒绝睡前死背孤立单词！用 AI 原声连播过一遍听力场景语料与写作好句，再点右上角生词/错题本扫一眼，23:30 前休息。',
     passCriteria: '听完 1 轮高频语料连播 + 清一遍右上角生词与错题本',
     microTasks: [
-      { id: 'step-6-a', label: '开启「连播本组」听 1 轮听力场景语料或写作高分好句' },
-      { id: 'step-6-b', label: '打开右上角「生词 / 错题本」快速扫一遍今晚收藏的词与错题' },
+      {
+        id: 'step-6-a',
+        label: '在下方「好词好句与语料」点「连播本组」听 1 轮 AI 原声语料',
+        anchorId: 'corpus-main-section',
+      },
+      {
+        id: 'step-6-b',
+        label: '点右上角「生词 / 错题本」扫一眼今晚收藏的词与错题即可休息',
+      },
     ],
     ctaLabel: '进入第 6 步 · 听语料',
     targetTab: 'vocab',

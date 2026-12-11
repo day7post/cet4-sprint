@@ -78,7 +78,7 @@ export function CorpusTab({ onSaveWord, onUseSentenceInWriting }: CorpusTabProps
   };
 
   return (
-    <div className="space-y-6">
+    <div id="corpus-main-section" className="space-y-6 scroll-mt-24">
       <audio
         ref={audioRef}
         key={section}
