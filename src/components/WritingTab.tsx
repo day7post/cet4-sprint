@@ -4,6 +4,7 @@ import { UPGRADE_PHRASES, WRITING_PROMPTS, WRITING_TEMPLATES } from '../data/wri
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { countEnglishWords, parseClozeSegments } from '../utils/textHelpers';
 import { applyWritingFix, checkCet4Writing } from '../utils/writingChecker';
+import { evaluateCet4Essay } from '../utils/essayEvaluator';
 
 interface WritingTabProps {
   externalTemplateId?: string;
@@ -83,6 +84,7 @@ export function WritingTab({
   const currentDraft = drafts[activePrompt.id] || '';
   const wordCount = useMemo(() => countEnglishWords(currentDraft), [currentDraft]);
   const writingIssues = useMemo(() => checkCet4Writing(currentDraft), [currentDraft]);
+  const essayEval = useMemo(() => evaluateCet4Essay(currentDraft), [currentDraft]);
 
   const toggleBlank = (id: number) => {
     setRevealedBlanks((prev) =>
@@ -480,6 +482,35 @@ export function WritingTab({
                     ))}
                   </div>
                 )}
+
+                {/* 15-point official band instant grader */}
+                <div className="pt-3 border-t border-[var(--apple-border)] space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-[var(--ink-primary)]">
+                      四级 15 分制实时估分：
+                      <span className="ml-1 text-[var(--apple-blue)] tabular-nums">
+                        {essayEval.bandScore} / 15 分（折合 {essayEval.reportedScore} / 107）
+                      </span>
+                    </span>
+                    <span className="rounded-full bg-[var(--apple-blue-soft)] px-2.5 py-0.5 font-semibold text-[var(--apple-blue)]">
+                      {essayEval.tierLabel}
+                    </span>
+                  </div>
+                  {essayEval.strengths.length > 0 && (
+                    <ul className="space-y-0.5 text-xs text-[var(--status-green)]">
+                      {essayEval.strengths.map((s) => (
+                        <li key={s}>✓ {s}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {essayEval.improvements.length > 0 && (
+                    <ul className="space-y-0.5 text-xs text-[var(--ink-secondary)]">
+                      {essayEval.improvements.map((imp) => (
+                        <li key={imp}>• {imp}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
             )}
 

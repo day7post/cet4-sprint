@@ -1,4 +1,5 @@
 import type { PracticeSubTab } from '../types/cet4';
+import type { MistakeItem } from '../utils/mistakeStore';
 import { ListeningTab } from './ListeningTab';
 import { ReadingTab } from './ReadingTab';
 import { TranslationTab } from './TranslationTab';
@@ -11,6 +12,7 @@ interface PracticeTabProps {
   injectedSentence?: { text: string; nonce: number } | null;
   translationDrillId?: string;
   onSaveWord: (word: string, meaning: string, source: string) => void;
+  onRecordMistakes: (items: MistakeItem[]) => void;
 }
 
 const SUB_TABS: Array<{ id: PracticeSubTab; label: string; guide: string }> = [
@@ -43,6 +45,7 @@ export function PracticeTab({
   injectedSentence,
   translationDrillId,
   onSaveWord,
+  onRecordMistakes,
 }: PracticeTabProps) {
   const currentMeta = SUB_TABS.find((t) => t.id === subTab) || SUB_TABS[0];
 
@@ -85,8 +88,10 @@ export function PracticeTab({
       {subTab === 'translation' && (
         <TranslationTab externalDrillId={translationDrillId} onSaveWord={onSaveWord} />
       )}
-      {subTab === 'listening' && <ListeningTab />}
-      {subTab === 'reading' && <ReadingTab onSaveWord={onSaveWord} />}
+      {subTab === 'listening' && <ListeningTab onRecordMistakes={onRecordMistakes} />}
+      {subTab === 'reading' && (
+        <ReadingTab onSaveWord={onSaveWord} onRecordMistakes={onRecordMistakes} />
+      )}
     </div>
   );
 }

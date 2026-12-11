@@ -6,10 +6,12 @@ import {
   LONG_MATCH_DRILL,
 } from '../data/readingData';
 import { VOCAB_ITEMS } from '../data/vocabData';
+import type { MistakeItem } from '../utils/mistakeStore';
 import { normalizeClickedWord } from '../utils/textHelpers';
 
 interface ReadingTabProps {
   onSaveWord: (word: string, meaning: string, source: string) => void;
+  onRecordMistakes?: (items: MistakeItem[]) => void;
 }
 
 type ReadingMode = 'careful' | 'match' | 'cloze';
@@ -29,7 +31,7 @@ const MODE_META: Record<ReadingMode, { label: string; tip: string }> = {
   },
 };
 
-export function ReadingTab({ onSaveWord }: ReadingTabProps) {
+export function ReadingTab({ onSaveWord, onRecordMistakes }: ReadingTabProps) {
   const [mode, setMode] = useState<ReadingMode>('careful');
   const [tapLookupMode, setTapLookupMode] = useState(false);
   const [lookupBanner, setLookupBanner] = useState<{ word: string; meaning: string } | null>(null);
@@ -301,6 +303,25 @@ export function ReadingTab({ onSaveWord }: ReadingTabProps) {
                     onClick={() => {
                       setCarefulSubmitted(true);
                       setActiveEvidenceId(activePassage.questions[0].evidenceSentenceId);
+                      if (onRecordMistakes) {
+                        const wrong: MistakeItem[] = activePassage.questions
+                          .filter((q) => carefulAnswers[q.id] !== q.answerIndex)
+                          .map((q) => ({
+                            id: `reading-${activePassage.id}-${q.id}`,
+                            source: 'reading',
+                            title: activePassage.topicTag,
+                            questionText: `${q.id}. ${q.stem}`,
+                            yourAnswer:
+                              carefulAnswers[q.id] !== undefined
+                                ? `${String.fromCharCode(65 + carefulAnswers[q.id])}. ${q.options[carefulAnswers[q.id]]}`
+                                : '未作答',
+                            correctAnswer: `${String.fromCharCode(65 + q.answerIndex)}. ${q.options[q.answerIndex]}`,
+                            explanation: q.explanation,
+                            addedAt: Date.now(),
+                            resolved: false,
+                          }));
+                        if (wrong.length > 0) onRecordMistakes(wrong);
+                      }
                     }}
                     className="rounded-full bg-[var(--apple-blue)] hover:bg-[var(--apple-blue-hover)] px-5 py-2.5 text-xs font-semibold text-white transition-colors"
                   >

@@ -7,6 +7,12 @@ import { VocabDrawer } from './components/VocabDrawer';
 import { VocabHubTab } from './components/VocabHubTab';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import type { PracticeSubTab, SavedWord, TabId, VocabSubTab } from './types/cet4';
+import {
+  countUnresolvedMistakes,
+  toggleMistakeResolved,
+  upsertMistakes,
+  type MistakeItem,
+} from './utils/mistakeStore';
 
 const VALID_TABS: TabId[] = ['home', 'forecast', 'practice', 'vocab'];
 
@@ -37,6 +43,7 @@ export default function App() {
     '2026-12-12T09:00:00+08:00'
   );
   const [savedWords, setSavedWords] = useLocalStorage<SavedWord[]>('cet4-saved-words', []);
+  const [mistakes, setMistakes] = useLocalStorage<MistakeItem[]>('cet4-mistakes', []);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -104,6 +111,23 @@ export default function App() {
     selectTab(tab);
   };
 
+  // Optional local backend backup sync (silent no-op on static GitHub Pages)
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.location.hostname !== 'localhost') return;
+    fetch('http://127.0.0.1:5174/api/progress', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ savedWords, mistakes }),
+    }).catch(() => {
+      // Local API server not running; localStorage remains primary store
+    });
+  }, [savedWords, mistakes]);
+
+  const handleRecordMistakes = (incoming: MistakeItem[]) => {
+    setMistakes((prev) => upsertMistakes(prev, incoming));
+    showToast(`已自动收录 ${incoming.length} 道错题到错题急救本`);
+  };
+
   const handleJumpToWriting = (templateId: string, promptId: string) => {
     setWritingTarget({ templateId, promptId });
     setPracticeSubTab('writing');
@@ -130,7 +154,7 @@ export default function App() {
         onSelectTab={selectTab}
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-        savedCount={savedWords.length}
+        savedCount={savedWords.length + countUnresolvedMistakes(mistakes)}
         onOpenVocabDrawer={() => setDrawerOpen(true)}
         examTimeIso={examTimeIso}
         onChangeExamTime={setExamTimeIso}
@@ -153,6 +177,7 @@ export default function App() {
             injectedSentence={injectedSentence}
             translationDrillId={translationDrillId}
             onSaveWord={handleSaveWord}
+            onRecordMistakes={handleRecordMistakes}
           />
         )}
         {activeTab === 'vocab' && (
@@ -175,6 +200,9 @@ export default function App() {
         words={savedWords}
         onRemoveWord={handleRemoveWord}
         onClearAll={() => setSavedWords([])}
+        mistakes={mistakes}
+        onToggleMistakeResolved={(id) => setMistakes((prev) => toggleMistakeResolved(prev, id))}
+        onClearMistakes={() => setMistakes([])}
       />
 
       {toast && (

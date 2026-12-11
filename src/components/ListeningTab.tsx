@@ -16,6 +16,11 @@ import {
   LISTENING_SECTIONS,
   LISTENING_SETS,
 } from '../data/listeningData';
+import type { MistakeItem } from '../utils/mistakeStore';
+
+interface ListeningTabProps {
+  onRecordMistakes?: (items: MistakeItem[]) => void;
+}
 
 type ListeningSubTab = 'drill' | 'tactics' | 'local';
 
@@ -26,7 +31,7 @@ function formatTime(sec: number): string {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-export function ListeningTab() {
+export function ListeningTab({ onRecordMistakes }: ListeningTabProps) {
   const [subTab, setSubTab] = useState<ListeningSubTab>('drill');
   const [activeSetId, setActiveSetId] = useState(LISTENING_SETS[0].id);
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -427,6 +432,25 @@ export function ListeningTab() {
                     onClick={() => {
                       setSubmitted(true);
                       setShowTranscript(true);
+                      if (onRecordMistakes) {
+                        const wrong: MistakeItem[] = activeSet.questions
+                          .filter((q) => answers[q.id] !== q.answerIndex)
+                          .map((q) => ({
+                            id: `listening-${activeSet.id}-${q.id}`,
+                            source: 'listening',
+                            title: activeSet.title,
+                            questionText: `Q${q.id}. ${q.questionText}`,
+                            yourAnswer:
+                              answers[q.id] !== undefined
+                                ? `${String.fromCharCode(65 + answers[q.id])}. ${q.options[answers[q.id]]}`
+                                : '未作答',
+                            correctAnswer: `${String.fromCharCode(65 + q.answerIndex)}. ${q.options[q.answerIndex]}`,
+                            explanation: q.explanation,
+                            addedAt: Date.now(),
+                            resolved: false,
+                          }));
+                        if (wrong.length > 0) onRecordMistakes(wrong);
+                      }
                     }}
                     className="rounded-full bg-[var(--apple-blue)] hover:bg-[var(--apple-blue-hover)] px-5 py-2.5 text-xs font-semibold text-white transition-colors"
                   >
